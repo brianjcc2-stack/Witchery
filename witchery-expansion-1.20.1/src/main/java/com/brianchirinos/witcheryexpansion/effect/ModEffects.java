@@ -93,7 +93,10 @@ public final class ModEffects {
     public static final RegistryObject<MobEffect> VOODOO_LINK = EFFECTS.register("voodoo_link",
             () -> new CustomMobEffect(MobEffectCategory.HARMFUL, 0x641E16));
 
-    // --- Tanda 1: New Brew Effects (Utility, Survival, Travel, Combat) ---
+    // --- Tandas 1-3 Consolidated (30 distinct, non-overlapping Brew Effects) ---
+    public static final RegistryObject<MobEffect> CREATURE_TRUCE = EFFECTS.register("creature_truce",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0xFFE082));
+
     public static final RegistryObject<MobEffect> WATER_STRIDER = EFFECTS.register("water_strider",
             () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0x4FC3F7));
 
@@ -123,9 +126,6 @@ public final class ModEffects {
     public static final RegistryObject<MobEffect> POCKET_MEND = EFFECTS.register("pocket_mend",
             () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0x64FFDA));
 
-    public static final RegistryObject<MobEffect> RESTFUL_MIND = EFFECTS.register("restful_mind",
-            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0x90CAF9));
-
     public static final RegistryObject<MobEffect> DAMAGE_ECHO = EFFECTS.register("damage_echo",
             () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0xCE93D8));
 
@@ -134,25 +134,15 @@ public final class ModEffects {
                     .addAttributeModifier(Attributes.MOVEMENT_SPEED, "7107DE5E-7CE8-4030-940E-514C1F160901",
                             0.35D, AttributeModifier.Operation.MULTIPLY_TOTAL));
 
-    // --- Tanda 2: New Brew Effects (Travel, Nether/End, PvP, Stealth, Fun) ---
     public static final RegistryObject<MobEffect> FAST_SWIM = EFFECTS.register("fast_swim",
             () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0x26C6DA)
                     .addAttributeModifier(net.minecraftforge.common.ForgeMod.SWIM_SPEED.get(),
                             "7107DE5E-7CE8-4030-940E-514C1F160903", 0.8D, AttributeModifier.Operation.MULTIPLY_TOTAL));
 
-    public static final RegistryObject<MobEffect> ENDERMAN_TRUCE = EFFECTS.register("enderman_truce",
-            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0x7E57C2));
-
-    public static final RegistryObject<MobEffect> BEE_FRIEND = EFFECTS.register("bee_friend",
-            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0xFFCA28));
-
     public static final RegistryObject<MobEffect> BUILDER_REACH = EFFECTS.register("builder_reach",
             () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0x4DB6AC)
                     .addAttributeModifier(net.minecraftforge.common.ForgeMod.BLOCK_REACH.get(),
                             "7107DE5E-7CE8-4030-940E-514C1F160904", 2.0D, AttributeModifier.Operation.ADDITION));
-
-    public static final RegistryObject<MobEffect> NO_FALL_CHIP = EFFECTS.register("no_fall_chip",
-            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0xBCAAA4));
 
     public static final RegistryObject<MobEffect> CURSED_WOUND = EFFECTS.register("cursed_wound",
             () -> new CustomMobEffect(MobEffectCategory.HARMFUL, 0xB71C1C));
@@ -169,15 +159,8 @@ public final class ModEffects {
     public static final RegistryObject<MobEffect> LEAD_WEIGHT = EFFECTS.register("lead_weight",
             () -> new CustomMobEffect(MobEffectCategory.HARMFUL, 0x455A64));
 
-    public static final RegistryObject<MobEffect> PREY_SCENT = EFFECTS.register("prey_scent",
-            () -> new CustomMobEffect(MobEffectCategory.HARMFUL, 0xFF8A65));
-
     public static final RegistryObject<MobEffect> SHADOW_BLINK = EFFECTS.register("shadow_blink",
             () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0x37474F));
-
-    // --- Tanda 3: New Brew Effects (Nether, Combat, Stealth, Utility, Fun) ---
-    public static final RegistryObject<MobEffect> PIGLIN_TRUCE = EFFECTS.register("piglin_truce",
-            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0xFFB300));
 
     public static final RegistryObject<MobEffect> GLOW_AURA = EFFECTS.register("glow_aura",
             () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0xFFF59D));
@@ -210,9 +193,6 @@ public final class ModEffects {
 
     public static final RegistryObject<MobEffect> SOFT_DIG = EFFECTS.register("soft_dig",
             () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0xD7CCC8));
-
-    public static final RegistryObject<MobEffect> CALM_SEAS = EFFECTS.register("calm_seas",
-            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0x29B6F6));
 
     private ModEffects() {
     }

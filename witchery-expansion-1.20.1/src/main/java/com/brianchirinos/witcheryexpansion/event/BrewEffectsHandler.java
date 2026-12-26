@@ -14,12 +14,6 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.animal.Bee;
-import net.minecraft.world.entity.monster.Creeper;
-import net.minecraft.world.entity.monster.Drowned;
-import net.minecraft.world.entity.monster.EnderMan;
-import net.minecraft.world.entity.monster.Phantom;
-import net.minecraft.world.entity.monster.piglin.AbstractPiglin;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ItemStack;
@@ -128,8 +122,8 @@ public final class BrewEffectsHandler {
             sp.removeEffect(MobEffects.CONFUSION);
         }
 
-        // Restful Mind: reset insomnia periodically
-        if (sp.hasEffect(ModEffects.RESTFUL_MIND.get()) && sp.tickCount % 200 == 0) {
+        // Creature Truce: reset insomnia periodically so Phantoms won't spawn/target
+        if (sp.hasEffect(ModEffects.CREATURE_TRUCE.get()) && sp.tickCount % 200 == 0) {
             sp.resetStat(Stats.CUSTOM.get(Stats.TIME_SINCE_REST));
         }
 
@@ -143,16 +137,6 @@ public final class BrewEffectsHandler {
             Vec3 v = sp.getDeltaMovement();
             sp.setDeltaMovement(v.x * 0.85D, Math.min(v.y, -0.45D), v.z * 0.85D);
             sp.hurtMarked = true;
-        }
-
-        // Prey Scent: attract nearby hostile mobs
-        if (sp.hasEffect(ModEffects.PREY_SCENT.get()) && sp.tickCount % 40 == 0) {
-            sl.sendParticles(ParticleTypes.NOTE, sp.getX(), sp.getY() + 1.8D, sp.getZ(), 3, 0.3D, 0.2D, 0.3D, 0.05D);
-            for (Mob mob : sl.getEntitiesOfClass(Mob.class, new AABB(sp.blockPosition()).inflate(18.0D))) {
-                if (mob.getTarget() == null && mob instanceof net.minecraft.world.entity.monster.Monster) {
-                    mob.setTarget(sp);
-                }
-            }
         }
 
         // Shadow Blink: crouch while looking at an entity within 12m to blink behind it
@@ -291,17 +275,10 @@ public final class BrewEffectsHandler {
 
     @SubscribeEvent
     public static void onLivingChangeTarget(LivingChangeTargetEvent event) {
-        if (event.getNewTarget() instanceof Player player) {
-            if (event.getEntity() instanceof Phantom && player.hasEffect(ModEffects.RESTFUL_MIND.get())) {
-                event.setCanceled(true);
-            } else if (event.getEntity() instanceof EnderMan && player.hasEffect(ModEffects.ENDERMAN_TRUCE.get())) {
-                event.setCanceled(true);
-            } else if (event.getEntity() instanceof Bee && player.hasEffect(ModEffects.BEE_FRIEND.get())) {
-                event.setCanceled(true);
-            } else if (event.getEntity() instanceof AbstractPiglin && player.hasEffect(ModEffects.PIGLIN_TRUCE.get())) {
-                event.setCanceled(true);
-            } else if ((event.getEntity() instanceof Creeper || event.getEntity() instanceof Drowned)
-                    && player.hasEffect(ModEffects.CALM_SEAS.get())) {
+        if (event.getNewTarget() instanceof Player player && player.hasEffect(ModEffects.CREATURE_TRUCE.get())) {
+            LivingEntity attacker = event.getEntity();
+            // General non-boss truce: mobs ignore you unless you provoke them directly
+            if (attacker.getLastHurtByMob() != player && attacker.canChangeDimensions()) {
                 event.setCanceled(true);
             }
         }
@@ -310,9 +287,6 @@ public final class BrewEffectsHandler {
     @SubscribeEvent
     public static void onLivingFall(LivingFallEvent event) {
         LivingEntity entity = event.getEntity();
-        if (entity.hasEffect(ModEffects.NO_FALL_CHIP.get()) && event.getDistance() < 10.0F) {
-            event.setCanceled(true);
-        }
         if (entity.hasEffect(ModEffects.BOUNCY_WORLD.get()) && event.getDistance() > 1.5F) {
             float bounce = Math.min(1.15F, 0.35F + event.getDistance() * 0.09F);
             entity.setDeltaMovement(entity.getDeltaMovement().x, bounce, entity.getDeltaMovement().z);
