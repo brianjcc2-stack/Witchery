@@ -122,6 +122,12 @@ public final class WitcheryCompat {
                 && (id.getPath().contains("chalk") || id.getPath().contains("glyph") || id.getPath().contains("candelabra"));
     }
 
+    public static boolean isWitchChalkItem(ItemStack stack) {
+        if (stack.isEmpty()) return false;
+        ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());
+        return id != null && WITCHERY_MOD_ID.equals(id.getNamespace()) && id.getPath().contains("chalk");
+    }
+
     public static String getItemPath(ItemStack stack) {
         if (stack.isEmpty()) return "";
         ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());

@@ -40,6 +40,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
@@ -65,8 +66,11 @@ import java.util.UUID;
 public final class NativeWitcheryEvents {
     private static final String[] INFUSION_CYCLE = {"light", "overworld", "otherwhere", "infernal"};
     private static final Map<Long, BedTrace> BED_TRACES = new HashMap<>();
+    private static final Map<UUID, ChalkSnapshot> PENDING_CHALK_RESTORES = new HashMap<>();
 
     private record BedTrace(UUID sleeperUuid, String sleeperName, boolean purifiedDecoy) {}
+
+    private record ChalkSnapshot(InteractionHand hand, ItemStack original) {}
 
     private NativeWitcheryEvents() {
     }
@@ -83,12 +87,22 @@ public final class NativeWitcheryEvents {
 
     @SubscribeEvent
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
-        if (event.getHand() != InteractionHand.MAIN_HAND) return;
         Level level = event.getLevel();
-        BlockPos pos = event.getPos();
-        BlockState state = level.getBlockState(pos);
         Player player = event.getEntity();
         ItemStack held = event.getItemStack();
+
+        // 0. Infinite native Witchery chalks: snapshot before useOn consumes durability or stack count
+        if (!level.isClientSide && WitcheryCompat.isWitchChalkItem(held)) {
+            ItemStack snap = held.copy();
+            if (snap.isDamageableItem()) {
+                snap.setDamageValue(0);
+            }
+            PENDING_CHALK_RESTORES.put(player.getUUID(), new ChalkSnapshot(event.getHand(), snap));
+        }
+
+        if (event.getHand() != InteractionHand.MAIN_HAND) return;
+        BlockPos pos = event.getPos();
+        BlockState state = level.getBlockState(pos);
         ItemStack off = player.getOffhandItem();
 
         // 1. Native witchery:spinning_wheel -> Occult Garment Weaving when holding Arcane Thread + garment
@@ -540,8 +554,36 @@ public final class NativeWitcheryEvents {
     }
 
     @SubscribeEvent
+    public static void onPlayerTickInfiniteChalk(TickEvent.PlayerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || event.player.level().isClientSide) return;
+        Player player = event.player;
+        ChalkSnapshot snap = PENDING_CHALK_RESTORES.remove(player.getUUID());
+        if (snap == null) return;
+        ItemStack cur = player.getItemInHand(snap.hand());
+        if (cur.isEmpty()) {
+            player.setItemInHand(snap.hand(), snap.original());
+        } else if (cur.is(snap.original().getItem())) {
+            if (cur.isDamageableItem() && cur.getDamageValue() > 0) {
+                cur.setDamageValue(0);
+            }
+            if (cur.getCount() < snap.original().getCount()) {
+                cur.setCount(snap.original().getCount());
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        PENDING_CHALK_RESTORES.remove(event.getEntity().getUUID());
+    }
+
+    @SubscribeEvent
     public static void onTooltip(ItemTooltipEvent event) {
         ItemStack stack = event.getItemStack();
+        if (WitcheryCompat.isWitchChalkItem(stack)) {
+            event.getToolTip().add(Component.literal("✦ Tiza Infinita (no se consume al trazar círculos)").withStyle(ChatFormatting.GOLD));
+            return;
+        }
         if (WitcheryCompat.isMysticBranch(stack)) {
             MysticBranchItem.WandWood wood = MysticBranchItem.getWood(stack);
             MysticBranchItem.WandCore core = MysticBranchItem.getCore(stack);

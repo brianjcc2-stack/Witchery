@@ -141,8 +141,8 @@ public final class BabaYagaKnowledgeBase {
                 "Las Infusiones del Alma son la base de Witchery Expansion: usa la Mano de Bruja nativa (witchery:witch_hand, obtenida de brujas o con /give) y haz Shift+Clic der. en una Vela Ritual encendida, tiza o candelabro para sintonizar Luz (escudos/puentes), Alma del Mundo (cuevas 3x3/druida), Otro Lado (teletransporte) o Infernal (fuego/dominio).");
         add("rama mistica mystic branch varita trazos simbologia",
                 "La Rama Mística nativa (witchery:mystic_branch) usa la receta del mod base Witchery. Mantén Clic der., traza flechas (↑ ↓ ← →) y suelta para lanzar cualquiera de los 69 hechizos; usa Shift+Clic der. en un atril, vela o tiza con reactivo en la secundaria para consagrar madera y núcleo.");
-        add("tizas chalk circulo blanco dorado rojo morado ritual",
-                "Las Tizas de Witchery dibujan círculos rituales: Tiza Ritual (blanca, básica), Tiza Dorada (núcleo central), Tiza Infernal (roja, Nether/demonios) y Tiza de Otro Lado (morada, teletransporte/dimensiones).");
+        add("tizas chalk circulo blanco dorado rojo morado ritual infinita",
+                "Las Tizas de Witchery dibujan círculos rituales y son infinitas (sin desgaste al trazar): Tiza Ritual (blanca, básica), Tiza Dorada (núcleo central), Tiza Infernal (roja, Nether/demonios) y Tiza de Otro Lado (morada, teletransporte/dimensiones).");
         add("poppet muñeco vudu taglock proteccion muerte",
                 "Los Muñecos Vudú (Poppets) se atan a un Taglock Kit para protegerte (contra muerte, fuego, caída, hambre) o maldecir enemigos. En Witchery Expansion, usa Shift+Clic der. en el Muñeco Vudú para vincular el Taglock secundario o cambiar modo.");
         add("spirit world mundo espiritual sueño pesadilla brew sleeping",
