@@ -25,22 +25,19 @@ import com.brianchirinos.witcheryexpansion.symbology.SymbologySpell;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.List;
 
 /**
- * Master Coven Grimoire UI with 7 complete interactive tabs and descriptors for EVERY system:
+ * Master Coven Grimoire UI with 6 complete interactive tabs and descriptors for EVERY system:
  * 1. Resumen (Magic Level XP, Specialties, Active Path XP, Infusion, Familiar XP, Bonuses, 6 Affinities)
  * 2. Vocaciones (All 8 Witchcraft Vocations, Rank 1-10 XP bars, Specialist selection, Vocation descriptors & 32 nodes)
  * 3. Simbología (All 69 Mystic Branch spells across 4 schools with pagination & Mastery Grades I-V)
  * 4. Sendas (Full Explorer for all 6 Major Paths in 3 Axes + Levels 1-10 descriptors + Familiar/Soul sub-view)
  * 5. Códice (Paginated knowledge catalog with cultural/folklore tags)
  * 6. Aquelarre (Specialist Mastery Score, 7 Arcane Milestones, Coven Sisters 0/6, Tasks, Weekly Decree & Personal Aura)
- * 7. Wiki (Complete 7-chapter in-game encyclopedia with search bar and illustrated entries)
  */
 public class GrimoireScreen extends Screen {
     private enum Tab {
@@ -49,8 +46,7 @@ public class GrimoireScreen extends Screen {
         SYMBOLOGY,
         PATHS,
         CODEX,
-        COVEN,
-        WIKI
+        COVEN
     }
 
     private Tab activeTab = Tab.OVERVIEW;
@@ -66,18 +62,10 @@ public class GrimoireScreen extends Screen {
     private int symbologyPage = 0;
     private int codexPage = 0;
 
-    private GrimoireWikiRegistry.Chapter selectedWikiChapter = GrimoireWikiRegistry.Chapter.ECONOMY;
-    private String wikiSearch = "";
-    private int wikiPage = 0;
-    private EditBox wikiSearchBox;
-    private Button wikiPrevBtn;
-    private Button wikiNextBtn;
-
     private int left;
     private int top;
-    private static final int PANEL_W = 436;
-    private static final int PANEL_H = 246;
-    private static final int WIKI_ARTICLES_PER_PAGE = 3;
+    private static final int PANEL_W = 412;
+    private static final int PANEL_H = 244;
 
     public GrimoireScreen() {
         super(Component.translatable("screen.witchery_expansion.grimoire"));
@@ -109,12 +97,9 @@ public class GrimoireScreen extends Screen {
     @Override
     protected void rebuildWidgets() {
         this.clearWidgets();
-        this.wikiSearchBox = null;
-        this.wikiPrevBtn = null;
-        this.wikiNextBtn = null;
 
-        int tabW = 60;
-        int tabGap = 2;
+        int tabW = 66;
+        int tabGap = 3;
         int tabY = top - 21;
         addTabBtn(0, tabW, tabGap, tabY, "screen.witchery_expansion.tab.overview", Tab.OVERVIEW);
         addTabBtn(1, tabW, tabGap, tabY, "screen.witchery_expansion.tab.branches", Tab.BRANCHES);
@@ -122,7 +107,6 @@ public class GrimoireScreen extends Screen {
         addTabBtn(3, tabW, tabGap, tabY, "screen.witchery_expansion.tab.paths", Tab.PATHS);
         addTabBtn(4, tabW, tabGap, tabY, "screen.witchery_expansion.tab.codex", Tab.CODEX);
         addTabBtn(5, tabW, tabGap, tabY, "screen.witchery_expansion.tab.coven", Tab.COVEN);
-        addTabBtn(6, tabW, tabGap, tabY, "screen.witchery_expansion.tab.wiki", Tab.WIKI);
 
         IPlayerMagicData data = getClientData();
         if (data == null) return;
@@ -133,7 +117,6 @@ public class GrimoireScreen extends Screen {
             case PATHS -> initPathsWidgets(data);
             case CODEX -> initCodexWidgets(data);
             case COVEN -> initCovenWidgets(data);
-            case WIKI -> initWikiWidgets();
             case OVERVIEW -> {
             }
         }
@@ -141,7 +124,7 @@ public class GrimoireScreen extends Screen {
 
     private void addTabBtn(int idx, int tabW, int tabGap, int tabY, String key, Tab target) {
         Button b = Button.builder(Component.translatable(key), btn -> switchTab(target))
-                .bounds(left + 2 + idx * (tabW + tabGap), tabY, tabW, 19).build();
+                .bounds(left + idx * (tabW + tabGap), tabY, tabW, 19).build();
         b.active = (activeTab != target);
         addRenderableWidget(b);
     }
@@ -388,90 +371,6 @@ public class GrimoireScreen extends Screen {
         addRenderableWidget(auraBtn);
     }
 
-    private void initWikiWidgets() {
-        int x = left + 5;
-        int y = top + 7;
-        int cw = 60;
-        for (GrimoireWikiRegistry.Chapter ch : GrimoireWikiRegistry.Chapter.values()) {
-            GrimoireWikiRegistry.Chapter cur = ch;
-            Button btn = Button.builder(Component.literal(ch.tabLabel), b -> {
-                this.selectedWikiChapter = cur;
-                this.wikiPage = 0;
-                this.rebuildWidgets();
-            }).bounds(x, y, cw, 16).build();
-            btn.active = (ch != selectedWikiChapter || !wikiSearch.isBlank());
-            addRenderableWidget(btn);
-            x += cw + 1;
-        }
-
-        int searchY = top + 26;
-        this.wikiSearchBox = new EditBox(this.font, left + 8, searchY, PANEL_W - 110, 16,
-                Component.translatable("screen.witchery_expansion.wiki_search"));
-        this.wikiSearchBox.setMaxLength(64);
-        this.wikiSearchBox.setHint(Component.translatable("screen.witchery_expansion.wiki_search"));
-        this.wikiSearchBox.setValue(this.wikiSearch);
-        this.wikiSearchBox.setResponder(text -> {
-            this.wikiSearch = text == null ? "" : text;
-            this.wikiPage = 0;
-            updateWikiPageButtons();
-        });
-        addRenderableWidget(this.wikiSearchBox);
-
-        addRenderableWidget(Button.builder(Component.literal("✕"), b -> {
-            this.wikiSearch = "";
-            this.wikiPage = 0;
-            if (this.wikiSearchBox != null) {
-                this.wikiSearchBox.setValue("");
-            }
-            updateWikiPageButtons();
-        }).bounds(left + PANEL_W - 98, searchY, 18, 16).build());
-
-        this.wikiPrevBtn = Button.builder(Component.literal("◀"), b -> {
-            if (wikiPage > 0) {
-                wikiPage--;
-                updateWikiPageButtons();
-            }
-        }).bounds(left + PANEL_W - 76, searchY, 20, 16).build();
-        addRenderableWidget(this.wikiPrevBtn);
-
-        this.wikiNextBtn = Button.builder(Component.literal("▶"), b -> {
-            List<GrimoireWikiRegistry.WikiArticle> articles = GrimoireWikiRegistry.getArticles(selectedWikiChapter, wikiSearch);
-            int maxPage = Math.max(0, (articles.size() - 1) / WIKI_ARTICLES_PER_PAGE);
-            if (wikiPage < maxPage) {
-                wikiPage++;
-                updateWikiPageButtons();
-            }
-        }).bounds(left + PANEL_W - 27, searchY, 20, 16).build();
-        addRenderableWidget(this.wikiNextBtn);
-
-        updateWikiPageButtons();
-    }
-
-    private void updateWikiPageButtons() {
-        List<GrimoireWikiRegistry.WikiArticle> articles = GrimoireWikiRegistry.getArticles(selectedWikiChapter, wikiSearch);
-        int maxPage = Math.max(0, (articles.size() - 1) / WIKI_ARTICLES_PER_PAGE);
-        if (wikiPage > maxPage) {
-            wikiPage = maxPage;
-        }
-        if (wikiPrevBtn != null) wikiPrevBtn.active = wikiPage > 0;
-        if (wikiNextBtn != null) wikiNextBtn.active = wikiPage < maxPage;
-    }
-
-    @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-        if (activeTab == Tab.WIKI && wikiSearchBox != null && wikiSearchBox.isFocused()) {
-            if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
-                wikiSearchBox.setFocused(false);
-                return true;
-            }
-            if (wikiSearchBox.keyPressed(keyCode, scanCode, modifiers)) {
-                return true;
-            }
-            return true;
-        }
-        return super.keyPressed(keyCode, scanCode, modifiers);
-    }
-
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         this.renderBackground(graphics);
@@ -487,7 +386,6 @@ public class GrimoireScreen extends Screen {
                 case PATHS -> renderPaths(graphics, data);
                 case CODEX -> renderCodex(graphics, data);
                 case COVEN -> renderCoven(graphics, data);
-                case WIKI -> renderWiki(graphics);
             }
         }
 
@@ -797,54 +695,6 @@ public class GrimoireScreen extends Screen {
                 + (claimed ? " [COMPLETADO]" : ""), x, y, claimed ? 0x6BFF8E : 0xFFB703);
         g.drawString(font, d.objective() + " (+" + d.masteryBonus() + " Maestría)",
                 x, y + 11, 0xD8CCF0);
-    }
-
-    private void renderWiki(GuiGraphics g) {
-        List<GrimoireWikiRegistry.WikiArticle> articles =
-                GrimoireWikiRegistry.getArticles(selectedWikiChapter, wikiSearch);
-        int totalPages = Math.max(1, (articles.size() + WIKI_ARTICLES_PER_PAGE - 1) / WIKI_ARTICLES_PER_PAGE);
-        if (wikiPage >= totalPages) wikiPage = totalPages - 1;
-
-        String pageLabel = (wikiPage + 1) + "/" + totalPages;
-        g.drawString(font, pageLabel, left + PANEL_W - 53 + (24 - font.width(pageLabel)) / 2, top + 30, 0xFFD166);
-
-        int x = left + 10;
-        int y = top + 48;
-
-        if (articles.isEmpty()) {
-            g.drawString(font, "No se encontraron entradas en la Wiki para esa búsqueda.", x, y + 14, 0xB8B8C8);
-            return;
-        }
-
-        int start = wikiPage * WIKI_ARTICLES_PER_PAGE;
-        int end = Math.min(articles.size(), start + WIKI_ARTICLES_PER_PAGE);
-        int cardW = PANEL_W - 20;
-        int cardH = 60;
-
-        for (int i = start; i < end; i++) {
-            GrimoireWikiRegistry.WikiArticle art = articles.get(i);
-            g.fill(x, y, x + cardW, y + cardH, 0x99221A2E);
-            g.renderOutline(x, y, cardW, cardH, (art.chapter().color & 0xFFFFFF) | 0x66000000);
-
-            g.renderItem(art.icon(), x + 4, y + 4);
-            g.drawString(font, art.title(), x + 24, y + 4, art.chapter().color);
-
-            String recipeText = "▸ " + art.recipeOrTrigger();
-            g.drawWordWrap(font, Component.literal(recipeText), x + 24, y + 14, cardW - 30, 0xFFD166);
-
-            int recipeLines = font.split(Component.literal(recipeText), cardW - 30).size();
-            int detailsY = y + 16 + Math.min(2, recipeLines) * 9;
-            g.drawWordWrap(font, Component.literal(art.details()), x + 8, detailsY, cardW - 16, 0xE2D9F3);
-
-            y += cardH + 4;
-        }
-
-        if (!wikiSearch.isBlank()) {
-            g.drawString(font, "Resultados filtrados: " + articles.size(), x, top + PANEL_H - 12, 0x80ED99);
-        } else {
-            g.drawString(font, "Capítulo: " + selectedWikiChapter.tabLabel + "  |  " + articles.size() + " entradas",
-                    x, top + PANEL_H - 12, 0xA094B8);
-        }
     }
 
     private static String localizeInfusion(String raw) {

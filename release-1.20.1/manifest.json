@@ -2,9 +2,9 @@
     "mod_id": "witchery_expansion",
     "minecraft_version": "1.20.1",
     "forge_version": "47.3.0",
-    "version": "0.1.3-alpha",
-    "sha256": "0b877f0f6682f3bf8eda3dd2f7ebb265fd0c6ef79fdf4f2bc7d3b19faa6ddece",
-    "timestamp": 1798318924765,
+    "version": "0.1.4-alpha",
+    "sha256": "7b205fab19af8834c35d074d0fb6bdfaadc3e1ac99d6858a6ee816b20f150e15",
+    "timestamp": 1798319052295,
     "jar_file": "witchery_expansion-1.20.1-latest.jar",
-    "notes": "feat(1.20.1): port 42 missing spells & custom effects (69 total Symbology spells)"
+    "notes": "chore(1.20.1): remove in-game Wiki tab from Grimoire"
 }
