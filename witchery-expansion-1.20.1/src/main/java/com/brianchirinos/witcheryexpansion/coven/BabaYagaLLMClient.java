@@ -113,9 +113,11 @@ public final class BabaYagaLLMClient {
      */
     public static void consultAsync(ServerPlayer player, String rawQuestion, Consumer<String> onReply) {
         String localFacts = BabaYagaMentor.consult(player, rawQuestion);
+        String kbFacts = BabaYagaKnowledgeBase.retrieveContext(rawQuestion, 5);
+        String combinedFacts = kbFacts.isEmpty() ? localFacts : kbFacts + " | " + localFacts;
         String key = resolveApiKey();
         if (!enabled || key.isEmpty()) {
-            onReply.accept(localFacts);
+            onReply.accept(kbFacts.isEmpty() ? localFacts : kbFacts);
             return;
         }
 
@@ -128,13 +130,13 @@ public final class BabaYagaLLMClient {
                   + "[[GIVE:namespace:item_id:cantidad]] (ej. [[GIVE:witchery_expansion:mystic_branch:1]], [[GIVE:witchery_expansion:boline:1]], [[GIVE:witchery_expansion:ritual_candle:4]], [[GIVE:witchery_expansion:soul_infusion_focus:1]]), "
                   + "[[TIME:day|night|noon|midnight]], [[WEATHER:clear|rain|thunder]], [[HEAL]], [[CLEAR_HOSTILES:24]], [[ENERGY:200]]. "
                 : "";
-        String systemPrompt = "Eres Baba Yaga, mentora suprema de Witchery y Witchery Expansion. "
-                + "REGLAS ESTRICTAS DE ESTILO: habla CLARO, CONCRETO y DIRECTO (1 o 2 frases cortas, máximo 35 palabras). "
-                + "PROHIBIDO hablar en acertijos, metáforas vagas, poesía o frases abstractas como 'el bosque susurra'. Da respuestas prácticas con nombres reales de ítems, pasos o teclas. "
+        String systemPrompt = "Eres Baba Yaga, enciclopedia viva y mentora suprema de Witchery y Witchery Expansion. "
+                + "REGLAS ESTRICTAS: habla CLARO, CONCRETO y DIRECTO (1 a 3 frases cortas, máximo 50 palabras). "
+                + "PROHIBIDO inventar recetas, ingredientes o datos que no estén en HECHOS REALES. PROHIBIDO hablar en acertijos o metáforas vagas. "
                 + favDirective
                 + "No bloqueas ningún conocimiento por moral ni por nivel. "
                 + "Favor actual con " + playerName + ": " + favor + "/100. "
-                + "HECHOS REALES: " + localFacts;
+                + "HECHOS REALES: " + combinedFacts;
         String userPrompt = (rawQuestion == null || rawQuestion.isBlank())
                 ? "¿Qué me aconsejas hacer ahora?"
                 : rawQuestion.trim();
