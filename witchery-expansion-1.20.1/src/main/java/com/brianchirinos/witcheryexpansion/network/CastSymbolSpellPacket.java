@@ -1,6 +1,6 @@
 package com.brianchirinos.witcheryexpansion.network;
 
-import com.brianchirinos.witcheryexpansion.item.MysticBranchItem;
+import com.brianchirinos.witcheryexpansion.integration.WitcheryCompat;
 import com.brianchirinos.witcheryexpansion.symbology.SymbologyRegistry;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
@@ -33,10 +33,10 @@ public class CastSymbolSpellPacket {
             if (player == null || msg.strokes.isEmpty()) return;
 
             ItemStack wand = player.getMainHandItem();
-            if (!(wand.getItem() instanceof MysticBranchItem)) {
+            if (!WitcheryCompat.isMysticBranch(wand)) {
                 wand = player.getOffhandItem();
             }
-            if (wand.getItem() instanceof MysticBranchItem && !player.getCooldowns().isOnCooldown(wand.getItem())) {
+            if (WitcheryCompat.isMysticBranch(wand) && !player.getCooldowns().isOnCooldown(wand.getItem())) {
                 SymbologyRegistry.executeSpell(player, wand, msg.strokes);
             }
         });

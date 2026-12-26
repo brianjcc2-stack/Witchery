@@ -64,7 +64,9 @@ public class VoodooPoppetItem extends Item {
             ItemStack off = player.getOffhandItem();
 
             // 1. Bind Taglock from offhand
-            if (player.isShiftKeyDown() && off.getItem() instanceof TaglockKitItem && !TaglockKitItem.getBoundName(off).isEmpty()) {
+            if (player.isShiftKeyDown()
+                    && com.brianchirinos.witcheryexpansion.integration.WitcheryCompat.isTaglockKit(off)
+                    && !TaglockKitItem.getBoundName(off).isEmpty()) {
                 var tag = stack.getOrCreateTag();
                 if (off.hasTag() && off.getTag().getBoolean("IsDecoy")) {
                     tag.putBoolean("IsDecoy", true);

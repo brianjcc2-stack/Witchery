@@ -581,7 +581,7 @@ public final class SoulInfusionManager {
         if (!(victim instanceof Witch) && !(victim instanceof RivalWitchEntity)) return;
         if (!(event.getSource().getEntity() instanceof Player killer)) return;
 
-        boolean ritualBlade = killer.getMainHandItem().getItem() instanceof BolineKnifeItem
+        boolean ritualBlade = WitcheryCompat.isBoline(killer.getMainHandItem())
                 || WitcheryCompat.isWitchHand(killer.getMainHandItem());
         float chance = ritualBlade ? 0.50f : 0.33f;
         if (victim.getRandom().nextFloat() < chance) {
