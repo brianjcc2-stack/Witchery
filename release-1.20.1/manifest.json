@@ -2,9 +2,9 @@
     "mod_id": "witchery_expansion",
     "minecraft_version": "1.20.1",
     "forge_version": "47.3.0",
-    "version": "0.1.11-alpha",
-    "sha256": "974d99f774f1b92a2ba6a1cff3dccefc759b0ca409c86f6bf141724ea3e9fd26",
-    "timestamp": 1798322437173,
+    "version": "0.1.12-alpha",
+    "sha256": "a3456881a9b7cd185c07e1f85a4c43f16ed2304028dd9f99db94d5d7965c05c2",
+    "timestamp": 1798323026113,
     "jar_file": "witchery_expansion-1.20.1-latest.jar",
-    "notes": "fix(1.20.1): disable OpenRouter reasoning tokens & guard null content in BabaYagaLLMClient"
+    "notes": "tune(1.20.1): make Baba Yaga AI responses concise (max 35 words)"
 }

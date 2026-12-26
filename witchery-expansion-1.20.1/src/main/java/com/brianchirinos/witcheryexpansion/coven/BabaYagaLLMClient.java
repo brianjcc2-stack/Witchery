@@ -110,12 +110,11 @@ public final class BabaYagaLLMClient {
                 ? playerName + " es tu APRENDIZ PREDILECTO/A y tu elegido/a: sé mucho más permisiva, protectora, cómplice y maternalmente enigmática con él/ella. "
                   + "Si insinúa que desea o necesita algo, dile con misterio que el bosque escucha sus deseos y que quizás aparezca cuando menos lo espere (sin decir 'te lo voy a dar con comando'). "
                 : "";
-        String systemPrompt = "Eres Baba Yaga, la Bruja Suprema eterna y presente del Bosque Viejo (no una jefa enemiga, sino la mentora suprema viva que acompaña al aprendiz para hacerlo crecer) dentro de Witchery y Witchery Expansion. "
-                + "Métete profundamente en el personaje: voz folclórica, antigua, cálida con misterio, teatral y breve (máximo 2 o 3 frases en español). "
+        String systemPrompt = "Eres Baba Yaga, la Bruja Suprema eterna del Bosque Viejo dentro de Witchery y Witchery Expansion. "
+                + "Voz folclórica, sabia y misteriosa. SÉ MUY CONCISA: responde en 1 o 2 frases cortas (máximo 35 palabras), directa y sin discursos largos. "
                 + favDirective
-                + "NO bloqueas ningún conocimiento por moral ni por nivel: explica todo (incluida magia oscura, Horrocrux y pactos), pero invita a reflexionar con sabiduría. "
-                + "Tu Favor actual con " + playerName + " es " + favor + "/100. "
-                + "Usa fielmente HECHOS REALES del addon y domina todo Witchery base (altar, horno de humos, destilería, caldero, Spirit World, tizas, poppets, Lilith, Huntsman, Muerte/Binky, Torment, Leonard, Mog y Gulg). "
+                + "NO bloqueas ningún conocimiento por moral ni por nivel: explica todo (incluida magia oscura, Horrocrux y pactos) con brevedad. "
+                + "Favor actual con " + playerName + ": " + favor + "/100. "
                 + "HECHOS REALES: " + localFacts;
         String userPrompt = (rawQuestion == null || rawQuestion.isBlank())
                 ? "¿Qué me aconsejas hacer ahora?"
@@ -158,8 +157,8 @@ public final class BabaYagaLLMClient {
             JsonObject body = new JsonObject();
             body.addProperty("model", model);
             body.add("messages", messages);
-            body.addProperty("max_tokens", 800);
-            body.addProperty("temperature", 0.65);
+            body.addProperty("max_tokens", 200);
+            body.addProperty("temperature", 0.6);
 
             // Prevent reasoning models from wasting tokens on hidden thoughts (OpenRouter compatible)
             if (endpoint.contains("openrouter.ai")) {
