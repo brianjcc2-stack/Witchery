@@ -1,7 +1,7 @@
 {
   "itemGroup.witchery_expansion": "Witchery Expansion",
   "item.witchery_expansion.arcane_grimoire": "Master Coven Grimoire",
-  "item.witchery_expansion.arcane_grimoire.desc": "Witchcraft progression, 6 branches, Symbology (27 strokes), Codex, and Coven.",
+  "item.witchery_expansion.arcane_grimoire.desc": "Witchcraft progression, 6 branches, Symbology (69 strokes), Codex, and Coven.",
   "item.witchery_expansion.mystic_branch": "Mystic Branch",
   "item.witchery_expansion.mystic_branch.desc": "Hold Right-click and trace (↑ ↓ ← →) to draw runes; release to cast.",
   "item.witchery_expansion.mystic_branch.desc2": "Shift+Right-click Lectern or Ritual Candle with offhand catalyst to consecrate Wood or Core.",
@@ -351,7 +351,7 @@
   "branch.witchery_expansion.herbology.desc": "Astral Boline, guided botanical mutation, strains, and guardian flora.",
   "branch.witchery_expansion.herbology.bonus": "XP Passive: +1.2% herbal potency per rank and blessed harvests.",
   "branch.witchery_expansion.sorcery": "Sorcerer",
-  "branch.witchery_expansion.sorcery.desc": "Mystic Branch, 27 stroke spells, elemental combos, and dueling.",
+  "branch.witchery_expansion.sorcery.desc": "Mystic Branch, 69 stroke spells, elemental combos, and dueling.",
   "branch.witchery_expansion.sorcery.bonus": "XP Passive: +28⚡ max Energy and +3% spell power per rank.",
   "branch.witchery_expansion.rituals.desc": "Circle geometry, Altar, Fidelius, Floo Network, and arcane tailoring.",
   "branch.witchery_expansion.rituals.bonus": "XP Passive: -1.2% Altar cost and +2% ritual stability per rank.",

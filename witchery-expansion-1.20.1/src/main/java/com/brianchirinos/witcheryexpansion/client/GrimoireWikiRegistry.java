@@ -192,7 +192,7 @@ public final class GrimoireWikiRegistry {
         list.add(art(Chapter.WAND_COMBOS, Items.END_ROD,
                 "Duelos Priori Incantatem y Grados de Maestría",
                 "Cruza Expelliarmus o Avada Kedavra contra escudos Protego o Matriarcas Rivales",
-                "Cada hechizo sube de Grado I a V conforme lo usas en combate real (-coste, +potencia y efectos evolucionados en Grado III como Protego reflector o Lumos revelador). Consulta los 27 trazos en la pestaña 'Simbología'."));
+                "Cada hechizo sube de Grado I a V conforme lo usas en combate real (-coste, +potencia y efectos evolucionados en Grado III como Protego reflector o Lumos revelador). Consulta los 69 trazos en la pestaña 'Simbología'."));
 
         // =========================================================================
         // CHAPTER 5: SOUL INFUSIONS (LIGHT & OVERWORLD) & SPINNING WHEEL STITCHES

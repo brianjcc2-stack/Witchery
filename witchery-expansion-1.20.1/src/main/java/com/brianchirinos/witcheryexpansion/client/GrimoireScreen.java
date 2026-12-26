@@ -36,7 +36,7 @@ import java.util.List;
  * Master Coven Grimoire UI with 7 complete interactive tabs and descriptors for EVERY system:
  * 1. Resumen (Magic Level XP, Specialties, Active Path XP, Infusion, Familiar XP, Bonuses, 6 Affinities)
  * 2. Vocaciones (All 8 Witchcraft Vocations, Rank 1-10 XP bars, Specialist selection, Vocation descriptors & 32 nodes)
- * 3. Simbología (All 27 Mystic Branch spells across 4 schools with pagination & Mastery Grades I-V)
+ * 3. Simbología (All 69 Mystic Branch spells across 4 schools with pagination & Mastery Grades I-V)
  * 4. Sendas (Full Explorer for all 6 Major Paths in 3 Axes + Levels 1-10 descriptors + Familiar/Soul sub-view)
  * 5. Códice (Paginated knowledge catalog with cultural/folklore tags)
  * 6. Aquelarre (Specialist Mastery Score, 7 Arcane Milestones, Coven Sisters 0/6, Tasks, Weekly Decree & Personal Aura)

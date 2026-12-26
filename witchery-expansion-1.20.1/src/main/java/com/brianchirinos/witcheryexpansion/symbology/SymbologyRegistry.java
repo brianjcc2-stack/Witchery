@@ -44,14 +44,14 @@ import org.jetbrains.annotations.Nullable;
 import java.util.*;
 
 /**
- * Central Symbology catalog (27 stroke spells across 4 schools) + Spell Weaving Combos + Priori Incantatem beam clashes.
+ * Central Symbology catalog (69 stroke spells across 4 schools) + Spell Weaving Combos + Priori Incantatem beam clashes.
  */
 public final class SymbologyRegistry {
     private static final Map<String, SymbologySpell> BY_ID = new LinkedHashMap<>();
     private static final Map<String, SymbologySpell> BY_STROKES = new LinkedHashMap<>();
 
     static {
-        // --- SCHOOL 1: CHARMS & UTILITY (9 Spells) ---
+        // --- SCHOOL 1: CHARMS & UTILITY (20 Spells) ---
         reg("lumos", "Lumos", "U", SymbologySpell.School.CHARMS, 4f, 10, "",
                 "Ilumina la oscuridad; en Grado III revela criaturas invisibles.");
         reg("nox", "Nox", "D", SymbologySpell.School.CHARMS, 4f, 10, "",
@@ -70,8 +70,30 @@ public final class SymbologyRegistry {
                 "Restaura la durabilidad del objeto secundario y de tus prendas brujas.");
         reg("aparecium", "Aparecium", "UDU", SymbologySpell.School.CHARMS, 12f, 30, "",
                 "Diagnostica maldiciones activas y revela entidades ocultas en 24 bloques.");
+        reg("episkey", "Episkey", "URL", SymbologySpell.School.CHARMS, 16f, 40, "",
+                "Cura heridas y otorga Regeneración temporal.");
+        reg("ennervate", "Ennervate", "LDU", SymbologySpell.School.CHARMS, 12f, 30, "",
+                "Reanima el cuerpo: limpia lentitud/enraizamiento y da Prisa.");
+        reg("herbivicus", "Herbivicus", "DUL", SymbologySpell.School.CHARMS, 14f, 35, "",
+                "Acelera el crecimiento de cultivos y flores en área.");
+        reg("defodio", "Defodio", "DDL", SymbologySpell.School.CHARMS, 14f, 25, "",
+                "Excava piedra y tierra en un área 3x3 donde miras.");
+        reg("flagrate", "Flagrate", "DRD", SymbologySpell.School.CHARMS, 8f, 20, "",
+                "Traza una marca de fuego arcano y partículas brillantes.");
+        reg("colloportus", "Colloportus", "RDU", SymbologySpell.School.CHARMS, 10f, 20, "",
+                "Cierra puertas y trampillas a distancia.");
+        reg("meteolojinx", "Meteolojinx Recanto", "ULUL", SymbologySpell.School.CHARMS, 30f, 120, "",
+                "Despeja tormentas y lluvia sobre el mundo.");
+        reg("impervius", "Impervius", "DUU", SymbologySpell.School.CHARMS, 14f, 45, "",
+                "Impermeabiliza: respiración acuática y resistencia al fuego.");
+        reg("fumos", "Fumos", "LDL", SymbologySpell.School.CHARMS, 12f, 35, "",
+                "Corta la vista con humo brujo: ciega enemigos cercanos y te oculta.");
+        reg("vermillious", "Vermillious", "UUL", SymbologySpell.School.CHARMS, 8f, 20, "",
+                "Lanza una señal carmesí luminosa que ilumina el cielo.");
+        reg("revelio", "Revelio", "UDL", SymbologySpell.School.CHARMS, 14f, 35, "",
+                "Revela criaturas ocultas y otorga Visión Espectral.");
 
-        // --- SCHOOL 2: DUELING & CONTROL (10 Spells) ---
+        // --- SCHOOL 2: DUELING & CONTROL (22 Spells) ---
         reg("flipendo", "Flipendo", "RR", SymbologySpell.School.DUELING, 10f, 16, "",
                 "Impacto concusivo; sobre objetivo en Leviosa desata Catapulta Telequinética.");
         reg("protego", "Protego", "LU", SymbologySpell.School.DUELING, 14f, 35, "",
@@ -92,16 +114,62 @@ public final class SymbologyRegistry {
                 "Descarga eléctrica; sobre objetivo Empapado electrocuta en cadena.");
         reg("ventus", "Ventus", "ULR", SymbologySpell.School.DUELING, 14f, 24, "",
                 "Ráfaga ciclónica; sobre enemigo en llamas desata Tormenta de Fuego.");
+        reg("stupefy", "Stupefy", "RL", SymbologySpell.School.DUELING, 16f, 30, "",
+                "Rayo aturdidor que derriba, daña y ralentiza.");
+        reg("confundus", "Confundus", "RLR", SymbologySpell.School.DUELING, 15f, 35, "",
+                "Desorienta al blanco (Náusea + Pacificado) y borra su objetivo.");
+        reg("bombarda", "Bombarda", "RDR", SymbologySpell.School.DUELING, 22f, 45, "",
+                "Detonación arcana controlada en área sin destruir terreno.");
+        reg("bombarda_maxima", "Bombarda Maxima", "RDRU", SymbologySpell.School.DUELING, 34f, 75, "",
+                "Explosión mágica masiva de alto impacto y empuje.");
+        reg("diffindo", "Diffindo", "RD", SymbologySpell.School.DUELING, 16f, 26, "",
+                "Corte certero que aplica Fragilidad y daño mágico directo.");
+        reg("reducto", "Reducto", "LRL", SymbologySpell.School.DUELING, 20f, 40, "",
+                "Onda destructora que rompe armadura (Quebradizo) y bloquea escudos.");
+        reg("expulso", "Expulso", "RRU", SymbologySpell.School.DUELING, 22f, 40, "",
+                "Estallido concusivo que expulsa a todos los enemigos cercanos.");
+        reg("incarcerous", "Incarcerous", "LDD", SymbologySpell.School.DUELING, 18f, 42, "",
+                "Cadenas etéreas que atan e inmovilizan al objetivo.");
+        reg("oppugno", "Oppugno", "RRL", SymbologySpell.School.DUELING, 18f, 40, "",
+                "Incita a los mobs cercanos a atacar a tu objetivo.");
+        reg("arania_exumai", "Arania Exumai", "DLU", SymbologySpell.School.DUELING, 14f, 24, "",
+                "Purga devastadora contra arañas, artrópodos y plagas.");
+        reg("protego_maxima", "Protego Maxima", "LUU", SymbologySpell.School.DUELING, 28f, 90, "",
+                "Gran cúpula protectora: Absorción, Resistencia y repulsión en área.");
+        reg("expecto_patronum", "Expecto Patronum", "ULRU", SymbologySpell.School.DUELING, 26f, 75, "",
+                "Luz plateada que purga maldiciones y repele no-muertos y sombras.");
 
-        // --- SCHOOL 3: TRANSFIGURATION & NATURE (3 Spells) ---
+        // --- SCHOOL 3: TRANSFIGURATION & NATURE (14 Spells) ---
         reg("orchideous", "Spina Orchideous", "ULD", SymbologySpell.School.TRANSFIGURATION, 15f, 28, "",
                 "Hace brotar zarzas espinosas que enraízan y laceran.");
         reg("avis", "Avis", "URU", SymbologySpell.School.TRANSFIGURATION, 13f, 26, "",
                 "Bandada de cuervos astrales que ciegan y acosan al blanco.");
         reg("polymorphia", "Polymorphia", "RDLU", SymbologySpell.School.TRANSFIGURATION, 24f, 65, "",
                 "Hechizo de Circe: polimorfiza enemigos o te concede agilidad alada.");
+        reg("apparition", "Apparition", "UU", SymbologySpell.School.TRANSFIGURATION, 18f, 40, "",
+                "Aparición instantánea hasta 24 bloques donde miras.");
+        reg("toad_leap", "Salto del Sapo", "UUD", SymbologySpell.School.TRANSFIGURATION, 12f, 22, "",
+                "Gran salto acrobático hacia delante sin daño de caída.");
+        reg("earth_pillar", "Pilar de Tierra", "DU", SymbologySpell.School.TRANSFIGURATION, 14f, 30, "",
+                "Eleva un pilar de tierra bajo tus pies o bajo el blanco.");
+        reg("smelt_ray", "Rayo de Fundición", "URR", SymbologySpell.School.TRANSFIGURATION, 16f, 32, "",
+                "Funde objetos cercanos o el ítem en tu mano secundaria.");
+        reg("excavation", "Excavación Arcana", "DDD", SymbologySpell.School.TRANSFIGURATION, 16f, 28, "",
+                "Excava un túnel lineal rápido dejando caer los bloques.");
+        reg("broomsummon", "Llamado de Escoba", "UURD", SymbologySpell.School.TRANSFIGURATION, 14f, 30, "",
+                "Impulso ascendente de escoba con caída lenta protectora.");
+        reg("ethereal_vault", "Bóveda Etérea", "LUL", SymbologySpell.School.TRANSFIGURATION, 12f, 40, "",
+                "Abre tu Cofre del Ender personal desde cualquier lugar.");
+        reg("piertotum", "Piertotum Locomotor", "URDU", SymbologySpell.School.TRANSFIGURATION, 36f, 180, "",
+                "Convoca un Gólem de Hierro aliado que protege la zona.");
+        reg("speculum_mutatio", "Speculum Mutatio", "RLD", SymbologySpell.School.TRANSFIGURATION, 22f, 70, "",
+                "Reflejo del espejo: parpadea atrás dejando un Clon Espejo.");
+        reg("portus_personal", "Portus Personal", "LLU", SymbologySpell.School.TRANSFIGURATION, 26f, 100, "",
+                "Shift+lanzar fija tu ancla; lanzar normal te teletransporta allí.");
+        reg("engorgio", "Engorgio", "UULU", SymbologySpell.School.TRANSFIGURATION, 18f, 50, "",
+                "Aumenta vigor: Fuerza, Absorción y Salud extra temporal.");
 
-        // --- SCHOOL 4: FORBIDDEN & DARK ARTS (5 Spells) ---
+        // --- SCHOOL 4: FORBIDDEN & DARK ARTS (13 Spells) ---
         reg("sectumsempra", "Sectumsempra", "RDRD", SymbologySpell.School.DARK_ARTS, 26f, 50, "curse_amnesia",
                 "Tajos invisibles que provocan fragilidad y hemorragia arcana.");
         reg("morsmordre", "Morsmordre", "DRUL", SymbologySpell.School.DARK_ARTS, 30f, 100, "curse_dark_mark",
@@ -112,6 +180,22 @@ public final class SymbologyRegistry {
                 "Maldición Imperdonable que subyuga la mente del objetivo a tu servicio.");
         reg("avada_kedavra", "Avada Kedavra", "DRDLD", SymbologySpell.School.DARK_ARTS, 65f, 200, "curse_dementor",
                 "Maldición Asesina de rayo esmeralda. Puede desatar Priori Incantatem.");
+        reg("fiendfyre", "Fiendfyre", "URUR", SymbologySpell.School.DARK_ARTS, 36f, 110, "curse_dark_mark",
+                "Fuego maldito infernal en área que incinera con llamas de alma.");
+        reg("ignianima", "Ignianima", "DRUR", SymbologySpell.School.DARK_ARTS, 28f, 65, "",
+                "Quema el espíritu del blanco: Wither y Sifón de Energía.");
+        reg("tormentum", "Tormentum", "DLDL", SymbologySpell.School.DARK_ARTS, 30f, 80, "",
+                "Encadena el alma con Oscuridad, Tormento y Fragilidad.");
+        reg("carnosa_diem", "Carnosa Diem", "LRDL", SymbologySpell.School.DARK_ARTS, 26f, 65, "",
+                "Drena la sangre del objetivo y activa Robo de Vida.");
+        reg("obliviate", "Obliviate", "LRLD", SymbologySpell.School.DARK_ARTS, 22f, 60, "",
+                "Borra la memoria y el aggro de criaturas en 14 bloques.");
+        reg("taglock_hex", "Maleficio Taglock", "DRLD", SymbologySpell.School.DARK_ARTS, 20f, 55, "",
+                "Enlaza al objetivo con Vínculo Vudú y lo marca con brillo.");
+        reg("confringo", "Confringo", "RRD", SymbologySpell.School.DARK_ARTS, 24f, 50, "",
+                "Maldición explosiva ígnea que incinera y empuja en área.");
+        reg("descendo", "Descendo", "DDR", SymbologySpell.School.DARK_ARTS, 18f, 35, "",
+                "Aplasta violentamente al objetivo contra el suelo.");
     }
 
     private SymbologyRegistry() {
@@ -579,6 +663,420 @@ public final class SymbologyRegistry {
                         target.hurt(sl.damageSources().indirectMagic(caster, caster), lethalDmg);
                         sl.sendParticles(ParticleTypes.HAPPY_VILLAGER, target.getX(), target.getY() + 1.0, target.getZ(), 45, 0.6, 0.8, 0.6, 0.15);
                     }
+                }
+            }
+            // --- NEW CHARMS ---
+            case "episkey" -> {
+                LivingEntity healTarget = (target != null && !caster.isShiftKeyDown()) ? target : caster;
+                healTarget.heal(6.0f * powerMult);
+                healTarget.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 160 + grade * 60 + durBonus, grade >= 3 ? 1 : 0));
+                sl.sendParticles(ParticleTypes.HEART, healTarget.getX(), healTarget.getY() + 1.2, healTarget.getZ(), 8, 0.4, 0.4, 0.4, 0.02);
+                sl.playSound(null, healTarget.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.8f, 1.3f);
+            }
+            case "ennervate" -> {
+                LivingEntity rev = (target != null && !caster.isShiftKeyDown()) ? target : caster;
+                rev.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+                rev.removeEffect(MobEffects.WEAKNESS);
+                rev.removeEffect(ModEffects.ROOTED.get());
+                rev.removeEffect(ModEffects.ETHEREAL_CHAINS.get());
+                rev.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 200 + durBonus, 0));
+                rev.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 200 + durBonus, 0));
+                sl.playSound(null, rev.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.9f, 1.3f);
+            }
+            case "herbivicus" -> {
+                BlockPos center = blockHit.getType() == HitResult.Type.BLOCK ? blockHit.getBlockPos() : caster.blockPosition();
+                int r = 3 + grade;
+                int grown = 0;
+                for (BlockPos p : BlockPos.betweenClosed(center.offset(-r, -1, -r), center.offset(r, 1, r))) {
+                    BlockState st = sl.getBlockState(p);
+                    if (st.getBlock() instanceof net.minecraft.world.level.block.BonemealableBlock bm
+                            && bm.isValidBonemealTarget(sl, p, st, false)) {
+                        if (bm.isBonemealSuccess(sl, sl.random, p, st)) {
+                            bm.performBonemeal(sl, sl.random, p, st);
+                            sl.sendParticles(ParticleTypes.HAPPY_VILLAGER, p.getX() + 0.5, p.getY() + 0.6, p.getZ() + 0.5, 4, 0.2, 0.2, 0.2, 0.02);
+                            grown++;
+                        }
+                    }
+                }
+                caster.displayClientMessage(Component.literal("✿ Herbivicus hizo florecer " + grown + " planta(s).").withStyle(ChatFormatting.GREEN), true);
+            }
+            case "defodio" -> {
+                if (blockHit.getType() == HitResult.Type.BLOCK) {
+                    BlockPos c = blockHit.getBlockPos();
+                    for (BlockPos p : BlockPos.betweenClosed(c.offset(-1, -1, -1), c.offset(1, 1, 1))) {
+                        BlockState st = sl.getBlockState(p);
+                        float hardness = st.getDestroySpeed(sl, p);
+                        if (!st.isAir() && hardness >= 0f && hardness <= 6.0f && st.getFluidState().isEmpty()) {
+                            sl.destroyBlock(p, true, caster);
+                        }
+                    }
+                    sl.playSound(null, c, SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 1.0f, 0.85f);
+                }
+            }
+            case "flagrate" -> {
+                if (blockHit.getType() == HitResult.Type.BLOCK) {
+                    BlockPos fp = blockHit.getBlockPos().relative(blockHit.getDirection());
+                    sl.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, fp.getX() + 0.5, fp.getY() + 0.5, fp.getZ() + 0.5, 30, 0.35, 0.35, 0.35, 0.03);
+                    if (sl.getBlockState(fp).isAir() && sl.getBlockState(fp.below()).isSolid()) {
+                        sl.setBlockAndUpdate(fp, Blocks.SOUL_FIRE.defaultBlockState());
+                    }
+                }
+            }
+            case "colloportus" -> {
+                if (blockHit.getType() == HitResult.Type.BLOCK) {
+                    BlockPos bp = blockHit.getBlockPos();
+                    BlockState st = sl.getBlockState(bp);
+                    if (st.getBlock() instanceof DoorBlock door && st.getValue(DoorBlock.OPEN)) {
+                        door.setOpen(caster, sl, st, bp, false);
+                        sl.playSound(null, bp, SoundEvents.IRON_DOOR_CLOSE, SoundSource.BLOCKS, 1.0f, 0.9f);
+                    } else if (st.getBlock() instanceof TrapDoorBlock && st.getValue(TrapDoorBlock.OPEN)) {
+                        sl.setBlockAndUpdate(bp, st.setValue(TrapDoorBlock.OPEN, false));
+                        sl.playSound(null, bp, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundSource.BLOCKS, 1.0f, 0.9f);
+                    }
+                }
+            }
+            case "meteolojinx" -> {
+                sl.setWeatherParameters(6000, 0, false, false);
+                sl.playSound(null, caster.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.7f, 1.4f);
+                caster.sendSystemMessage(Component.literal("☀ [Meteolojinx Recanto] Los cielos se despejan.").withStyle(ChatFormatting.YELLOW));
+            }
+            case "impervius" -> {
+                caster.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 1200 + durBonus, 0));
+                caster.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 600 + durBonus, 0));
+                caster.clearFire();
+                sl.sendParticles(ParticleTypes.SPLASH, caster.getX(), caster.getY() + 1.0, caster.getZ(), 18, 0.4, 0.6, 0.4, 0.05);
+            }
+            case "fumos" -> {
+                sl.sendParticles(ParticleTypes.LARGE_SMOKE, caster.getX(), caster.getY() + 1.0, caster.getZ(), 65, 2.0, 1.0, 2.0, 0.04);
+                caster.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 140 + durBonus, 0));
+                for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, new AABB(caster.blockPosition()).inflate(6.0), e -> e != caster)) {
+                    e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 140 + durBonus, 0));
+                }
+                sl.playSound(null, caster.blockPosition(), SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.9f, 0.6f);
+            }
+            case "vermillious" -> {
+                Vec3 p = caster.getEyePosition().add(caster.getLookAngle().scale(4.0));
+                sl.sendParticles(ParticleTypes.FLAME, p.x, p.y, p.z, 45, 0.6, 1.6, 0.6, 0.08);
+                sl.sendParticles(ParticleTypes.LAVA, p.x, p.y + 1.0, p.z, 18, 0.5, 1.0, 0.5, 0.1);
+                sl.playSound(null, BlockPos.containing(p), SoundEvents.FIREWORK_ROCKET_LAUNCH, SoundSource.PLAYERS, 1.0f, 1.1f);
+            }
+            case "revelio" -> {
+                caster.addEffect(new MobEffectInstance(ModEffects.SPECTRAL_SIGHT.get(), 600 + durBonus, 0));
+                for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, new AABB(caster.blockPosition()).inflate(32.0), e -> e != caster)) {
+                    e.removeEffect(MobEffects.INVISIBILITY);
+                    e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 400, 0));
+                }
+                sl.playSound(null, caster.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.0f, 1.4f);
+            }
+            // --- NEW DUELING ---
+            case "stupefy" -> {
+                if (target != null) {
+                    target.hurt(sl.damageSources().indirectMagic(caster, caster), 7.5f * powerMult);
+                    target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 120 + durBonus, 2));
+                    target.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 100, 0));
+                    Vec3 kb = caster.getLookAngle().normalize().scale(1.1);
+                    target.setDeltaMovement(kb.x, 0.35, kb.z);
+                    target.hurtMarked = true;
+                }
+            }
+            case "confundus" -> {
+                if (target != null) {
+                    target.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200 + durBonus, 1));
+                    target.addEffect(new MobEffectInstance(ModEffects.PACIFIED.get(), 180 + durBonus, 0));
+                    if (target instanceof Mob mob) mob.setTarget(null);
+                }
+            }
+            case "bombarda", "bombarda_maxima" -> {
+                boolean max = "bombarda_maxima".equals(spell.id());
+                Vec3 center = target != null ? target.position() : blockHit.getLocation();
+                float rad = max ? 5.5f : 3.5f;
+                float dmg = (max ? 15.0f : 9.0f) * powerMult;
+                sl.sendParticles(max ? ParticleTypes.EXPLOSION_EMITTER : ParticleTypes.EXPLOSION,
+                        center.x, center.y + 0.5, center.z, max ? 3 : 6, 1.0, 0.6, 1.0, 0.05);
+                sl.playSound(null, BlockPos.containing(center), SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 1.0f, max ? 0.75f : 1.0f);
+                for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, new AABB(BlockPos.containing(center)).inflate(rad), e -> e != caster)) {
+                    e.hurt(sl.damageSources().indirectMagic(caster, caster), dmg);
+                    Vec3 push = e.position().subtract(center).normalize().scale(max ? 1.6 : 1.0);
+                    e.setDeltaMovement(push.x, 0.45, push.z);
+                    e.hurtMarked = true;
+                }
+            }
+            case "diffindo" -> {
+                if (target != null) {
+                    target.hurt(sl.damageSources().magic(), 8.5f * powerMult);
+                    target.addEffect(new MobEffectInstance(ModEffects.FRAILTY.get(), 160 + durBonus, 0));
+                    sl.playSound(null, target.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.0f, 1.4f);
+                }
+            }
+            case "reducto" -> {
+                if (target != null) {
+                    target.addEffect(new MobEffectInstance(ModEffects.BRITTLE.get(), 200 + durBonus, 1));
+                    target.hurt(sl.damageSources().indirectMagic(caster, caster), 9.0f * powerMult);
+                } else if (blockHit.getType() == HitResult.Type.BLOCK) {
+                    BlockPos bp = blockHit.getBlockPos();
+                    BlockState st = sl.getBlockState(bp);
+                    if (!st.isAir() && st.getDestroySpeed(sl, bp) >= 0f && st.getDestroySpeed(sl, bp) <= 4.0f) {
+                        sl.destroyBlock(bp, true, caster);
+                    }
+                }
+            }
+            case "expulso" -> {
+                Vec3 c = caster.position();
+                sl.sendParticles(ParticleTypes.EXPLOSION, c.x, c.y + 1.0, c.z, 8, 1.2, 0.5, 1.2, 0.05);
+                sl.playSound(null, caster.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 0.9f, 1.2f);
+                for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, new AABB(caster.blockPosition()).inflate(6.0), e -> e != caster)) {
+                    Vec3 dir = e.position().subtract(c).normalize().scale(1.9);
+                    e.setDeltaMovement(dir.x, 0.55, dir.z);
+                    e.hurtMarked = true;
+                    e.hurt(sl.damageSources().indirectMagic(caster, caster), 7.5f * powerMult);
+                }
+            }
+            case "incarcerous" -> {
+                if (target != null) {
+                    target.addEffect(new MobEffectInstance(ModEffects.ETHEREAL_CHAINS.get(), 160 + grade * 40 + durBonus, 1));
+                    target.addEffect(new MobEffectInstance(ModEffects.ROOTED.get(), 120 + durBonus, 1));
+                    sl.sendParticles(ParticleTypes.CRIT, target.getX(), target.getY() + 1.0, target.getZ(), 20, 0.4, 0.6, 0.4, 0.05);
+                }
+            }
+            case "oppugno" -> {
+                if (target != null) {
+                    target.addEffect(new MobEffectInstance(ModEffects.PROVOKE.get(), 200 + durBonus, 0));
+                    for (Mob mob : sl.getEntitiesOfClass(Mob.class, new AABB(target.blockPosition()).inflate(16.0), m -> m != target)) {
+                        mob.setTarget(target);
+                    }
+                }
+            }
+            case "arania_exumai" -> {
+                for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, new AABB(caster.blockPosition()).inflate(10.0),
+                        e -> e != caster && e.getMobType() == net.minecraft.world.entity.MobType.ARTHROPOD)) {
+                    e.hurt(sl.damageSources().indirectMagic(caster, caster), 26.0f * powerMult);
+                    Vec3 push = e.position().subtract(caster.position()).normalize().scale(1.4);
+                    e.setDeltaMovement(push.x, 0.4, push.z);
+                    e.hurtMarked = true;
+                }
+            }
+            case "protego_maxima" -> {
+                int t = 240 + grade * 80 + durBonus;
+                caster.getPersistentData().putLong("WITCProtegoUntil", sl.getGameTime() + t);
+                caster.getPersistentData().putInt("WITCProtegoGrade", Math.max(3, grade));
+                caster.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, t, 2));
+                caster.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, t, 1));
+                for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, new AABB(caster.blockPosition()).inflate(5.0), e -> e != caster)) {
+                    Vec3 push = e.position().subtract(caster.position()).normalize().scale(1.3);
+                    e.setDeltaMovement(push.x, 0.35, push.z);
+                    e.hurtMarked = true;
+                }
+                sl.sendParticles(ParticleTypes.END_ROD, caster.getX(), caster.getY() + 1.0, caster.getZ(), 50, 2.0, 1.0, 2.0, 0.05);
+            }
+            case "expecto_patronum" -> {
+                List<MobEffectInstance> neg = caster.getActiveEffects().stream().filter(e -> !e.getEffect().isBeneficial()).toList();
+                for (MobEffectInstance e : neg) caster.removeEffect(e.getEffect());
+                sl.sendParticles(ParticleTypes.END_ROD, caster.getX(), caster.getY() + 1.2, caster.getZ(), 70, 2.5, 1.5, 2.5, 0.12);
+                sl.playSound(null, caster.blockPosition(), SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 1.1f, 1.4f);
+                for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, new AABB(caster.blockPosition()).inflate(10.0), e -> e != caster)) {
+                    if (e.getMobType() == net.minecraft.world.entity.MobType.UNDEAD) {
+                        e.hurt(sl.damageSources().indirectMagic(caster, caster), 14.0f * powerMult);
+                        e.setSecondsOnFire(5);
+                    }
+                    Vec3 push = e.position().subtract(caster.position()).normalize().scale(1.5);
+                    e.setDeltaMovement(push.x, 0.45, push.z);
+                    e.hurtMarked = true;
+                }
+            }
+            // --- NEW TRANSFIGURATION ---
+            case "apparition" -> {
+                if (blockHit.getType() == HitResult.Type.BLOCK) {
+                    BlockPos dest = blockHit.getBlockPos().relative(blockHit.getDirection());
+                    if (sl.getBlockState(dest).isAir() && sl.getBlockState(dest.above()).isAir()) {
+                        sl.sendParticles(ParticleTypes.SMOKE, caster.getX(), caster.getY() + 1.0, caster.getZ(), 25, 0.4, 0.8, 0.4, 0.05);
+                        caster.teleportTo(dest.getX() + 0.5, dest.getY(), dest.getZ() + 0.5);
+                        sl.sendParticles(ParticleTypes.SMOKE, caster.getX(), caster.getY() + 1.0, caster.getZ(), 25, 0.4, 0.8, 0.4, 0.05);
+                        sl.playSound(null, dest, SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.9f, 1.1f);
+                    }
+                }
+            }
+            case "toad_leap" -> {
+                Vec3 dir = caster.getLookAngle().normalize();
+                caster.setDeltaMovement(dir.x * 1.45, 0.95, dir.z * 1.45);
+                caster.hurtMarked = true;
+                caster.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 80, 0));
+                sl.playSound(null, caster.blockPosition(), SoundEvents.FROG_LONG_JUMP, SoundSource.PLAYERS, 1.0f, 1.0f);
+            }
+            case "earth_pillar" -> {
+                BlockPos base = (target != null ? target.blockPosition() : caster.blockPosition()).below();
+                int h = 3 + grade;
+                for (int dy = 1; dy <= h; dy++) {
+                    BlockPos p = base.above(dy);
+                    if (sl.getBlockState(p).isAir()) {
+                        sl.setBlockAndUpdate(p, Blocks.DIRT.defaultBlockState());
+                    }
+                }
+                if (target != null) {
+                    target.teleportTo(target.getX(), base.getY() + h + 1.1, target.getZ());
+                } else {
+                    caster.teleportTo(caster.getX(), base.getY() + h + 1.1, caster.getZ());
+                }
+                sl.playSound(null, base, SoundEvents.GRAVEL_PLACE, SoundSource.BLOCKS, 1.0f, 0.8f);
+            }
+            case "smelt_ray" -> {
+                ItemStack off = caster.getOffhandItem();
+                if (!off.isEmpty()) {
+                    var opt = sl.getRecipeManager().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.SMELTING,
+                            new net.minecraft.world.SimpleContainer(off), sl);
+                    if (opt.isPresent()) {
+                        ItemStack res = opt.get().getResultItem(sl.registryAccess()).copy();
+                        res.setCount(off.getCount());
+                        caster.setItemSlot(EquipmentSlot.OFFHAND, res);
+                        sl.playSound(null, caster.blockPosition(), SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 0.9f, 1.2f);
+                    }
+                } else if (blockHit.getType() == HitResult.Type.BLOCK) {
+                    BlockPos bp = blockHit.getBlockPos();
+                    ItemStack drop = new ItemStack(sl.getBlockState(bp).getBlock().asItem());
+                    var opt = sl.getRecipeManager().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.SMELTING,
+                            new net.minecraft.world.SimpleContainer(drop), sl);
+                    if (opt.isPresent()) {
+                        sl.destroyBlock(bp, false, caster);
+                        sl.addFreshEntity(new ItemEntity(sl, bp.getX() + 0.5, bp.getY() + 0.5, bp.getZ() + 0.5,
+                                opt.get().getResultItem(sl.registryAccess()).copy()));
+                    }
+                }
+            }
+            case "excavation" -> {
+                Vec3 eye = caster.getEyePosition();
+                Vec3 look = caster.getLookAngle().normalize();
+                for (int d = 1; d <= 5 + grade; d++) {
+                    BlockPos bp = BlockPos.containing(eye.add(look.scale(d)));
+                    BlockState st = sl.getBlockState(bp);
+                    if (!st.isAir() && st.getDestroySpeed(sl, bp) >= 0f && st.getDestroySpeed(sl, bp) <= 6.0f && st.getFluidState().isEmpty()) {
+                        sl.destroyBlock(bp, true, caster);
+                    }
+                }
+            }
+            case "broomsummon" -> {
+                caster.setDeltaMovement(caster.getLookAngle().x * 1.1, 1.05, caster.getLookAngle().z * 1.1);
+                caster.hurtMarked = true;
+                caster.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 240, 0));
+                sl.sendParticles(ParticleTypes.CLOUD, caster.getX(), caster.getY(), caster.getZ(), 18, 0.4, 0.2, 0.4, 0.05);
+            }
+            case "ethereal_vault" -> {
+                caster.openMenu(new net.minecraft.world.SimpleMenuProvider(
+                        (id, inv, pl) -> net.minecraft.world.inventory.ChestMenu.threeRows(id, inv, pl.getEnderChestInventory()),
+                        Component.literal("Bóveda Etérea")));
+            }
+            case "piertotum" -> {
+                BlockPos sp = blockHit.getType() == HitResult.Type.BLOCK
+                        ? blockHit.getBlockPos().relative(blockHit.getDirection())
+                        : caster.blockPosition().relative(caster.getDirection(), 2);
+                var golem = EntityType.IRON_GOLEM.create(sl);
+                if (golem != null) {
+                    golem.moveTo(sp.getX() + 0.5, sp.getY(), sp.getZ() + 0.5, caster.getYRot(), 0);
+                    golem.setPlayerCreated(true);
+                    golem.setCustomName(Component.literal("Guardián de " + caster.getGameProfile().getName()));
+                    sl.addFreshEntity(golem);
+                    sl.playSound(null, sp, SoundEvents.IRON_GOLEM_REPAIR, SoundSource.PLAYERS, 1.0f, 0.9f);
+                }
+            }
+            case "speculum_mutatio" -> {
+                var clone = com.brianchirinos.witcheryexpansion.entity.ModEntities.MIRROR_CLONE.get().create(sl);
+                if (clone != null) {
+                    clone.moveTo(caster.getX(), caster.getY(), caster.getZ(), caster.getYRot(), 0);
+                    sl.addFreshEntity(clone);
+                }
+                Vec3 back = caster.getLookAngle().scale(-4.0);
+                caster.setDeltaMovement(back.x, 0.25, back.z);
+                caster.hurtMarked = true;
+                caster.addEffect(new MobEffectInstance(ModEffects.PHASE_WALK.get(), 80, 0));
+            }
+            case "portus_personal" -> {
+                var pd = caster.getPersistentData();
+                if (caster.isShiftKeyDown() || !pd.contains("WITCPortusX")) {
+                    pd.putDouble("WITCPortusX", caster.getX());
+                    pd.putDouble("WITCPortusY", caster.getY());
+                    pd.putDouble("WITCPortusZ", caster.getZ());
+                    caster.sendSystemMessage(Component.literal("✦ [Portus Personal] Ancla fijada en tu posición actual.").withStyle(ChatFormatting.AQUA));
+                } else {
+                    caster.teleportTo(pd.getDouble("WITCPortusX"), pd.getDouble("WITCPortusY"), pd.getDouble("WITCPortusZ"));
+                    sl.playSound(null, caster.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0f, 1.2f);
+                }
+            }
+            case "engorgio" -> {
+                LivingEntity t = (target != null && !caster.isShiftKeyDown()) ? target : caster;
+                t.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 240 + durBonus, grade >= 3 ? 1 : 0));
+                t.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 300 + durBonus, 1));
+                t.addEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 300 + durBonus, 0));
+            }
+            // --- NEW DARK ARTS ---
+            case "fiendfyre" -> {
+                BlockPos center = target != null ? target.blockPosition() : blockHit.getBlockPos();
+                sl.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, center.getX() + 0.5, center.getY() + 1.0, center.getZ() + 0.5, 70, 2.5, 1.2, 2.5, 0.08);
+                for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, new AABB(center).inflate(5.0), e -> e != caster)) {
+                    e.setSecondsOnFire(10 + grade * 2);
+                    e.hurt(sl.damageSources().indirectMagic(caster, caster), 11.5f * powerMult);
+                }
+                for (int i = 0; i < 6; i++) {
+                    BlockPos fp = center.offset(sl.random.nextInt(5) - 2, 0, sl.random.nextInt(5) - 2);
+                    if (sl.getBlockState(fp).isAir() && sl.getBlockState(fp.below()).isSolid()) {
+                        sl.setBlockAndUpdate(fp, Blocks.SOUL_FIRE.defaultBlockState());
+                    }
+                }
+            }
+            case "ignianima" -> {
+                if (target != null) {
+                    target.setSecondsOnFire(8);
+                    target.addEffect(new MobEffectInstance(MobEffects.WITHER, 160 + durBonus, 1));
+                    target.hurt(sl.damageSources().indirectMagic(caster, caster), 9.0f * powerMult);
+                    data.addInfusionEnergy(20f);
+                    caster.addEffect(new MobEffectInstance(ModEffects.MANA_SIPHON.get(), 160, 0));
+                }
+            }
+            case "tormentum" -> {
+                if (target != null) {
+                    target.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 200 + durBonus, 0));
+                    target.addEffect(new MobEffectInstance(ModEffects.ETHEREAL_CHAINS.get(), 160 + durBonus, 1));
+                    target.addEffect(new MobEffectInstance(ModEffects.FRAILTY.get(), 200, 1));
+                    target.hurt(sl.damageSources().indirectMagic(caster, caster), 9.5f * powerMult);
+                }
+            }
+            case "carnosa_diem" -> {
+                if (target != null) {
+                    float dmg = 9.0f * powerMult;
+                    target.hurt(sl.damageSources().indirectMagic(caster, caster), dmg);
+                    caster.heal(dmg * 0.55f);
+                    caster.addEffect(new MobEffectInstance(ModEffects.LIFESTEAL.get(), 240 + durBonus, 0));
+                }
+            }
+            case "obliviate" -> {
+                for (Mob mob : sl.getEntitiesOfClass(Mob.class, new AABB(caster.blockPosition()).inflate(14.0))) {
+                    mob.setTarget(null);
+                    mob.addEffect(new MobEffectInstance(ModEffects.PACIFIED.get(), 200 + durBonus, 0));
+                }
+                sl.sendParticles(ParticleTypes.ENCHANT, caster.getX(), caster.getY() + 1.2, caster.getZ(), 40, 2.5, 0.8, 2.5, 0.1);
+            }
+            case "taglock_hex" -> {
+                if (target != null) {
+                    target.addEffect(new MobEffectInstance(ModEffects.VOODOO_LINK.get(), 400 + durBonus, 0));
+                    target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 400, 0));
+                    caster.displayClientMessage(Component.literal("✦ [Maleficio Taglock] " + target.getName().getString() + " quedó enlazado.").withStyle(ChatFormatting.DARK_PURPLE), true);
+                }
+            }
+            case "confringo" -> {
+                Vec3 c = target != null ? target.position() : blockHit.getLocation();
+                sl.sendParticles(ParticleTypes.FLAME, c.x, c.y + 0.8, c.z, 50, 1.5, 0.8, 1.5, 0.12);
+                sl.playSound(null, BlockPos.containing(c), SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 0.9f, 1.1f);
+                for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, new AABB(BlockPos.containing(c)).inflate(4.5), e -> e != caster)) {
+                    e.setSecondsOnFire(7);
+                    e.hurt(sl.damageSources().indirectMagic(caster, caster), 10.0f * powerMult);
+                    Vec3 push = e.position().subtract(c).normalize().scale(1.2);
+                    e.setDeltaMovement(push.x, 0.4, push.z);
+                    e.hurtMarked = true;
+                }
+            }
+            case "descendo" -> {
+                if (target != null) {
+                    target.setDeltaMovement(0, -1.8, 0);
+                    target.hurtMarked = true;
+                    target.hurt(sl.damageSources().fall(), 8.0f * powerMult);
+                    target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 120 + durBonus, 2));
                 }
             }
         }
