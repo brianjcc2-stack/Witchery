@@ -1,6 +1,6 @@
 package com.brianchirinos.witcheryexpansion.command;
 
-import com.brianchirinos.witcheryexpansion.coven.BabaYagaMentor;
+import com.brianchirinos.witcheryexpansion.coven.BabaYagaLLMClient;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import net.minecraft.ChatFormatting;
@@ -31,10 +31,10 @@ public final class BabaYagaCommand {
     }
 
     private static int answer(ServerPlayer player, String question) {
-        String reply = BabaYagaMentor.consult(player, question);
-        player.sendSystemMessage(Component.literal("✦ [Baba Yaga] ")
-                .withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD)
-                .append(Component.literal(reply).withStyle(ChatFormatting.LIGHT_PURPLE)));
+        BabaYagaLLMClient.consultAsync(player, question, reply ->
+                player.sendSystemMessage(Component.literal("✦ [Baba Yaga] ")
+                        .withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD)
+                        .append(Component.literal(reply).withStyle(ChatFormatting.LIGHT_PURPLE))));
         return 1;
     }
 }

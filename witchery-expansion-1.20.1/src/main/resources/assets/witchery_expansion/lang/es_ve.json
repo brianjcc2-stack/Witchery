@@ -495,5 +495,17 @@
   "effect.witchery_expansion.bouncy_world": "Piso de Slime",
   "effect.witchery_expansion.lead_weight": "Sello de Gravedad",
   "effect.witchery_expansion.prey_scent": "Olor a Presa",
-  "effect.witchery_expansion.shadow_blink": "Salto de Sombra"
+  "effect.witchery_expansion.shadow_blink": "Salto de Sombra",
+  "effect.witchery_expansion.piglin_truce": "Paz del Nether",
+  "effect.witchery_expansion.glow_aura": "Linterna Viviente",
+  "effect.witchery_expansion.double_jump": "Doble Salto",
+  "effect.witchery_expansion.stone_statue": "Estatua de Piedra",
+  "effect.witchery_expansion.recall_sip": "Bolsillo de Emergencia",
+  "effect.witchery_expansion.ink_splash": "Ceguera de Tinta",
+  "effect.witchery_expansion.phantom_strike": "Doble Golpe",
+  "effect.witchery_expansion.sticky_hands": "Desterrar Arma",
+  "effect.witchery_expansion.heat_vision": "Vista de Depredador",
+  "effect.witchery_expansion.bell_curse": "Eco de Ruido",
+  "effect.witchery_expansion.soft_dig": "Martillo de Arena",
+  "effect.witchery_expansion.calm_seas": "Suerte de Barco"
 }

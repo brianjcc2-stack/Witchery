@@ -1,6 +1,6 @@
 package com.brianchirinos.witcheryexpansion.network;
 
-import com.brianchirinos.witcheryexpansion.coven.BabaYagaMentor;
+import com.brianchirinos.witcheryexpansion.coven.BabaYagaLLMClient;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -32,11 +32,12 @@ public class BabaYagaAskPacket {
         ctx.get().enqueueWork(() -> {
             ServerPlayer player = ctx.get().getSender();
             if (player == null) return;
-            String reply = BabaYagaMentor.consult(player, msg.question);
-            ModNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new BabaYagaReplyPacket(reply));
-            player.sendSystemMessage(Component.literal("✦ [Baba Yaga] ")
-                    .withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD)
-                    .append(Component.literal(reply).withStyle(ChatFormatting.LIGHT_PURPLE)));
+            BabaYagaLLMClient.consultAsync(player, msg.question, reply -> {
+                ModNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new BabaYagaReplyPacket(reply));
+                player.sendSystemMessage(Component.literal("✦ [Baba Yaga] ")
+                        .withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD)
+                        .append(Component.literal(reply).withStyle(ChatFormatting.LIGHT_PURPLE)));
+            });
         });
         ctx.get().setPacketHandled(true);
     }

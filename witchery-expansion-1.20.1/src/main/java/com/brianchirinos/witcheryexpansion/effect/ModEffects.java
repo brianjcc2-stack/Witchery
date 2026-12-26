@@ -175,6 +175,45 @@ public final class ModEffects {
     public static final RegistryObject<MobEffect> SHADOW_BLINK = EFFECTS.register("shadow_blink",
             () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0x37474F));
 
+    // --- Tanda 3: New Brew Effects (Nether, Combat, Stealth, Utility, Fun) ---
+    public static final RegistryObject<MobEffect> PIGLIN_TRUCE = EFFECTS.register("piglin_truce",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0xFFB300));
+
+    public static final RegistryObject<MobEffect> GLOW_AURA = EFFECTS.register("glow_aura",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0xFFF59D));
+
+    public static final RegistryObject<MobEffect> DOUBLE_JUMP = EFFECTS.register("double_jump",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0xB3E5FC));
+
+    public static final RegistryObject<MobEffect> STONE_STATUE = EFFECTS.register("stone_statue",
+            () -> new CustomMobEffect(MobEffectCategory.HARMFUL, 0x90A4AE)
+                    .addAttributeModifier(Attributes.MOVEMENT_SPEED, "7107DE5E-7CE8-4030-940E-514C1F160905",
+                            -1.0D, AttributeModifier.Operation.MULTIPLY_TOTAL));
+
+    public static final RegistryObject<MobEffect> RECALL_SIP = EFFECTS.register("recall_sip",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0x4DD0E1));
+
+    public static final RegistryObject<MobEffect> INK_SPLASH = EFFECTS.register("ink_splash",
+            () -> new CustomMobEffect(MobEffectCategory.HARMFUL, 0x263238));
+
+    public static final RegistryObject<MobEffect> PHANTOM_STRIKE = EFFECTS.register("phantom_strike",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0x9575CD));
+
+    public static final RegistryObject<MobEffect> STICKY_HANDS = EFFECTS.register("sticky_hands",
+            () -> new CustomMobEffect(MobEffectCategory.HARMFUL, 0x8D6E63));
+
+    public static final RegistryObject<MobEffect> HEAT_VISION = EFFECTS.register("heat_vision",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0xEF5350));
+
+    public static final RegistryObject<MobEffect> BELL_CURSE = EFFECTS.register("bell_curse",
+            () -> new CustomMobEffect(MobEffectCategory.HARMFUL, 0xFF7043));
+
+    public static final RegistryObject<MobEffect> SOFT_DIG = EFFECTS.register("soft_dig",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0xD7CCC8));
+
+    public static final RegistryObject<MobEffect> CALM_SEAS = EFFECTS.register("calm_seas",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0x29B6F6));
+
     private ModEffects() {
     }
 

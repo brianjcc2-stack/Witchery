@@ -15,9 +15,13 @@ import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.Bee;
+import net.minecraft.world.entity.monster.Creeper;
+import net.minecraft.world.entity.monster.Drowned;
 import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.entity.monster.Phantom;
+import net.minecraft.world.entity.monster.piglin.AbstractPiglin;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -164,6 +168,76 @@ public final class BrewEffectsHandler {
                 sp.getPersistentData().putLong("WITCShadowBlinkCd", sl.getGameTime() + 60L);
             }
         }
+
+        // Glow Aura: keep Darkness cleared & emit subtle light sparkles
+        if (sp.hasEffect(ModEffects.GLOW_AURA.get())) {
+            sp.removeEffect(MobEffects.DARKNESS);
+            if (sp.tickCount % 6 == 0) {
+                sl.sendParticles(ParticleTypes.END_ROD, sp.getX(), sp.getY() + 1.4D, sp.getZ(), 1, 0.35D, 0.35D, 0.35D, 0.0D);
+            }
+        }
+
+        // Double Jump: crouch tap mid-air once per landing for an agile upward boost
+        if (sp.hasEffect(ModEffects.DOUBLE_JUMP.get())) {
+            if (sp.onGround()) {
+                sp.getPersistentData().putBoolean("WITCDoubleJumpReady", true);
+            } else if (sp.isShiftKeyDown() && sp.getPersistentData().getBoolean("WITCDoubleJumpReady")) {
+                sp.getPersistentData().putBoolean("WITCDoubleJumpReady", false);
+                Vec3 v = sp.getDeltaMovement();
+                Vec3 look = sp.getLookAngle();
+                sp.setDeltaMovement(v.x + look.x * 0.35D, 0.62D, v.z + look.z * 0.35D);
+                sp.fallDistance = 0.0F;
+                sp.hurtMarked = true;
+                sl.sendParticles(ParticleTypes.CLOUD, sp.getX(), sp.getY(), sp.getZ(), 10, 0.3D, 0.1D, 0.3D, 0.03D);
+            }
+        }
+
+        // Recall Sip: record origin on first tick
+        if (sp.hasEffect(ModEffects.RECALL_SIP.get()) && !sp.getPersistentData().getBoolean("WITCRecallArmed")) {
+            sp.getPersistentData().putBoolean("WITCRecallArmed", true);
+            sp.getPersistentData().putDouble("WITCRecallX", sp.getX());
+            sp.getPersistentData().putDouble("WITCRecallY", sp.getY());
+            sp.getPersistentData().putDouble("WITCRecallZ", sp.getZ());
+        }
+
+        // Ink Splash: dense squid-ink blindness
+        if (sp.hasEffect(ModEffects.INK_SPLASH.get())) {
+            sp.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 40, 0, false, false));
+            if (sp.tickCount % 5 == 0) {
+                sl.sendParticles(ParticleTypes.SQUID_INK, sp.getX(), sp.getY() + 1.4D, sp.getZ(), 6, 0.3D, 0.3D, 0.3D, 0.02D);
+            }
+        }
+
+        // Heat Vision: highlight entities in 24 blocks periodically
+        if (sp.hasEffect(ModEffects.HEAT_VISION.get()) && sp.tickCount % 40 == 0) {
+            for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, new AABB(sp.blockPosition()).inflate(24.0D), e -> e != sp)) {
+                e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 50, 0, false, false));
+            }
+        }
+
+        // Bell Curse: ring loudly every 4s drawing nearby mobs
+        if (sp.hasEffect(ModEffects.BELL_CURSE.get()) && sp.tickCount % 80 == 0) {
+            sl.playSound(null, sp.blockPosition(), SoundEvents.BELL_BLOCK, SoundSource.PLAYERS, 1.0F, 0.9F);
+            for (Mob mob : sl.getEntitiesOfClass(Mob.class, new AABB(sp.blockPosition()).inflate(20.0D))) {
+                if (mob instanceof net.minecraft.world.entity.monster.Monster) {
+                    mob.setTarget(sp);
+                }
+            }
+        }
+
+        // Soft Dig: shatter falling sand/gravel right above head safely
+        if (sp.hasEffect(ModEffects.SOFT_DIG.get()) && sp.tickCount % 4 == 0) {
+            BlockPos above = sp.blockPosition().above(2);
+            BlockState st = sl.getBlockState(above);
+            if (st.is(Blocks.SAND) || st.is(Blocks.GRAVEL) || st.is(Blocks.RED_SAND)) {
+                sl.destroyBlock(above, true, sp);
+            }
+        }
+
+        // Sticky Hands: lock held item briefly with cooldown for PvP
+        if (sp.hasEffect(ModEffects.STICKY_HANDS.get()) && sp.tickCount % 20 == 0 && !sp.getMainHandItem().isEmpty()) {
+            sp.getCooldowns().addCooldown(sp.getMainHandItem().getItem(), 25);
+        }
     }
 
     @SubscribeEvent
@@ -224,6 +298,11 @@ public final class BrewEffectsHandler {
                 event.setCanceled(true);
             } else if (event.getEntity() instanceof Bee && player.hasEffect(ModEffects.BEE_FRIEND.get())) {
                 event.setCanceled(true);
+            } else if (event.getEntity() instanceof AbstractPiglin && player.hasEffect(ModEffects.PIGLIN_TRUCE.get())) {
+                event.setCanceled(true);
+            } else if ((event.getEntity() instanceof Creeper || event.getEntity() instanceof Drowned)
+                    && player.hasEffect(ModEffects.CALM_SEAS.get())) {
+                event.setCanceled(true);
             }
         }
     }
@@ -260,6 +339,14 @@ public final class BrewEffectsHandler {
             if (entity.level() instanceof ServerLevel sl) {
                 sl.sendParticles(ParticleTypes.WITCH, entity.getX(), entity.getY() + 1.0D, entity.getZ(), 28, 0.5D, 0.6D, 0.5D, 0.1D);
             }
+        } else if (event.getEffectInstance().getEffect() == ModEffects.RECALL_SIP.get()
+                && entity instanceof ServerPlayer sp && sp.getPersistentData().getBoolean("WITCRecallArmed")) {
+            sp.getPersistentData().putBoolean("WITCRecallArmed", false);
+            double x = sp.getPersistentData().getDouble("WITCRecallX");
+            double y = sp.getPersistentData().getDouble("WITCRecallY");
+            double z = sp.getPersistentData().getDouble("WITCRecallZ");
+            sp.teleportTo(x, y, z);
+            sp.level().playSound(null, sp.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.9F, 1.3F);
         }
     }
 
@@ -267,6 +354,23 @@ public final class BrewEffectsHandler {
     public static void onLivingHurt(LivingHurtEvent event) {
         LivingEntity victim = event.getEntity();
         if (victim.level().isClientSide) return;
+
+        // Stone Statue: extra damage when hit with a pickaxe
+        if (victim.hasEffect(ModEffects.STONE_STATUE.get())
+                && event.getSource().getEntity() instanceof LivingEntity striker
+                && striker.getMainHandItem().getItem() instanceof PickaxeItem) {
+            event.setAmount(event.getAmount() * 1.75F);
+        }
+
+        // Phantom Strike: bonus 40% magic echo damage on melee hits
+        if (event.getSource().getEntity() instanceof LivingEntity attacker
+                && attacker != victim
+                && attacker.hasEffect(ModEffects.PHANTOM_STRIKE.get())
+                && !event.getSource().is(net.minecraft.world.damagesource.DamageTypes.MAGIC)
+                && !event.getSource().is(net.minecraft.world.damagesource.DamageTypes.INDIRECT_MAGIC)) {
+            float echo = Math.min(8.0F, event.getAmount() * 0.4F);
+            victim.hurt(victim.level().damageSources().indirectMagic(attacker, attacker), echo);
+        }
 
         // Mist Escape: when dropping low on health, turn into smoke briefly and escape
         if (victim.hasEffect(ModEffects.MIST_ESCAPE.get()) && (victim.getHealth() - event.getAmount()) <= 8.0F) {
