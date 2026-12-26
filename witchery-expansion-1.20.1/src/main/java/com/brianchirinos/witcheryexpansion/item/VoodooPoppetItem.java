@@ -35,7 +35,6 @@ import java.util.UUID;
  *   1 = Voodoo Yank & Shieldbreaker (arrastra a jefes/brujas rivales o quiebra su guardia a distancia)
  *   2 = Needle of Silence & Frailty (apuñala el muñeco silenciando y debilitando a la víctima)
  */
-@Mod.EventBusSubscriber(modid = WitcheryExpansion.MOD_ID)
 public class VoodooPoppetItem extends Item {
     public static final int MODE_DEATH_WARD = 0;
     public static final int MODE_VOODOO_YANK = 1;

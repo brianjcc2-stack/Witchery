@@ -127,7 +127,7 @@ public final class BabaYagaLLMClient {
         String favDirective = isFav
                 ? playerName + " es tu APRENDIZ PREDILECTO/A: eres protectora y permisiva con él/ella. "
                   + "Puedes usar etiquetas ocultas al final de tu respuesta según lo que pida: "
-                  + "[[GIVE:namespace:item_id:cantidad]] (ej. [[GIVE:witchery_expansion:mystic_branch:1]], [[GIVE:witchery_expansion:boline:1]], [[GIVE:witchery_expansion:ritual_candle:4]], [[GIVE:witchery_expansion:soul_infusion_focus:1]]), "
+                  + "[[GIVE:namespace:item_id:cantidad]] (ej. [[GIVE:witchery:mystic_branch:1]], [[GIVE:witchery:boline:1]], [[GIVE:witchery_expansion:ritual_candle:4]], [[GIVE:witchery_expansion:soul_infusion_focus:1]]), "
                   + "[[TIME:day|night|noon|midnight]], [[WEATHER:clear|rain|thunder]], [[HEAL]], [[CLEAR_HOSTILES:24]], [[ENERGY:200]]. "
                 : "";
         String systemPrompt = "Eres Baba Yaga, enciclopedia viva y mentora suprema de Witchery y Witchery Expansion. "
@@ -181,7 +181,7 @@ public final class BabaYagaLLMClient {
             String ql = userPrompt.toLowerCase();
             if ((ql.contains("dame") || ql.contains("regala") || ql.contains("quiero"))
                     && (ql.contains("mystic branch") || ql.contains("rama mistica") || ql.contains("rama mística"))) {
-                giveItemById(player, "witchery_expansion:mystic_branch", 1);
+                giveItemById(player, "witchery:mystic_branch", 1);
             }
         }
 

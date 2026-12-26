@@ -94,11 +94,9 @@ public final class ModBlocks {
     public static final RegistryObject<Block> ROCKING_CHAIR = registerWithItem("rocking_chair",
             () -> new RockingChairBlock(woodFurnitureProps()));
 
-    // New Stations: Owlery Perch, Spinning Wheel & Magic Pocket-Mansion Mirror
+    // New Stations: Owlery Perch & Magic Pocket-Mansion Mirror (spinning_wheel uses native witchery:spinning_wheel)
     public static final RegistryObject<Block> OWLERY_PERCH = registerWithItem("owlery_perch",
             () -> new OwleryPerchBlock(woodFurnitureProps()));
-    public static final RegistryObject<Block> SPINNING_WHEEL = registerWithItem("spinning_wheel",
-            () -> new SpinningWheelBlock(woodFurnitureProps()));
     public static final RegistryObject<Block> MAGIC_MIRROR = registerWithItem("magic_mirror",
             () -> new MagicMirrorBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.QUARTZ)

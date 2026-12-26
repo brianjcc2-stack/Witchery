@@ -29,9 +29,6 @@ public final class ModItems {
     public static final RegistryObject<Item> ARCANE_GRIMOIRE = ITEMS.register("arcane_grimoire",
             () -> new ItemExpansionGrimoire(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
 
-    public static final RegistryObject<Item> MYSTIC_BRANCH = ITEMS.register("mystic_branch",
-            () -> new MysticBranchItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
-
     public static final RegistryObject<Item> SOUL_INFUSION_FOCUS = ITEMS.register("soul_infusion_focus",
             () -> new SoulInfusionFocusItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
 
@@ -45,33 +42,12 @@ public final class ModItems {
     public static final RegistryObject<Item> BLOOD_CROWN_COIN = ITEMS.register("blood_crown_coin",
             () -> new WitchCoinItem(WitchCoinItem.CoinTier.CROWN, new Item.Properties().stacksTo(64).rarity(Rarity.RARE)));
 
-    public static final RegistryObject<Item> BOLINE = ITEMS.register("boline",
-            () -> new BolineKnifeItem(new Item.Properties().durability(384).rarity(Rarity.UNCOMMON)));
-
     public static final RegistryObject<Item> OWL_ORDER_SCROLL = ITEMS.register("owl_order_scroll",
             () -> new OwlOrderScrollItem(new Item.Properties().stacksTo(16)));
 
-    public static final RegistryObject<Item> SPANISH_MOSS = ITEMS.register("spanish_moss",
-            () -> new Item(new Item.Properties()));
-
-    public static final RegistryObject<Item> EMBER_MOSS = ITEMS.register("ember_moss",
-            () -> new Item(new Item.Properties()));
-
-    public static final RegistryObject<Item> KOBOLDITE_DUST = ITEMS.register("koboldite_dust",
-            () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
-
-    public static final RegistryObject<Item> KOBOLDITE_INGOT = ITEMS.register("koboldite_ingot",
-            () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
-
-    // Tailoring, Voodoo, Divination & Travel
+    // Tailoring, Divination & Travel (boline, spanish_moss, ember_moss, koboldite_*, taglock_kit, voodoo_poppet use native witchery:*)
     public static final RegistryObject<Item> ARCANE_THREAD = ITEMS.register("arcane_thread",
             () -> new ArcaneThreadItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));
-
-    public static final RegistryObject<Item> TAGLOCK_KIT = ITEMS.register("taglock_kit",
-            () -> new TaglockKitItem(new Item.Properties().stacksTo(16)));
-
-    public static final RegistryObject<Item> VOODOO_POPPET = ITEMS.register("voodoo_poppet",
-            () -> new VoodooPoppetItem(new Item.Properties().durability(24).rarity(Rarity.RARE)));
 
     public static final RegistryObject<Item> TAROT_DECK = ITEMS.register("tarot_deck",
             () -> new TarotDeckItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));

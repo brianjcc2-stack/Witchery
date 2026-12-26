@@ -69,9 +69,6 @@ public final class WitcheryCompat {
 
     public static boolean isMysticBranch(ItemStack stack) {
         if (stack.isEmpty()) return false;
-        if (stack.getItem() instanceof com.brianchirinos.witcheryexpansion.item.MysticBranchItem) {
-            return true;
-        }
         ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());
         if (id == null) return false;
         String p = id.getPath();
@@ -81,29 +78,31 @@ public final class WitcheryCompat {
 
     public static boolean isBoline(ItemStack stack) {
         if (stack.isEmpty()) return false;
-        if (stack.getItem() instanceof com.brianchirinos.witcheryexpansion.item.BolineKnifeItem) {
-            return true;
-        }
         ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());
         return id != null && WITCHERY_MOD_ID.equals(id.getNamespace()) && id.getPath().contains("boline");
     }
 
     public static boolean isTaglockKit(ItemStack stack) {
         if (stack.isEmpty()) return false;
-        if (stack.getItem() instanceof com.brianchirinos.witcheryexpansion.item.TaglockKitItem) {
-            return true;
-        }
         ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());
         return id != null && WITCHERY_MOD_ID.equals(id.getNamespace()) && id.getPath().contains("taglock");
     }
 
     public static boolean isVoodooPoppet(ItemStack stack) {
         if (stack.isEmpty()) return false;
-        if (stack.getItem() instanceof com.brianchirinos.witcheryexpansion.item.VoodooPoppetItem) {
-            return true;
-        }
         ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());
         return id != null && WITCHERY_MOD_ID.equals(id.getNamespace()) && id.getPath().contains("poppet");
+    }
+
+    public static boolean isExactVoodooPoppet(ItemStack stack) {
+        if (stack.isEmpty()) return false;
+        ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());
+        return id != null && WITCHERY_MOD_ID.equals(id.getNamespace()) && "voodoo_poppet".equals(id.getPath());
+    }
+
+    public static boolean isSpinningWheel(net.minecraft.world.level.block.state.BlockState state) {
+        ResourceLocation id = ForgeRegistries.BLOCKS.getKey(state.getBlock());
+        return id != null && WITCHERY_MOD_ID.equals(id.getNamespace()) && id.getPath().contains("spinning_wheel");
     }
 
     public static boolean isWitchCauldron(net.minecraft.world.level.block.state.BlockState state) {

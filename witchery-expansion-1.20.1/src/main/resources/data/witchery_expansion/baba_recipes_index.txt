@@ -4,7 +4,6 @@ RECETA|apothecary_pouch|Bolsa del Boticario (Apothecary Pouch)|Crafteo de Bolsa 
 RECETA|arcane_grimoire|Grimorio Maestro del Aquelarre (Master Coven Grimoire)|Crafteo de Grimorio Maestro del Aquelarre (Master Coven Grimoire), x1: book + wood ash (Witchery) + belladonna (Witchery) (sin forma).
 RECETA|arcane_thread|Bobina de Hilo Arcano (Spool of Arcane Thread)|Crafteo de Bobina de Hilo Arcano (Spool of Arcane Thread), x2: string + string + gold nugget + spectral dust (Witchery) (sin forma).
 RECETA|banshee_rose|Rosa Banshee (Banshee Rose)|Crafteo de Rosa Banshee (Banshee Rose), x1: Rosa de Cripta + spectral dust (Witchery) (sin forma).
-RECETA|boline|Boline de Cosecha Astral (Astral Harvest Boline)|Crafteo de Boline de Cosecha Astral (Astral Harvest Boline), x1: Mesa [ I / A ] (I=iron ingot, A=wood ash (Witchery)).
 RECETA|bottomless_satchel|Zurrón Sin Fondo (Bottomless Satchel)|Crafteo de Zurrón Sin Fondo (Bottomless Satchel), x1: Mesa [GEG / EPE / DED] (G=gold ingot, E=attuned stone (Witchery), P=Bolsa del Boticario, D=diamond).
 RECETA|broom_stand|Soporte de Escoba (Broom Stand)|Crafteo de Soporte de Escoba (Broom Stand), x1: Mesa [ S  /  S  / WWW] (S=stick, W=rowan slab (Witchery) o alder slab (Witchery) o hawthorn slab (Witchery)).
 RECETA|custom_brew_flask|Frasco de Brebaje Arcano (Arcane Brew Flask)|Crafteo de Frasco de Brebaje Arcano (Arcane Brew Flask), x2: glass bottle + wood ash (Witchery) + fermented spider eye + gunpowder (sin forma).
@@ -19,13 +18,11 @@ RECETA|herbalist_desk|Mesa de Herbolaria (Herbalist Desk)|Crafteo de Mesa de Her
 RECETA|inquisitor_cloak|Manto del Gran Inquisidor (Grand Inquisitor's Cloak)|Crafteo de Manto del Gran Inquisidor (Grand Inquisitor's Cloak), x1: Mesa [G G / PCP / LLL] (G=gold ingot, P=odour of purity (Witchery), L=leather, C=diamond chestplate).
 RECETA|inquisitor_crossbow|Ballesta del Inquisidor (Inquisitor's Crossbow)|Crafteo de Ballesta del Inquisidor (Inquisitor's Crossbow), x1: Mesa [IGI / GCG /  I ] (I=iron ingot, G=koboldite ingot (Witchery), C=crossbow).
 RECETA|inquisitor_seal|Sello de la Orden del Inquisidor (Seal of the Inquisitor Order)|Crafteo de Sello de la Orden del Inquisidor (Seal of the Inquisitor Order), x1: Mesa [ I  / IGI /  P ] (I=iron ingot, G=gold ingot, P=odour of purity (Witchery)).
-RECETA|koboldite_ingot|Lingote de Koboldita (Koboldite Ingot)|Crafteo de Lingote de Koboldita (Koboldite Ingot), x1: Mesa [KK / GI] (K=koboldite dust (Witchery) o Polvo de Koboldita, G=gold ingot, I=iron ingot).
 RECETA|lilith_penumbra_chalice|Cáliz de Penumbra de Lilith (Lilith's Penumbra Chalice)|Crafteo de Cáliz de Penumbra de Lilith (Lilith's Penumbra Chalice), x1: Mesa [G G / GCG /  R ] (G=gold ingot, C=chalice (Witchery), R=Rosa de Cripta).
 RECETA|magic_mirror|Espejo de Mansión de Bolsillo (Pocket-Mansion Magic Mirror)|Crafteo de Espejo de Mansión de Bolsillo (Pocket-Mansion Magic Mirror), x1: Mesa [GGG / GEG / GQG] (G=gold ingot, E=ender pearl, Q=Espejo de Azogue).
 RECETA|mirror_chestplate|Coraza de Espejo (Mirror Cuirass)|Crafteo de Coraza de Espejo (Mirror Cuirass), x1: Mesa [D D / AGA / DDD] (A=attuned stone (Witchery), G=glass, D=diamond).
 RECETA|mirror_helmet|Corona de Espejo (Mirror Crown)|Crafteo de Corona de Espejo (Mirror Crown), x1: Mesa [AGA / D D] (A=attuned stone (Witchery), G=glass, D=diamond).
 RECETA|moon_rose|Rosa Lunar (Moon Rose)|Crafteo de Rosa Lunar (Moon Rose), x2: poppy + belladonna (Witchery) + glow ink sac (sin forma).
-RECETA|mystic_branch|Rama Mística (Mystic Branch)|Crafteo de Rama Mística (Mystic Branch), x1: Mesa [  A /  S  / F  ] (A=attuned stone (Witchery), S=rowan sapling (Witchery), F=feather).
 RECETA|owl_order_scroll|Pergamino de Encargo por Lechuza (Owl Post Order Scroll)|Crafteo de Pergamino de Encargo por Lechuza (Owl Post Order Scroll), x2: paper + feather + ink sac + wood ash (Witchery) (sin forma).
 RECETA|owlery_perch|Posadero de Correo de Lechuzas (Owl Post Perch)|Crafteo de Posadero de Correo de Lechuzas (Owl Post Perch), x1: Mesa [SFS /  P  / PPP] (S=stick, F=feather, P=rowan planks (Witchery) o alder planks (Witchery) o hawthorn planks (Witchery)).
 RECETA|portkey|Traslador Encantado (Enchanted Portkey)|Crafteo de Traslador Encantado (Enchanted Portkey), x1: leather boots + ender pearl + Polvos Flu (sin forma).
@@ -35,12 +32,9 @@ RECETA|ritual_candle|Vela Ritual (Ritual Candle)|Crafteo de Vela Ritual (Ritual 
 RECETA|rocking_chair|Mecedora de Bruja (Witch's Rocking Chair)|Crafteo de Mecedora de Bruja (Witch's Rocking Chair), x1: Mesa [P   / PPP / S S] (P=rowan planks (Witchery) o alder planks (Witchery) o hawthorn planks (Witchery), S=rowan slab (Witchery) o alder slab (Witchery) o hawthorn slab (Witchery)).
 RECETA|skull_candle|Vela de Calavera (Skull Candle)|Crafteo de Vela de Calavera (Skull Candle), x1: Vela Ritual + bone block (sin forma).
 RECETA|soul_infusion_focus|Mano de Bruja (Witch's Hand)|Crafteo de Mano de Bruja (Witch's Hand), x1: Mesa [ A  / GSG /  L ] (A=attuned stone (Witchery), G=gold ingot, S=spectral dust (Witchery), L=leather).
-RECETA|spinning_wheel|Rueca de Sastrería Oculta (Occult Spinning Wheel)|Crafteo de Rueca de Sastrería Oculta (Occult Spinning Wheel), x1: Mesa [ W  / SPS / PPP] (W=string, S=stick, P=rowan planks (Witchery)).
 RECETA|spirit_chimes|Campanillas Espirituales (Spirit Chimes)|Crafteo de Campanillas Espirituales (Spirit Chimes), x1: Mesa [ S  / AAA / A A] (S=string, A=spectral dust (Witchery)).
 RECETA|sun_rose|Rosa Solar (Sun Rose)|Crafteo de Rosa Solar (Sun Rose), x2: poppy + ember moss (Witchery) (sin forma).
-RECETA|taglock_kit|Kit de Vínculo de Sangre (Taglock) (Taglock Kit)|Crafteo de Kit de Vínculo de Sangre (Taglock) (Taglock Kit), x2: glass bottle + iron nugget + wood ash (Witchery) (sin forma).
 RECETA|tarot_deck|Baraja del Tarot Arcano (Arcane Tarot Deck)|Crafteo de Baraja del Tarot Arcano (Arcane Tarot Deck), x1: Mesa [PAP / PGP / PPP] (P=paper, A=spectral dust (Witchery), G=gold ingot).
 RECETA|void_locket|Relicario del Vacío (Void Locket)|Crafteo de Relicario del Vacío (Void Locket), x1: Mesa [ G  / GEG /  O ] (G=gold ingot, E=ender chest, O=spectral stone (Witchery)).
-RECETA|voodoo_poppet|Muñeco Vudú del Aquelarre (Coven Voodoo Poppet)|Crafteo de Muñeco Vudú del Aquelarre (Coven Voodoo Poppet), x1: Mesa [ M  / SWS /  S ] (M=spanish moss (Witchery), S=string, W=wool).
 RECETA|wild_hunt_horn|Cuerno de la Cacería Salvaje (Horn of the Wild Hunt)|Crafteo de Cuerno de la Cacería Salvaje (Horn of the Wild Hunt), x1: Mesa [B G / BE  /    ] (B=bone, E=exhale of the horned one (Witchery), G=gold ingot).
 RECETA|witch_rack|Perchero de Bruja (Witch Rack)|Crafteo de Perchero de Bruja (Witch Rack), x1: Mesa [S S / WWW / S S] (S=stick, W=rowan planks (Witchery) o alder planks (Witchery) o hawthorn planks (Witchery)).

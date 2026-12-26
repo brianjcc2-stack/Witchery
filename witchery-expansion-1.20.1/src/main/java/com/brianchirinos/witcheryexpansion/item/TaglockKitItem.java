@@ -36,7 +36,6 @@ import java.util.UUID;
  * - Shift + Right-click a Bed to extract the last sleeper's Taglock — UNLESS the bed was purified with Quartz/Salt (offhand),
  *   in which case the thief receives a Decoy Toad link!
  */
-@Mod.EventBusSubscriber(modid = WitcheryExpansion.MOD_ID)
 public class TaglockKitItem extends Item {
     private static final Map<Long, BedTrace> BED_TRACES = new HashMap<>();
 

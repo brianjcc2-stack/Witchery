@@ -201,7 +201,7 @@ public class CovenSisterEntity extends PathfinderMob implements RangedAttackMob 
             if (lastGiftDay != today) {
                 lastGiftDay = today;
                 switch (role) {
-                    case 0 -> sp.addItem(new ItemStack(ModItems.SPANISH_MOSS.get(), 2));
+                    case 0 -> sp.addItem(com.brianchirinos.witcheryexpansion.integration.WitcheryCompat.createResolvedStack(2, net.minecraft.world.item.Items.VINE, "witchery:spanish_moss"));
                     case 1 -> sp.addItem(new ItemStack(ModItems.CUSTOM_BREW_FLASK.get(), 2));
                     case 2 -> sp.addItem(new ItemStack(ModItems.ARCANE_THREAD.get(), 2));
                     case 4 -> sp.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 6000, 1));

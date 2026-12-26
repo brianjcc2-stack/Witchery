@@ -121,7 +121,7 @@ public class OccultMerchantEntity extends PathfinderMob implements Npc, Merchant
         BlockPos center = this.blockPosition();
         for (BlockPos bp : BlockPos.betweenClosed(center.offset(-3, -1, -3), center.offset(3, 1, 3))) {
             if (level().getBlockEntity(bp) instanceof ApothecaryBlockEntity jar) {
-                ItemStack dust = new ItemStack(ModItems.KOBOLDITE_DUST.get(), 1);
+                ItemStack dust = WitcheryCompat.createResolvedStack(1, Items.GLOWSTONE_DUST, "witchery:koboldite_dust");
                 for (int slot = 0; slot < jar.getContainerSize(); slot++) {
                     ItemStack cur = jar.getItem(slot);
                     if (cur.isEmpty()) {
@@ -205,7 +205,7 @@ public class OccultMerchantEntity extends PathfinderMob implements Npc, Merchant
                 list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 2), new ItemStack(Items.CLAY_BALL, 12), 24, 1, 0.02f));
                 list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 2), new ItemStack(Items.BOOK, 3), 16, 2, 0.02f));
                 list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 4), new ItemStack(ModItems.OWL_ORDER_SCROLL.get(), 2), 16, 3, 0.05f));
-                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 5), new ItemStack(ModItems.BOLINE.get(), 1), 8, 5, 0.05f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 5), WitcheryCompat.createResolvedStack(1, Items.SHEARS, "witchery:boline"), 8, 5, 0.05f));
                 list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 6), new ItemStack(ModItems.ARCANE_GRIMOIRE.get(), 1), 4, 8, 0.05f));
             }
             case ROLE_GOBLIN_TRADER -> {
@@ -216,8 +216,8 @@ public class OccultMerchantEntity extends PathfinderMob implements Npc, Merchant
                     list.add(new MerchantOffer(new ItemStack(Items.GOLD_INGOT, 4), silver.copyWithCount(1), remainingDaily, 4, 0.05f));
                 }
                 // Koboldite trades without extreme RNG!
-                list.add(new MerchantOffer(lunar.copyWithCount(5), new ItemStack(Items.BREAD, 2), new ItemStack(ModItems.KOBOLDITE_DUST.get(), 2), 16, 5, 0.05f));
-                list.add(new MerchantOffer(silver.copyWithCount(2), new ItemStack(Items.GOLD_INGOT, 1), new ItemStack(ModItems.KOBOLDITE_INGOT.get(), 1), 12, 8, 0.05f));
+                list.add(new MerchantOffer(lunar.copyWithCount(5), new ItemStack(Items.BREAD, 2), WitcheryCompat.createResolvedStack(2, Items.GLOWSTONE_DUST, "witchery:koboldite_dust"), 16, 5, 0.05f));
+                list.add(new MerchantOffer(silver.copyWithCount(2), new ItemStack(Items.GOLD_INGOT, 1), WitcheryCompat.createResolvedStack(1, Items.GOLD_INGOT, "witchery:koboldite_ingot"), 12, 8, 0.05f));
                 list.add(new MerchantOffer(lunar.copyWithCount(3), new ItemStack(Items.CALCITE, 8), 20, 2, 0.02f));
                 list.add(new MerchantOffer(lunar.copyWithCount(4), new ItemStack(Items.AMETHYST_SHARD, 6), 20, 2, 0.02f));
             }
@@ -228,13 +228,13 @@ public class OccultMerchantEntity extends PathfinderMob implements Npc, Merchant
                 list.add(new MerchantOffer(lunar.copyWithCount(5), new ItemStack(Items.NETHER_WART, 8), 16, 3, 0.05f));
                 list.add(new MerchantOffer(lunar.copyWithCount(6), new ItemStack(Items.MAGMA_CREAM, 4), 16, 3, 0.05f));
                 list.add(new MerchantOffer(silver.copyWithCount(2), new ItemStack(ModBlocks.SKULL_CANDLE.get(), 2), 8, 6, 0.05f));
-                list.add(new MerchantOffer(silver.copyWithCount(3), new ItemStack(ModItems.TAGLOCK_KIT.get(), 4), 12, 6, 0.05f));
+                list.add(new MerchantOffer(silver.copyWithCount(3), WitcheryCompat.createResolvedStack(4, Items.GLASS_BOTTLE, "witchery:taglock_kit"), 12, 6, 0.05f));
                 list.add(new MerchantOffer(crown.copyWithCount(1), new ItemStack(Items.TOTEM_OF_UNDYING, 1), 2, 15, 0.05f));
             }
             default -> {
                 // Nocturnal Peddler (Knockturn Alley rare biome flora, cauldron parts & wand cores)
-                list.add(new MerchantOffer(lunar.copyWithCount(4), new ItemStack(ModItems.SPANISH_MOSS.get(), 3), 16, 4, 0.05f));
-                list.add(new MerchantOffer(lunar.copyWithCount(4), new ItemStack(ModItems.EMBER_MOSS.get(), 3), 16, 4, 0.05f));
+                list.add(new MerchantOffer(lunar.copyWithCount(4), WitcheryCompat.createResolvedStack(3, Items.VINE, "witchery:spanish_moss"), 16, 4, 0.05f));
+                list.add(new MerchantOffer(lunar.copyWithCount(4), WitcheryCompat.createResolvedStack(3, Items.VINE, "witchery:ember_moss"), 16, 4, 0.05f));
                 list.add(new MerchantOffer(lunar.copyWithCount(6), WitcheryCompat.createResolvedStack(3, Items.RABBIT_FOOT, "witchery:toe_of_frog"), 16, 4, 0.05f));
                 list.add(new MerchantOffer(lunar.copyWithCount(5), WitcheryCompat.createResolvedStack(4, Items.PHANTOM_MEMBRANE, "witchery:wool_of_bat"), 16, 4, 0.05f));
                 list.add(new MerchantOffer(lunar.copyWithCount(5), WitcheryCompat.createResolvedStack(4, Items.BONE, "witchery:tongue_of_dog"), 16, 4, 0.05f));

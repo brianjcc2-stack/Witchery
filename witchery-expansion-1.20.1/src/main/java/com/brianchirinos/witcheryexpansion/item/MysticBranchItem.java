@@ -120,7 +120,7 @@ public class MysticBranchItem extends Item {
             if (off.is(Items.OAK_SAPLING) || off.is(ModBlocks.MOON_ROSE.get().asItem()) || wp.equals("rowan_sapling")) {
                 wand.getOrCreateTag().putString("WandWood", WandWood.ROWAN.id);
                 changed = true;
-            } else if (off.is(Items.BIRCH_SAPLING) || off.is(ModItems.SPANISH_MOSS.get()) || wp.equals("alder_sapling") || wp.equals("spanish_moss")) {
+            } else if (off.is(Items.BIRCH_SAPLING) || wp.equals("alder_sapling") || wp.equals("spanish_moss")) {
                 wand.getOrCreateTag().putString("WandWood", WandWood.ALDER.id);
                 changed = true;
             } else if (off.is(Items.DARK_OAK_SAPLING) || off.is(ModBlocks.GRAVE_ROSE.get().asItem()) || wp.equals("hawthorn_sapling")) {
@@ -135,7 +135,7 @@ public class MysticBranchItem extends Item {
             } else if (off.is(ModBlocks.BANSHEE_ROSE.get().asItem()) || off.is(Items.PHANTOM_MEMBRANE)) {
                 wand.getOrCreateTag().putString("WandCore", WandCore.BANSHEE_HAIR.id);
                 changed = true;
-            } else if (off.is(Items.MOSS_BLOCK) || off.is(ModItems.EMBER_MOSS.get())) {
+            } else if (off.is(Items.MOSS_BLOCK) || wp.equals("ember_moss")) {
                 wand.getOrCreateTag().putString("WandCore", WandCore.ENT_SPLINTER.id);
                 changed = true;
             }

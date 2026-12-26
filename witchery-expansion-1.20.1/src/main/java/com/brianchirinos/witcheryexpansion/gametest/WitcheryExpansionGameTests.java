@@ -112,7 +112,11 @@ public class WitcheryExpansionGameTests {
         }
         helper.setBlock(new BlockPos(2, 1, 1), ModBlocks.HORROCRUX_RELIQUARY.get());
         helper.setBlock(new BlockPos(0, 1, 0), ModBlocks.OWLERY_PERCH.get());
-        helper.setBlock(new BlockPos(0, 1, 2), ModBlocks.SPINNING_WHEEL.get());
+        net.minecraft.world.level.block.Block wheel = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(
+                new net.minecraft.resources.ResourceLocation("witchery", "spinning_wheel"));
+        if (wheel != null && wheel != net.minecraft.world.level.block.Blocks.AIR) {
+            helper.setBlock(new BlockPos(0, 1, 2), wheel);
+        }
         helper.setBlock(new BlockPos(2, 1, 0), ModBlocks.MAGIC_MIRROR.get());
 
         // 4. Verify entities & Symbology

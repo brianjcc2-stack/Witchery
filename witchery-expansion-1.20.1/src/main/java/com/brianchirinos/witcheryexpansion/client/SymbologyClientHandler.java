@@ -45,7 +45,12 @@ public final class SymbologyClientHandler {
             return;
         }
 
-        boolean holdingBranch = player.isUsingItem() && WitcheryCompat.isMysticBranch(player.getUseItem());
+        boolean holdingAnyBranch = WitcheryCompat.isMysticBranch(player.getMainHandItem())
+                || WitcheryCompat.isMysticBranch(player.getOffhandItem());
+        boolean usingBranch = (player.isUsingItem() && WitcheryCompat.isMysticBranch(player.getUseItem()))
+                || (holdingAnyBranch && mc.options.keyUse.isDown()
+                    && (wasTracing || mc.hitResult == null || mc.hitResult.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK));
+        boolean holdingBranch = usingBranch;
         if (holdingBranch) {
             if (!wasTracing) {
                 wasTracing = true;

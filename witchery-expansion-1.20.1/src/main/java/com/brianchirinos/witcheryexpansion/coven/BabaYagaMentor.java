@@ -192,9 +192,9 @@ public final class BabaYagaMentor {
             case "vela" -> new ItemStack(ModBlocks.RITUAL_CANDLE.get(), 4);
             case "rosa" -> new ItemStack(ModBlocks.MOON_ROSE.get(), 2);
             case "flu" -> new ItemStack(ModItems.FLOO_POWDER.get(), 4);
-            case "taglock" -> new ItemStack(ModItems.TAGLOCK_KIT.get(), 2);
+            case "taglock" -> com.brianchirinos.witcheryexpansion.integration.WitcheryCompat.createResolvedStack(2, Items.GLASS_BOTTLE, "witchery:taglock_kit");
             case "hilo" -> new ItemStack(ModItems.ARCANE_THREAD.get(), 2);
-            case "koboldite" -> new ItemStack(ModItems.KOBOLDITE_DUST.get(), 2);
+            case "koboldite" -> com.brianchirinos.witcheryexpansion.integration.WitcheryCompat.createResolvedStack(2, Items.GLOWSTONE_DUST, "witchery:koboldite_dust");
             case "frasco" -> new ItemStack(ModItems.CUSTOM_BREW_FLASK.get(), 2);
             case "moneda" -> new ItemStack(ModItems.SILVER_WITCH_COIN.get(), 3);
             case "hueso" -> new ItemStack(Items.BONE, 6);

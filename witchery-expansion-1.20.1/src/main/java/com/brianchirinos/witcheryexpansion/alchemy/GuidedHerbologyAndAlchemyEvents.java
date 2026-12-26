@@ -99,10 +99,10 @@ public final class GuidedHerbologyAndAlchemyEvents {
             return new ItemStack(ModBlocks.MOON_ROSE.get(), 1);
         }
         if (consumeCatalystFromDeskOrJars(level, deskPos, desk, Items.BLAZE_POWDER, Items.MAGMA_CREAM, Items.FIRE_CHARGE)) {
-            return base.is(Items.VINE) ? new ItemStack(ModItems.EMBER_MOSS.get(), 2) : new ItemStack(ModBlocks.SUN_ROSE.get(), 1);
+            return base.is(Items.VINE) ? WitcheryCompat.createResolvedStack(2, Items.VINE, "witchery:ember_moss") : new ItemStack(ModBlocks.SUN_ROSE.get(), 1);
         }
         if (consumeCatalystFromDeskOrJars(level, deskPos, desk, Items.LILY_PAD, Items.KELP, Items.SEAGRASS)) {
-            return new ItemStack(ModItems.SPANISH_MOSS.get(), 2);
+            return WitcheryCompat.createResolvedStack(2, Items.VINE, "witchery:spanish_moss");
         }
         if (consumeCatalystFromDeskOrJars(level, deskPos, desk, Items.BONE, Items.ROTTEN_FLESH)) {
             return new ItemStack(ModBlocks.GRAVE_ROSE.get(), 1);
@@ -343,9 +343,9 @@ public final class GuidedHerbologyAndAlchemyEvents {
         ItemStack offhand = player.getOffhandItem();
         ItemStack transmuted = ItemStack.EMPTY;
         if (held.is(Items.VINE) && held.getCount() >= 3 && offhand.is(Items.BLAZE_POWDER)) {
-            transmuted = new ItemStack(ModItems.EMBER_MOSS.get(), 1);
+            transmuted = WitcheryCompat.createResolvedStack(1, Items.VINE, "witchery:ember_moss");
         } else if (held.is(Items.VINE) && held.getCount() >= 3 && (offhand.is(Items.KELP) || offhand.is(Items.LILY_PAD))) {
-            transmuted = new ItemStack(ModItems.SPANISH_MOSS.get(), 1);
+            transmuted = WitcheryCompat.createResolvedStack(1, Items.VINE, "witchery:spanish_moss");
         } else if (held.is(Items.ROTTEN_FLESH) && held.getCount() >= 4 && offhand.is(Items.FERMENTED_SPIDER_EYE)) {
             transmuted = WitcheryCompat.createResolvedStack(1, Items.RABBIT_FOOT, "witchery:toe_of_frog");
         } else if (held.is(Items.LEATHER) && held.getCount() >= 3 && offhand.is(Items.AMETHYST_SHARD)) {

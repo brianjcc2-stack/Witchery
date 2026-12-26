@@ -183,7 +183,7 @@ public final class GarmentStitchHelper {
             ItemStack drop = it.next().getItem();
             if (LINING_SOULBOUND.equals(getMajorLining(drop))
                     || drop.is(ModItems.ARCANE_GRIMOIRE.get())
-                    || drop.is(ModItems.MYSTIC_BRANCH.get())) {
+                    || com.brianchirinos.witcheryexpansion.integration.WitcheryCompat.isMysticBranch(drop)) {
                 saved.add(drop.copy());
                 it.remove();
             }

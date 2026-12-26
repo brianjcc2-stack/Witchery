@@ -45,8 +45,8 @@ public class OwlOrderScrollItem extends Item {
             List<ItemStack> items = new ArrayList<>();
             switch (this) {
                 case BIOME_FLORA -> {
-                    items.add(new ItemStack(ModItems.SPANISH_MOSS.get(), 4));
-                    items.add(new ItemStack(ModItems.EMBER_MOSS.get(), 4));
+                    items.add(WitcheryCompat.createResolvedStack(4, Items.VINE, "witchery:spanish_moss"));
+                    items.add(WitcheryCompat.createResolvedStack(4, Items.VINE, "witchery:ember_moss"));
                     items.add(WitcheryCompat.createResolvedStack(4, Items.BLUE_ORCHID, "witchery:belladonna_seeds", "witchery:belladonna_flower"));
                     items.add(WitcheryCompat.createResolvedStack(3, Items.LILY_PAD, "witchery:water_artichoke_seeds", "witchery:artichoke"));
                 }
