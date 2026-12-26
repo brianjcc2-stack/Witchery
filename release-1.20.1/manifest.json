@@ -2,9 +2,9 @@
     "mod_id": "witchery_expansion",
     "minecraft_version": "1.20.1",
     "forge_version": "47.3.0",
-    "version": "0.1.9-alpha",
-    "sha256": "7541b8f709e969920ad308b8503a01695d8c7f00a99d6d1dba570ba961d7f9bf",
-    "timestamp": 1798322011008,
+    "version": "0.1.10-alpha",
+    "sha256": "da63300ef71a4dd1e85e1f1630cf6c60207117826d1a29c89ff5d1482cc63265",
+    "timestamp": 1798322138933,
     "jar_file": "witchery_expansion-1.20.1-latest.jar",
-    "notes": "feat(1.20.1): add Tanda 4 of 8 distinct brew effects"
+    "notes": "feat(1.20.1): link all 38 new brew effects to CodexRegistry and Cauldron recipes"
 }

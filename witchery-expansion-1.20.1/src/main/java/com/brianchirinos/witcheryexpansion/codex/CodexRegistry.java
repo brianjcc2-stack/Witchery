@@ -37,6 +37,46 @@ public final class CodexRegistry {
         register(new CodexEntry("brew_blue_flame_oven", CodexEntry.Category.BREW_EFFECT,
                 MagicBranch.ALCHEMY, Affinity.FLAME, 3, "Hansel y Gretel (Horno)", false));
 
+        // --- 38 BREBajes DEL CALDERO (Frasco de Cristal + Catalizador en Caldero caliente) ---
+        register(new CodexEntry("brew_creature_truce", CodexEntry.Category.BREW_EFFECT, MagicBranch.NATURE, Affinity.NATURE, 1, "Caldero: Manzana Dorada", true));
+        register(new CodexEntry("brew_water_strider", CodexEntry.Category.BREW_EFFECT, MagicBranch.ALCHEMY, Affinity.FROST, 1, "Caldero: Nenúfar", true));
+        register(new CodexEntry("brew_cool_feet", CodexEntry.Category.BREW_EFFECT, MagicBranch.ALCHEMY, Affinity.FLAME, 1, "Caldero: Crema de Magma", true));
+        register(new CodexEntry("brew_auto_pickup", CodexEntry.Category.BREW_EFFECT, MagicBranch.ALCHEMY, Affinity.STORM, 1, "Caldero: Tolva", true));
+        register(new CodexEntry("brew_step_up", CodexEntry.Category.BREW_EFFECT, MagicBranch.NATURE, Affinity.NATURE, 1, "Caldero: Cuerno de Cabra", true));
+        register(new CodexEntry("brew_easy_glide", CodexEntry.Category.BREW_EFFECT, MagicBranch.NATURE, Affinity.STORM, 1, "Caldero: Pluma", true));
+        register(new CodexEntry("brew_feather_crops", CodexEntry.Category.BREW_EFFECT, MagicBranch.HERBOLOGY, Affinity.NATURE, 1, "Caldero: Trigo", true));
+        register(new CodexEntry("brew_safe_feast", CodexEntry.Category.BREW_EFFECT, MagicBranch.ALCHEMY, Affinity.NATURE, 1, "Caldero: Carne Podrida", true));
+        register(new CodexEntry("brew_insight_sip", CodexEntry.Category.BREW_EFFECT, MagicBranch.SPIRIT, Affinity.SPIRIT, 1, "Caldero: Lapislázuli", true));
+        register(new CodexEntry("brew_pocket_mend", CodexEntry.Category.BREW_EFFECT, MagicBranch.ALCHEMY, Affinity.SPIRIT, 1, "Caldero: Frasco de XP", true));
+        register(new CodexEntry("brew_damage_echo", CodexEntry.Category.BREW_EFFECT, MagicBranch.CURSES, Affinity.NATURE, 1, "Caldero: Cactus", true));
+        register(new CodexEntry("brew_shadow_glide", CodexEntry.Category.BREW_EFFECT, MagicBranch.CURSES, Affinity.SHADOW, 1, "Caldero: Saco de Tinta", true));
+        register(new CodexEntry("brew_fast_swim", CodexEntry.Category.BREW_EFFECT, MagicBranch.ALCHEMY, Affinity.FROST, 1, "Caldero: Prismarina", true));
+        register(new CodexEntry("brew_builder_reach", CodexEntry.Category.BREW_EFFECT, MagicBranch.ALCHEMY, Affinity.SPIRIT, 1, "Caldero: Andamio", true));
+        register(new CodexEntry("brew_cursed_wound", CodexEntry.Category.BREW_EFFECT, MagicBranch.CURSES, Affinity.SHADOW, 1, "Caldero: Rosa del Wither", true));
+        register(new CodexEntry("brew_delayed_hex", CodexEntry.Category.BREW_EFFECT, MagicBranch.CURSES, Affinity.FLAME, 1, "Caldero: Pólvora", true));
+        register(new CodexEntry("brew_mist_escape", CodexEntry.Category.BREW_EFFECT, MagicBranch.SPIRIT, Affinity.SHADOW, 1, "Caldero: Membrana Fantasma", true));
+        register(new CodexEntry("brew_bouncy_world", CodexEntry.Category.BREW_EFFECT, MagicBranch.ALCHEMY, Affinity.NATURE, 1, "Caldero: Bola de Slime", true));
+        register(new CodexEntry("brew_lead_weight", CodexEntry.Category.BREW_EFFECT, MagicBranch.CURSES, Affinity.SHADOW, 1, "Caldero: Lingote de Hierro", true));
+        register(new CodexEntry("brew_shadow_blink", CodexEntry.Category.BREW_EFFECT, MagicBranch.SPIRIT, Affinity.SHADOW, 1, "Caldero: Perla de Ender", true));
+        register(new CodexEntry("brew_glow_aura", CodexEntry.Category.BREW_EFFECT, MagicBranch.SPIRIT, Affinity.FLAME, 1, "Caldero: Polvo Luminoso", true));
+        register(new CodexEntry("brew_double_jump", CodexEntry.Category.BREW_EFFECT, MagicBranch.NATURE, Affinity.STORM, 1, "Caldero: Pata de Conejo", true));
+        register(new CodexEntry("brew_stone_statue", CodexEntry.Category.BREW_EFFECT, MagicBranch.CURSES, Affinity.FROST, 1, "Caldero: Adoquín", true));
+        register(new CodexEntry("brew_recall_sip", CodexEntry.Category.BREW_EFFECT, MagicBranch.SPIRIT, Affinity.SPIRIT, 1, "Caldero: Reloj", true));
+        register(new CodexEntry("brew_ink_splash", CodexEntry.Category.BREW_EFFECT, MagicBranch.CURSES, Affinity.SHADOW, 1, "Caldero: Tinta Brillante", true));
+        register(new CodexEntry("brew_phantom_strike", CodexEntry.Category.BREW_EFFECT, MagicBranch.SORCERY, Affinity.SPIRIT, 1, "Caldero: Amatista", true));
+        register(new CodexEntry("brew_sticky_hands", CodexEntry.Category.BREW_EFFECT, MagicBranch.CURSES, Affinity.NATURE, 1, "Caldero: Panal", true));
+        register(new CodexEntry("brew_heat_vision", CodexEntry.Category.BREW_EFFECT, MagicBranch.SPIRIT, Affinity.FLAME, 1, "Caldero: Ojo de Araña", true));
+        register(new CodexEntry("brew_bell_curse", CodexEntry.Category.BREW_EFFECT, MagicBranch.CURSES, Affinity.STORM, 1, "Caldero: Campana", true));
+        register(new CodexEntry("brew_soft_dig", CodexEntry.Category.BREW_EFFECT, MagicBranch.ALCHEMY, Affinity.NATURE, 1, "Caldero: Arena", true));
+        register(new CodexEntry("brew_magnetic_arrows", CodexEntry.Category.BREW_EFFECT, MagicBranch.SORCERY, Affinity.STORM, 1, "Caldero: Escudo", true));
+        register(new CodexEntry("brew_witchs_jig", CodexEntry.Category.BREW_EFFECT, MagicBranch.CURSES, Affinity.STORM, 1, "Caldero: Bloque de Nota", true));
+        register(new CodexEntry("brew_zero_gravity", CodexEntry.Category.BREW_EFFECT, MagicBranch.SPIRIT, Affinity.SPIRIT, 1, "Caldero: Fruta Chorus", true));
+        register(new CodexEntry("brew_slippery_hex", CodexEntry.Category.BREW_EFFECT, MagicBranch.ALCHEMY, Affinity.FROST, 1, "Caldero: Hielo", true));
+        register(new CodexEntry("brew_chrono_slow", CodexEntry.Category.BREW_EFFECT, MagicBranch.SPIRIT, Affinity.FROST, 1, "Caldero: Arena de Almas", true));
+        register(new CodexEntry("brew_geyser_step", CodexEntry.Category.BREW_EFFECT, MagicBranch.ALCHEMY, Affinity.FROST, 1, "Caldero: Alga", true));
+        register(new CodexEntry("brew_home_whisper", CodexEntry.Category.BREW_EFFECT, MagicBranch.SPIRIT, Affinity.FLAME, 1, "Caldero: Brújula", true));
+        register(new CodexEntry("brew_instant_tame", CodexEntry.Category.BREW_EFFECT, MagicBranch.NATURE, Affinity.NATURE, 1, "Caldero: Hueso", true));
+
         // --- RITUALS & CIRCLE GEOMETRY (Rituales) ---
         register(new CodexEntry("ritual_fidelio", CodexEntry.Category.RITUAL,
                 MagicBranch.RITUALS, Affinity.SPIRIT, 2, "Harry Potter (Fidelius)", false));

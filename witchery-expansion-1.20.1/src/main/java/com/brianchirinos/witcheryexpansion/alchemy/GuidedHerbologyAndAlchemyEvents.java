@@ -308,6 +308,34 @@ public final class GuidedHerbologyAndAlchemyEvents {
             return true;
         }
 
+        // Custom Cauldron Brews: Glass Bottle (main hand) + Symbolic Catalyst (offhand) -> CustomBrewFlaskItem
+        if (held.is(Items.GLASS_BOTTLE) && !player.getOffhandItem().isEmpty()) {
+            String brewEffectId = matchCauldronBrewCatalyst(player.getOffhandItem().getItem());
+            if (brewEffectId != null) {
+                if (!player.getAbilities().instabuild) {
+                    held.shrink(1);
+                    player.getOffhandItem().shrink(1);
+                }
+                LayeredCauldronBlock.lowerFillLevel(state, sl, pos);
+                ItemStack flask = new ItemStack(ModItems.CUSTOM_BREW_FLASK.get());
+                flask.getOrCreateTag().putString("Dispersal", "chain");
+                flask.getOrCreateTag().putString("BrewEffect", WitcheryExpansion.MOD_ID + ":" + brewEffectId);
+                if (!player.getInventory().add(flask)) {
+                    sl.addFreshEntity(new ItemEntity(sl, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, flask));
+                }
+                sl.playSound(null, pos, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.9f, 1.15f);
+                sl.sendParticles(ParticleTypes.WITCH, pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 18, 0.25, 0.2, 0.25, 0.04);
+                MagicDataProvider.get(player).ifPresent(d -> {
+                    d.addXp(12f, MagicBranch.ALCHEMY);
+                    if (player instanceof ServerPlayer sp) ModNetwork.syncToClient(sp);
+                });
+                player.displayClientMessage(Component.literal("⚗ Brebaje preparado en el Caldero: ")
+                        .withStyle(ChatFormatting.LIGHT_PURPLE)
+                        .append(Component.translatable("effect.witchery_expansion." + brewEffectId)), true);
+                return true;
+            }
+        }
+
         // Strictly Balanced 3:1 Organic/Botanical Transmutation (NO ORES/DIAMONDS/GOLD!)
         ItemStack offhand = player.getOffhandItem();
         ItemStack transmuted = ItemStack.EMPTY;
@@ -343,5 +371,47 @@ public final class GuidedHerbologyAndAlchemyEvents {
             return true;
         }
         return false;
+    }
+
+    private static String matchCauldronBrewCatalyst(Item item) {
+        if (item == Items.GOLDEN_APPLE) return "creature_truce";
+        if (item == Items.LILY_PAD) return "water_strider";
+        if (item == Items.MAGMA_CREAM) return "cool_feet";
+        if (item == Items.HOPPER) return "auto_pickup";
+        if (item == Items.GOAT_HORN) return "step_up";
+        if (item == Items.FEATHER) return "easy_glide";
+        if (item == Items.WHEAT) return "feather_crops";
+        if (item == Items.ROTTEN_FLESH) return "safe_feast";
+        if (item == Items.LAPIS_LAZULI) return "insight_sip";
+        if (item == Items.EXPERIENCE_BOTTLE) return "pocket_mend";
+        if (item == Items.CACTUS) return "damage_echo";
+        if (item == Items.INK_SAC) return "shadow_glide";
+        if (item == Items.PRISMARINE_SHARD) return "fast_swim";
+        if (item == Items.SCAFFOLDING) return "builder_reach";
+        if (item == Items.WITHER_ROSE) return "cursed_wound";
+        if (item == Items.GUNPOWDER) return "delayed_hex";
+        if (item == Items.PHANTOM_MEMBRANE) return "mist_escape";
+        if (item == Items.SLIME_BALL) return "bouncy_world";
+        if (item == Items.IRON_INGOT) return "lead_weight";
+        if (item == Items.ENDER_PEARL) return "shadow_blink";
+        if (item == Items.GLOWSTONE_DUST) return "glow_aura";
+        if (item == Items.RABBIT_FOOT) return "double_jump";
+        if (item == Items.COBBLESTONE) return "stone_statue";
+        if (item == Items.CLOCK) return "recall_sip";
+        if (item == Items.GLOW_INK_SAC) return "ink_splash";
+        if (item == Items.AMETHYST_SHARD) return "phantom_strike";
+        if (item == Items.HONEYCOMB) return "sticky_hands";
+        if (item == Items.SPIDER_EYE) return "heat_vision";
+        if (item == Items.BELL) return "bell_curse";
+        if (item == Items.SAND) return "soft_dig";
+        if (item == Items.SHIELD) return "magnetic_arrows";
+        if (item == Items.NOTE_BLOCK) return "witchs_jig";
+        if (item == Items.CHORUS_FRUIT) return "zero_gravity";
+        if (item == Items.ICE) return "slippery_hex";
+        if (item == Items.SOUL_SAND) return "chrono_slow";
+        if (item == Items.KELP) return "geyser_step";
+        if (item == Items.COMPASS) return "home_whisper";
+        if (item == Items.BONE) return "instant_tame";
+        return null;
     }
 }
