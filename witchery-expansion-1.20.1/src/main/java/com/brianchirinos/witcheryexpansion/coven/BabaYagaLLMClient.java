@@ -28,7 +28,7 @@ import java.util.function.Consumer;
  */
 public final class BabaYagaLLMClient {
     private static final Path CONFIG_PATH = Paths.get("config", "witchery_expansion-ai.properties");
-    private static final int TIMEOUT_MS = 8000;
+    private static final int TIMEOUT_MS = 15000;
 
     private static volatile boolean loaded = false;
     private static volatile boolean enabled = true;
@@ -158,8 +158,16 @@ public final class BabaYagaLLMClient {
             JsonObject body = new JsonObject();
             body.addProperty("model", model);
             body.add("messages", messages);
-            body.addProperty("max_tokens", 400);
+            body.addProperty("max_tokens", 800);
             body.addProperty("temperature", 0.65);
+
+            // Prevent reasoning models from wasting tokens on hidden thoughts (OpenRouter compatible)
+            if (endpoint.contains("openrouter.ai")) {
+                JsonObject reasoning = new JsonObject();
+                reasoning.addProperty("exclude", true);
+                reasoning.addProperty("max_tokens", 0);
+                body.add("reasoning", reasoning);
+            }
 
             byte[] payload = body.toString().getBytes(StandardCharsets.UTF_8);
             try (OutputStream out = conn.getOutputStream()) {
@@ -168,7 +176,7 @@ public final class BabaYagaLLMClient {
 
             int code = conn.getResponseCode();
             if (code != 200) {
-                WitcheryExpansion.LOGGER.debug("[BabaYagaAI] HTTP {} from endpoint; falling back to local mentor.", code);
+                WitcheryExpansion.LOGGER.warn("[BabaYagaAI] HTTP {} from endpoint {}; falling back to local mentor.", code, endpoint);
                 return null;
             }
 
@@ -176,12 +184,19 @@ public final class BabaYagaLLMClient {
             JsonObject root = JsonParser.parseString(response).getAsJsonObject();
             JsonArray choices = root.getAsJsonArray("choices");
             if (choices != null && !choices.isEmpty()) {
-                return choices.get(0).getAsJsonObject()
-                        .getAsJsonObject("message")
-                        .get("content").getAsString();
+                JsonObject msg = choices.get(0).getAsJsonObject().getAsJsonObject("message");
+                if (msg != null && msg.has("content") && !msg.get("content").isJsonNull()) {
+                    String content = msg.get("content").getAsString();
+                    if (!content.isBlank()) {
+                        return content;
+                    }
+                }
+                WitcheryExpansion.LOGGER.warn("[BabaYagaAI] Empty/null content from model {} (finish_reason={}); falling back.",
+                        root.has("model") && !root.get("model").isJsonNull() ? root.get("model").getAsString() : model,
+                        choices.get(0).getAsJsonObject().has("finish_reason") ? choices.get(0).getAsJsonObject().get("finish_reason") : "?");
             }
         } catch (Exception e) {
-            WitcheryExpansion.LOGGER.debug("[BabaYagaAI] Fallback to local mentor: {}", e.getMessage());
+            WitcheryExpansion.LOGGER.warn("[BabaYagaAI] Fallback to local mentor: {}", e.getMessage());
         } finally {
             if (conn != null) conn.disconnect();
         }
