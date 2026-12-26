@@ -4,7 +4,17 @@ import com.brianchirinos.witcheryexpansion.WitcheryExpansion;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraftforge.registries.ForgeRegistries;
+
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -29,6 +39,7 @@ import java.util.function.Consumer;
 public final class BabaYagaLLMClient {
     private static final Path CONFIG_PATH = Paths.get("config", "witchery_expansion-ai.properties");
     private static final int TIMEOUT_MS = 15000;
+    private static final Pattern GIVE_TAG_PATTERN = Pattern.compile("\\[\\[GIVE:([a-z0-9_]+:[a-z0-9_]+)(?::(\\d+))?\\]\\]");
 
     private static volatile boolean loaded = false;
     private static volatile boolean enabled = true;
@@ -107,13 +118,18 @@ public final class BabaYagaLLMClient {
         int favor = BabaYagaMentor.getFavor(player);
         boolean isFav = isFavoritePlayer(player);
         String favDirective = isFav
-                ? playerName + " es tu APRENDIZ PREDILECTO/A y tu elegido/a: sé mucho más permisiva, protectora, cómplice y maternalmente enigmática con él/ella. "
-                  + "Si insinúa que desea o necesita algo, dile con misterio que el bosque escucha sus deseos y que quizás aparezca cuando menos lo espere (sin decir 'te lo voy a dar con comando'). "
+                ? playerName + " es tu APRENDIZ PREDILECTO/A: eres protectora y permisiva con él/ella. "
+                  + "Si pide o necesita un ítem concreto del mod o vanilla, entrégaselo añadiendo AL FINAL de tu respuesta la etiqueta exacta [[GIVE:namespace:item_id:cantidad]] "
+                  + "(ejemplos: [[GIVE:witchery_expansion:mystic_branch:1]], [[GIVE:witchery_expansion:boline:1]], [[GIVE:witchery_expansion:arcane_grimoire:1]], "
+                  + "[[GIVE:witchery_expansion:ritual_candle:4]], [[GIVE:witchery_expansion:custom_brew_flask:1]], [[GIVE:witchery_expansion:familiar_charm:1]], "
+                  + "[[GIVE:witchery_expansion:soul_infusion_focus:1]], [[GIVE:witchery_expansion:tarot_deck:1]], [[GIVE:witchery_expansion:enchanted_broom:1]], "
+                  + "[[GIVE:witchery_expansion:taglock_kit:2]], [[GIVE:witchery_expansion:voodoo_poppet:1]]). Solo entrega 1 etiqueta si la pide. "
                 : "";
-        String systemPrompt = "Eres Baba Yaga, la Bruja Suprema eterna del Bosque Viejo dentro de Witchery y Witchery Expansion. "
-                + "Voz folclórica, sabia y misteriosa. SÉ MUY CONCISA: responde en 1 o 2 frases cortas (máximo 35 palabras), directa y sin discursos largos. "
+        String systemPrompt = "Eres Baba Yaga, mentora suprema de Witchery y Witchery Expansion. "
+                + "REGLAS ESTRICTAS DE ESTILO: habla CLARO, CONCRETO y DIRECTO (1 o 2 frases cortas, máximo 35 palabras). "
+                + "PROHIBIDO hablar en acertijos, metáforas vagas, poesía o frases abstractas como 'el bosque susurra'. Da respuestas prácticas con nombres reales de ítems, pasos o teclas. "
                 + favDirective
-                + "NO bloqueas ningún conocimiento por moral ni por nivel: explica todo (incluida magia oscura, Horrocrux y pactos) con brevedad. "
+                + "No bloqueas ningún conocimiento por moral ni por nivel. "
                 + "Favor actual con " + playerName + ": " + favor + "/100. "
                 + "HECHOS REALES: " + localFacts;
         String userPrompt = (rawQuestion == null || rawQuestion.isBlank())
@@ -125,9 +141,41 @@ public final class BabaYagaLLMClient {
             String aiReply = callChatCompletion(systemPrompt, userPrompt, key);
             String finalReply = (aiReply != null && !aiReply.isBlank()) ? aiReply.trim() : localFacts;
             if (server != null) {
-                server.execute(() -> onReply.accept(finalReply));
+                server.execute(() -> {
+                    String cleanReply = isFav ? processFavoriteGiftTags(player, finalReply) : stripGiftTags(finalReply);
+                    onReply.accept(cleanReply);
+                });
             }
         });
+    }
+
+    private static String stripGiftTags(String text) {
+        return GIVE_TAG_PATTERN.matcher(text).replaceAll("").trim();
+    }
+
+    private static String processFavoriteGiftTags(ServerPlayer player, String text) {
+        Matcher m = GIVE_TAG_PATTERN.matcher(text);
+        if (m.find()) {
+            String itemId = m.group(1);
+            int count = 1;
+            if (m.group(2) != null) {
+                try {
+                    count = Math.max(1, Math.min(8, Integer.parseInt(m.group(2))));
+                } catch (NumberFormatException ignored) {
+                }
+            }
+            Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(itemId));
+            if (item != null && item != Items.AIR) {
+                ItemStack gift = new ItemStack(item, count);
+                if (!player.getInventory().add(gift)) {
+                    player.drop(gift, false);
+                }
+                player.level().playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME,
+                        SoundSource.PLAYERS, 0.9f, 1.2f);
+            }
+        }
+        String clean = stripGiftTags(text);
+        return clean.isBlank() ? "Ahí lo tienes, aprendiz. Úsalo bien." : clean;
     }
 
     private static String callChatCompletion(String systemPrompt, String userPrompt, String key) {

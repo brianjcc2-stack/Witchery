@@ -2,9 +2,9 @@
     "mod_id": "witchery_expansion",
     "minecraft_version": "1.20.1",
     "forge_version": "47.3.0",
-    "version": "0.1.12-alpha",
-    "sha256": "a3456881a9b7cd185c07e1f85a4c43f16ed2304028dd9f99db94d5d7965c05c2",
-    "timestamp": 1798323026113,
+    "version": "0.1.13-alpha",
+    "sha256": "9d8f8a6a9621735f8323afcc59768ef3334c3f7fb249949e92d5f867a41e4c72",
+    "timestamp": 1798323101443,
     "jar_file": "witchery_expansion-1.20.1-latest.jar",
-    "notes": "tune(1.20.1): make Baba Yaga AI responses concise (max 35 words)"
+    "notes": "feat(1.20.1): direct non-abstract Baba Yaga replies + real favorite-player item gifts"
 }
