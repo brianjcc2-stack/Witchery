@@ -238,8 +238,30 @@ public final class BabaYagaLLMClient {
             });
         }
 
-        String clean = stripAllActionTags(text);
+        String clean = dedupeRepeatedText(stripAllActionTags(text));
         return clean.isBlank() ? "Hecho, aprendiz." : clean;
+    }
+
+    private static String dedupeRepeatedText(String text) {
+        if (text == null || text.isBlank()) return "";
+        String[] blocks = text.trim().split("\\r?\\n\\s*\\r?\\n");
+        java.util.LinkedHashSet<String> seen = new java.util.LinkedHashSet<>();
+        java.util.List<String> kept = new java.util.ArrayList<>();
+        for (String b : blocks) {
+            String trimmed = b.trim();
+            if (trimmed.isEmpty()) continue;
+            String key = trimmed.replaceAll("\\s+", " ").toLowerCase(java.util.Locale.ROOT);
+            if (seen.add(key)) {
+                kept.add(trimmed);
+            }
+        }
+        String joined = String.join("\n", kept).trim();
+        // Also collapse an exact half-and-half duplicate with single newline or space
+        String[] lines = joined.split("\\r?\\n");
+        if (lines.length == 2 && lines[0].trim().equalsIgnoreCase(lines[1].trim())) {
+            return lines[0].trim();
+        }
+        return joined;
     }
 
     private static int parseClampedInt(String raw, int def, int min, int max) {

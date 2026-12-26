@@ -2,9 +2,9 @@
     "mod_id": "witchery_expansion",
     "minecraft_version": "1.20.1",
     "forge_version": "47.3.0",
-    "version": "0.1.14-alpha",
-    "sha256": "5039933e7cb4c59c81d77ff70ea0797b5e5af2c3a34011dbac0f9b6ca7291904",
-    "timestamp": 1798323410189,
+    "version": "0.1.15-alpha",
+    "sha256": "d83f6baa12159f43a8776d93728cdf177d1365229b913e5234be08d8dec0ec12",
+    "timestamp": 1798325685210,
     "jar_file": "witchery_expansion-1.20.1-latest.jar",
-    "notes": "feat(1.20.1): put Infusions first in progression + Baba Yaga super-user actions"
+    "notes": "fix(1.20.1): deduplicate repeated paragraphs returned by OpenRouter free model"
 }
