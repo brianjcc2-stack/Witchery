@@ -39,12 +39,14 @@ import java.util.function.Consumer;
 public final class BabaYagaLLMClient {
     private static final Path CONFIG_PATH = Paths.get("config", "witchery_expansion-ai.properties");
     private static final int TIMEOUT_MS = 15000;
-    private static final Pattern GIVE_TAG_PATTERN = Pattern.compile("\\[\\[GIVE:([a-z0-9_]+:[a-z0-9_]+)(?::(\\d+))?\\]\\]");
-    private static final Pattern TIME_TAG_PATTERN = Pattern.compile("\\[\\[TIME:(day|night|noon|midnight)\\]\\]");
-    private static final Pattern WEATHER_TAG_PATTERN = Pattern.compile("\\[\\[WEATHER:(clear|rain|thunder)\\]\\]");
-    private static final Pattern HEAL_TAG_PATTERN = Pattern.compile("\\[\\[HEAL\\]\\]");
-    private static final Pattern CLEAR_TAG_PATTERN = Pattern.compile("\\[\\[CLEAR_HOSTILES(?::(\\d+))?\\]\\]");
-    private static final Pattern ENERGY_TAG_PATTERN = Pattern.compile("\\[\\[ENERGY:(\\d+)\\]\\]");
+    private static final Pattern GIVE_TAG_PATTERN = Pattern.compile("\\[\\[GIVE:([a-z0-9_]+:[a-z0-9_.]+)(?::(\\d+))?\\]\\]", Pattern.CASE_INSENSITIVE);
+    private static final Pattern ANY_ACTION_TAG_PATTERN = Pattern.compile("\\[\\[[A-Za-z_]+(?::[^\\]]*)?\\]\\]");
+    private static final Pattern MARKDOWN_PATTERN = Pattern.compile("(\\*\\*|__|\\*|`|~~)");
+    private static final Pattern TIME_TAG_PATTERN = Pattern.compile("\\[\\[TIME:(day|night|noon|midnight)\\]\\]", Pattern.CASE_INSENSITIVE);
+    private static final Pattern WEATHER_TAG_PATTERN = Pattern.compile("\\[\\[WEATHER:(clear|rain|thunder)\\]\\]", Pattern.CASE_INSENSITIVE);
+    private static final Pattern HEAL_TAG_PATTERN = Pattern.compile("\\[\\[HEAL\\]\\]", Pattern.CASE_INSENSITIVE);
+    private static final Pattern CLEAR_TAG_PATTERN = Pattern.compile("\\[\\[CLEAR_HOSTILES(?::(\\d+))?\\]\\]", Pattern.CASE_INSENSITIVE);
+    private static final Pattern ENERGY_TAG_PATTERN = Pattern.compile("\\[\\[ENERGY:(\\d+)\\]\\]", Pattern.CASE_INSENSITIVE);
 
     private static volatile boolean loaded = false;
     private static volatile boolean enabled = true;
@@ -126,13 +128,15 @@ public final class BabaYagaLLMClient {
         boolean isFav = isFavoritePlayer(player);
         String favDirective = isFav
                 ? playerName + " es tu APRENDIZ PREDILECTO/A: eres protectora y permisiva con él/ella. "
-                  + "Puedes usar etiquetas ocultas al final de tu respuesta según lo que pida: "
+                  + "SOLO incluye etiquetas ocultas al final SI el jugador te PIDE EXPLICITAMENTE una acción o ítem físico real (NUNCA en preguntas informativas, NUNCA con IDs potion.* o brew.*): "
                   + "[[GIVE:namespace:item_id:cantidad]] (ej. [[GIVE:witchery:mystic_branch:1]], [[GIVE:witchery:boline:1]], [[GIVE:witchery_expansion:ritual_candle:4]], [[GIVE:witchery:witch_hand:1]]), "
                   + "[[TIME:day|night|noon|midnight]], [[WEATHER:clear|rain|thunder]], [[HEAL]], [[CLEAR_HOSTILES:24]], [[ENERGY:200]]. "
                 : "";
         String systemPrompt = "Eres Baba Yaga, enciclopedia viva y mentora suprema de Witchery y Witchery Expansion. "
                 + "REGLAS ESTRICTAS: habla CLARO, CONCRETO y DIRECTO (1 a 3 frases cortas, máximo 50 palabras). "
-                + "PROHIBIDO inventar recetas, ingredientes o datos que no estén en HECHOS REALES. PROHIBIDO hablar en acertijos o metáforas vagas. "
+                + "PROHIBIDO usar Markdown (nada de **, *, `, # ni listas). "
+                + "PROHIBIDO inventar recetas, ingredientes, poderes o IDs internos (nunca menciones witchery:potion.* ni witchery:brew.*). "
+                + "PROHIBIDO hablar en acertijos o metáforas vagas. "
                 + favDirective
                 + "No bloqueas ningún conocimiento por moral ni por nivel. "
                 + "Favor actual con " + playerName + ": " + favor + "/100. "
@@ -149,7 +153,7 @@ public final class BabaYagaLLMClient {
                 server.execute(() -> {
                     String cleanReply = isFav
                             ? processFavoriteSuperActions(player, userPrompt, finalReply)
-                            : stripAllActionTags(finalReply);
+                            : sanitizeChatText(finalReply);
                     onReply.accept(cleanReply);
                 });
             }
@@ -157,31 +161,56 @@ public final class BabaYagaLLMClient {
     }
 
     private static String stripAllActionTags(String text) {
+        if (text == null) return "";
         String s = GIVE_TAG_PATTERN.matcher(text).replaceAll("");
         s = TIME_TAG_PATTERN.matcher(s).replaceAll("");
         s = WEATHER_TAG_PATTERN.matcher(s).replaceAll("");
         s = HEAL_TAG_PATTERN.matcher(s).replaceAll("");
         s = CLEAR_TAG_PATTERN.matcher(s).replaceAll("");
         s = ENERGY_TAG_PATTERN.matcher(s).replaceAll("");
+        s = ANY_ACTION_TAG_PATTERN.matcher(s).replaceAll("");
         return s.trim();
+    }
+
+    private static String sanitizeChatText(String text) {
+        String s = stripAllActionTags(text);
+        s = MARKDOWN_PATTERN.matcher(s).replaceAll("");
+        s = s.replaceAll("(?m)^#{1,6}\\s+", "");
+        s = s.replaceAll("\\s{2,}", " ");
+        s = dedupeRepeatedText(s);
+        return s.trim();
+    }
+
+    private static boolean playerAskedForItem(String userPrompt) {
+        if (userPrompt == null || userPrompt.isBlank()) return false;
+        String ql = userPrompt.toLowerCase(java.util.Locale.ROOT);
+        return ql.contains("dame") || ql.contains("regala") || ql.contains("entrega")
+                || ql.contains("pasame") || ql.contains("pásame") || ql.contains("consigueme")
+                || ql.contains("consígueme") || ql.contains("quiero ") || ql.contains("necesito ")
+                || ql.contains("give ") || ql.contains("traeme") || ql.contains("tráeme");
     }
 
     private static String processFavoriteSuperActions(ServerPlayer player, String userPrompt, String text) {
         var sl = player.serverLevel();
         boolean gaveItem = false;
+        boolean askedForItem = playerAskedForItem(userPrompt);
 
-        // 1. [[GIVE:ns:id:count]]
-        Matcher gm = GIVE_TAG_PATTERN.matcher(text);
-        if (gm.find()) {
-            gaveItem = giveItemById(player, gm.group(1), parseClampedInt(gm.group(2), 1, 1, 8));
-        }
+        // 1. [[GIVE:ns:id:count]] — only execute when player actually asked for an item & never for pseudo-IDs
+        if (askedForItem) {
+            Matcher gm = GIVE_TAG_PATTERN.matcher(text);
+            if (gm.find()) {
+                String id = gm.group(1);
+                if (!id.contains("potion.") && !id.contains("brew.")) {
+                    gaveItem = giveItemById(player, id, parseClampedInt(gm.group(2), 1, 1, 8));
+                }
+            }
 
-        // Direct safety-net if LLM omitted tag when favorite explicitly asked for mystic branch
-        if (!gaveItem && userPrompt != null) {
-            String ql = userPrompt.toLowerCase();
-            if ((ql.contains("dame") || ql.contains("regala") || ql.contains("quiero"))
-                    && (ql.contains("mystic branch") || ql.contains("rama mistica") || ql.contains("rama mística"))) {
-                giveItemById(player, "witchery:mystic_branch", 1);
+            // Direct safety-net if LLM omitted tag when favorite explicitly asked for mystic branch
+            if (!gaveItem && userPrompt != null) {
+                String ql = userPrompt.toLowerCase(java.util.Locale.ROOT);
+                if (ql.contains("mystic branch") || ql.contains("rama mistica") || ql.contains("rama mística")) {
+                    giveItemById(player, "witchery:mystic_branch", 1);
+                }
             }
         }
 
@@ -240,7 +269,7 @@ public final class BabaYagaLLMClient {
             });
         }
 
-        String clean = dedupeRepeatedText(stripAllActionTags(text));
+        String clean = sanitizeChatText(text);
         return clean.isBlank() ? "Hecho, aprendiz." : clean;
     }
 
@@ -276,7 +305,9 @@ public final class BabaYagaLLMClient {
     }
 
     private static boolean giveItemById(ServerPlayer player, String itemId, int count) {
-        Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(itemId));
+        ResourceLocation rl = ResourceLocation.tryParse(itemId);
+        if (rl == null) return false;
+        Item item = ForgeRegistries.ITEMS.getValue(rl);
         if (item == null || item == Items.AIR) return false;
         ItemStack gift = new ItemStack(item, count);
         if (!player.getInventory().add(gift)) {

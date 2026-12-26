@@ -2,9 +2,9 @@
     "mod_id": "witchery_expansion",
     "minecraft_version": "1.20.1",
     "forge_version": "47.3.0",
-    "version": "0.1.23-alpha",
-    "sha256": "4ca5108165abf77fae6638f30aaeaf351b813240b0534706c9fd0e4959839f71",
-    "timestamp": 1798328426962,
+    "version": "0.1.24-alpha",
+    "sha256": "f2c3d538e782668d40c9e21ff7a79b463c02c030e27b86172eac15c588c32a03",
+    "timestamp": 1798328909773,
     "jar_file": "witchery_expansion-1.20.1-latest.jar",
-    "notes": "feat(1.20.1): unify soul_infusion_focus and enchanted_broom onto native witchery items"
+    "notes": "fix(1.20.1): strip Baba Yaga tags/markdown, clean base index, gate [[GIVE]]"
 }

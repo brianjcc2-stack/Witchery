@@ -19,7 +19,7 @@ import java.util.stream.Collectors;
 /**
  * In-memory encyclopedia / RAG grounding engine for Baba Yaga.
  * Dynamically indexes:
- *  - All 46 real crafting recipes (data/witchery_expansion/baba_recipes_index.txt)
+ *  - All 38 real addon crafting recipes (data/witchery_expansion/baba_recipes_index.txt)
  *  - All 69 Symbology spells (SymbologyRegistry)
  *  - All Codex entries & 38 Cauldron brews (CodexRegistry)
  *  - All Rituals (RiteRegistry)
@@ -135,10 +135,12 @@ public final class BabaYagaKnowledgeBase {
                 "El Altar de Witchery absorbe energía de plantas, flores, cultivos, árboles y hierbas cercanas. Se potencia colocando encima: Candelabro/Vela, Cáliz, Cráneo/Calavera, Huevo de Dragón o Pentáculo.");
         add("caldero brebaje brew pocion custom receta frasco",
                 "En el Caldero caliente (con agua sobre fuego, fogata o Vela Ritual), los brebajes custom se preparan sosteniendo un Frasco de Cristal en la mano principal y el catalizador simbólico en la secundaria (ej. Nenúfar=Caminar sobre el Agua, Manzana Dorada=Tregua de Criaturas, Crema de Magma=Aliento de Lava, Pluma=Alas de Papel, Escudo=Imán de Flechas).");
+        add("pocion brebaje mas poderosa fuerte mejor combate utilidad",
+                "No existe una única poción más poderosa en Witchery: depende del uso. En combate destacan Reflejar Daño, Reflejar Proyectiles, Absorber Magia y Armas Envenenadas; en control Inhibición Ender y Polimorfismo; en utilidad Caminar sobre el Agua, Tregua de Criaturas y Sueño.");
         add("infusion alma luz mundo otro lado infernal mano bruja",
                 "Las Infusiones del Alma son la base de Witchery Expansion: usa la Mano de Bruja nativa (witchery:witch_hand, obtenida de brujas o con /give) y haz Shift+Clic der. en una Vela Ritual encendida, tiza o candelabro para sintonizar Luz (escudos/puentes), Alma del Mundo (cuevas 3x3/druida), Otro Lado (teletransporte) o Infernal (fuego/dominio).");
         add("rama mistica mystic branch varita trazos simbologia",
-                "La Rama Mística (mystic_branch) se craftea en diagonal con Fragmento de Amatista (arriba derecha) + Palo (centro) + Pluma (abajo izquierda). Mantén Clic der., traza flechas (↑ ↓ ← →) y suelta para lanzar cualquiera de los 69 hechizos.");
+                "La Rama Mística nativa (witchery:mystic_branch) usa la receta del mod base Witchery. Mantén Clic der., traza flechas (↑ ↓ ← →) y suelta para lanzar cualquiera de los 69 hechizos; usa Shift+Clic der. en un atril, vela o tiza con reactivo en la secundaria para consagrar madera y núcleo.");
         add("tizas chalk circulo blanco dorado rojo morado ritual",
                 "Las Tizas de Witchery dibujan círculos rituales: Tiza Ritual (blanca, básica), Tiza Dorada (núcleo central), Tiza Infernal (roja, Nether/demonios) y Tiza de Otro Lado (morada, teletransporte/dimensiones).");
         add("poppet muñeco vudu taglock proteccion muerte",
@@ -160,7 +162,7 @@ public final class BabaYagaKnowledgeBase {
         add("bruja suprema maestria aura especialista",
                 "En Witchery Expansion no hay trono único de Bruja Suprema: cada bruja gana su propio rango de Gran Maestro Especialista al alcanzar 1000 puntos de Maestría (pestaña Aquelarre), desbloqueando su Aura personal. Baba Yaga es la Bruja Suprema eterna y mentora.");
         add("empezar iniciar comienzo guia primeros pasos",
-                "Primeros pasos: 1) Craftea la Mano de Bruja y sintoniza una Infusión en una Vela Ritual. 2) Abre el Grimorio (G) y elige Especialidad en 'Vocaciones'. 3) Craftea Boline, Rama Mística (Amatista+Palo+Pluma) y Velas Rituales. 4) Prepara brebajes en Caldero caliente y vincula un Familiar.");
+                "Primeros pasos: 1) Consigue una Mano de Bruja nativa (witchery:witch_hand) y sintoniza una Infusión con Shift+Clic der. en una Vela Ritual encendida. 2) Abre el Grimorio (G) y elige Especialidad en 'Vocaciones'. 3) Consigue Boline, Rama Mística (witchery:mystic_branch) y Velas Rituales. 4) Prepara brebajes en Caldero caliente y vincula un Familiar.");
     }
 
     private static void add(String keywords, String fact) {
