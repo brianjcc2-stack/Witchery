@@ -35,7 +35,19 @@ public class CustomBrewFlaskItem extends Item {
             WitcheryExpansion.MOD_ID + ":brittle",
             WitcheryExpansion.MOD_ID + ":voodoo_link",
             WitcheryExpansion.MOD_ID + ":polymorph",
-            WitcheryExpansion.MOD_ID + ":lifesteal"
+            WitcheryExpansion.MOD_ID + ":lifesteal",
+            WitcheryExpansion.MOD_ID + ":water_strider",
+            WitcheryExpansion.MOD_ID + ":cool_feet",
+            WitcheryExpansion.MOD_ID + ":auto_pickup",
+            WitcheryExpansion.MOD_ID + ":step_up",
+            WitcheryExpansion.MOD_ID + ":easy_glide",
+            WitcheryExpansion.MOD_ID + ":feather_crops",
+            WitcheryExpansion.MOD_ID + ":safe_feast",
+            WitcheryExpansion.MOD_ID + ":insight_sip",
+            WitcheryExpansion.MOD_ID + ":pocket_mend",
+            WitcheryExpansion.MOD_ID + ":restful_mind",
+            WitcheryExpansion.MOD_ID + ":damage_echo",
+            WitcheryExpansion.MOD_ID + ":shadow_glide"
     };
 
     public CustomBrewFlaskItem(Properties properties) {

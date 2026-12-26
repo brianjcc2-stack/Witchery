@@ -93,6 +93,47 @@ public final class ModEffects {
     public static final RegistryObject<MobEffect> VOODOO_LINK = EFFECTS.register("voodoo_link",
             () -> new CustomMobEffect(MobEffectCategory.HARMFUL, 0x641E16));
 
+    // --- Tanda 1: New Brew Effects (Utility, Survival, Travel, Combat) ---
+    public static final RegistryObject<MobEffect> WATER_STRIDER = EFFECTS.register("water_strider",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0x4FC3F7));
+
+    public static final RegistryObject<MobEffect> COOL_FEET = EFFECTS.register("cool_feet",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0xFF7043));
+
+    public static final RegistryObject<MobEffect> AUTO_PICKUP = EFFECTS.register("auto_pickup",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0xFFD54F));
+
+    public static final RegistryObject<MobEffect> STEP_UP = EFFECTS.register("step_up",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0x81C784)
+                    .addAttributeModifier(net.minecraftforge.common.ForgeMod.STEP_HEIGHT_ADDITION.get(),
+                            "7107DE5E-7CE8-4030-940E-514C1F160902", 0.5D, AttributeModifier.Operation.ADDITION));
+
+    public static final RegistryObject<MobEffect> EASY_GLIDE = EFFECTS.register("easy_glide",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0xE0F7FA));
+
+    public static final RegistryObject<MobEffect> FEATHER_CROPS = EFFECTS.register("feather_crops",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0xAED581));
+
+    public static final RegistryObject<MobEffect> SAFE_FEAST = EFFECTS.register("safe_feast",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0xA1887F));
+
+    public static final RegistryObject<MobEffect> INSIGHT_SIP = EFFECTS.register("insight_sip",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0xBA68C8));
+
+    public static final RegistryObject<MobEffect> POCKET_MEND = EFFECTS.register("pocket_mend",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0x64FFDA));
+
+    public static final RegistryObject<MobEffect> RESTFUL_MIND = EFFECTS.register("restful_mind",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0x90CAF9));
+
+    public static final RegistryObject<MobEffect> DAMAGE_ECHO = EFFECTS.register("damage_echo",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0xCE93D8));
+
+    public static final RegistryObject<MobEffect> SHADOW_GLIDE = EFFECTS.register("shadow_glide",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0x546E7A)
+                    .addAttributeModifier(Attributes.MOVEMENT_SPEED, "7107DE5E-7CE8-4030-940E-514C1F160901",
+                            0.35D, AttributeModifier.Operation.MULTIPLY_TOTAL));
+
     private ModEffects() {
     }
 

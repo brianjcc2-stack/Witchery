@@ -471,5 +471,17 @@
   "path.witchery_expansion.spirit_walker.lvl.7": "Sifón Ectoplásmico (/spirit siphon): drena almas cercanas para recargar Energía.",
   "path.witchery_expansion.spirit_walker.lvl.8": "Bóveda del Vacío (/spirit vault): cofre dimensional propio de 54 espacios.",
   "path.witchery_expansion.spirit_walker.lvl.9": "Paso Etéreo (/spirit phase): atraviesa muros de hasta 6 bloques (5 Espectros).",
-  "path.witchery_expansion.spirit_walker.lvl.10": "Avatar del Más Allá (/spirit possess): proyección astral y posesión de criaturas."
+  "path.witchery_expansion.spirit_walker.lvl.10": "Avatar del Más Allá (/spirit possess): proyección astral y posesión de criaturas.",
+  "effect.witchery_expansion.water_strider": "Caminar sobre el Agua",
+  "effect.witchery_expansion.cool_feet": "Aliento de Lava",
+  "effect.witchery_expansion.auto_pickup": "Pico Imantado",
+  "effect.witchery_expansion.step_up": "Pies de Cabra",
+  "effect.witchery_expansion.easy_glide": "Alas de Papel",
+  "effect.witchery_expansion.feather_crops": "Cultivo Seguro",
+  "effect.witchery_expansion.safe_feast": "Estómago de Hierro",
+  "effect.witchery_expansion.insight_sip": "Lluvia de Experiencia",
+  "effect.witchery_expansion.pocket_mend": "Reparación de Viaje",
+  "effect.witchery_expansion.restful_mind": "Repelente de Phantoms",
+  "effect.witchery_expansion.damage_echo": "Espejo de Espinas",
+  "effect.witchery_expansion.shadow_glide": "Deslizamiento Sombrío"
 }

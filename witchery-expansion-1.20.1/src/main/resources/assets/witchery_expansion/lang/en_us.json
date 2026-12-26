@@ -471,5 +471,17 @@
   "path.witchery_expansion.spirit_walker.lvl.7": "Ectoplasmic Siphon (/spirit siphon): drains nearby souls to refill Energy.",
   "path.witchery_expansion.spirit_walker.lvl.8": "Void Vault (/spirit vault): personal 54-slot dimensional reliquary.",
   "path.witchery_expansion.spirit_walker.lvl.9": "Ethereal Phase Step (/spirit phase): walk through 6-block walls (5 Specters).",
-  "path.witchery_expansion.spirit_walker.lvl.10": "Avatar Beyond the Veil (/spirit possess): astral projection & creature possession."
+  "path.witchery_expansion.spirit_walker.lvl.10": "Avatar Beyond the Veil (/spirit possess): astral projection & creature possession.",
+  "effect.witchery_expansion.water_strider": "Water Strider",
+  "effect.witchery_expansion.cool_feet": "Lava Stride",
+  "effect.witchery_expansion.auto_pickup": "Magnet Pick",
+  "effect.witchery_expansion.step_up": "Goat Step",
+  "effect.witchery_expansion.easy_glide": "Paper Wings",
+  "effect.witchery_expansion.feather_crops": "Feather Crops",
+  "effect.witchery_expansion.safe_feast": "Iron Stomach",
+  "effect.witchery_expansion.insight_sip": "Experience Sip",
+  "effect.witchery_expansion.pocket_mend": "Pocket Mend",
+  "effect.witchery_expansion.restful_mind": "Restful Mind",
+  "effect.witchery_expansion.damage_echo": "Damage Echo",
+  "effect.witchery_expansion.shadow_glide": "Shadow Glide"
 }
