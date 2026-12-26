@@ -138,4 +138,65 @@ public final class WitcheryCompat {
         }
         return false;
     }
+
+    public static boolean isArthana(ItemStack stack) {
+        if (stack.isEmpty()) return false;
+        ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());
+        return id != null && WITCHERY_MOD_ID.equals(id.getNamespace()) && id.getPath().contains("arthana");
+    }
+
+    public static boolean isCrystalBall(net.minecraft.world.level.block.state.BlockState state) {
+        ResourceLocation id = ForgeRegistries.BLOCKS.getKey(state.getBlock());
+        return id != null && WITCHERY_MOD_ID.equals(id.getNamespace()) && id.getPath().contains("crystal_ball");
+    }
+
+    public static boolean isAltar(net.minecraft.world.level.block.state.BlockState state) {
+        ResourceLocation id = ForgeRegistries.BLOCKS.getKey(state.getBlock());
+        return id != null && WITCHERY_MOD_ID.equals(id.getNamespace()) && id.getPath().contains("altar");
+    }
+
+    public static boolean isBrazier(net.minecraft.world.level.block.state.BlockState state) {
+        ResourceLocation id = ForgeRegistries.BLOCKS.getKey(state.getBlock());
+        return id != null && WITCHERY_MOD_ID.equals(id.getNamespace()) && id.getPath().contains("brazier");
+    }
+
+    public static boolean isFetish(net.minecraft.world.level.block.state.BlockState state) {
+        ResourceLocation id = ForgeRegistries.BLOCKS.getKey(state.getBlock());
+        return id != null && WITCHERY_MOD_ID.equals(id.getNamespace()) && id.getPath().contains("fetish");
+    }
+
+    public static boolean isOwlEntity(net.minecraft.world.entity.Entity entity) {
+        ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(entity.getType());
+        return id != null && WITCHERY_MOD_ID.equals(id.getNamespace()) && id.getPath().contains("owl");
+    }
+
+    public static boolean isWitchCatEntity(net.minecraft.world.entity.Entity entity) {
+        ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(entity.getType());
+        if (id == null) return false;
+        String p = id.getPath();
+        return WITCHERY_MOD_ID.equals(id.getNamespace()) && (p.contains("witch_cat") || p.contains("witchcat") || p.equals("cat"));
+    }
+
+    public static boolean isWingedMonkeyEntity(net.minecraft.world.entity.Entity entity) {
+        ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(entity.getType());
+        return id != null && WITCHERY_MOD_ID.equals(id.getNamespace()) && id.getPath().contains("monkey");
+    }
+
+    public static boolean isWitchHunterEntity(net.minecraft.world.entity.Entity entity) {
+        if (entity instanceof com.brianchirinos.witcheryexpansion.entity.WhiteAurorEntity) return true;
+        ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(entity.getType());
+        return id != null && WITCHERY_MOD_ID.equals(id.getNamespace())
+                && (id.getPath().contains("witchhunter") || id.getPath().contains("witch_hunter") || id.getPath().contains("hunter"));
+    }
+
+    public static boolean isGoblinEntity(net.minecraft.world.entity.Entity entity) {
+        ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(entity.getType());
+        return id != null && WITCHERY_MOD_ID.equals(id.getNamespace()) && id.getPath().contains("goblin");
+    }
+
+    public static boolean isMirrorBlock(net.minecraft.world.level.block.state.BlockState state) {
+        if (state.getBlock() instanceof com.brianchirinos.witcheryexpansion.block.MagicMirrorBlock) return true;
+        ResourceLocation id = ForgeRegistries.BLOCKS.getKey(state.getBlock());
+        return id != null && WITCHERY_MOD_ID.equals(id.getNamespace()) && id.getPath().contains("mirror");
+    }
 }

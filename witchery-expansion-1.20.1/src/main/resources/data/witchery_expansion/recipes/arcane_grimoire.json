@@ -1,15 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:book"
-    },
-    {
-      "item": "minecraft:amethyst_shard"
-    },
-    {
-      "item": "minecraft:emerald"
-    }
+    { "item": "minecraft:book" },
+    { "item": "witchery:wood_ash" },
+    { "item": "witchery:belladonna" }
   ],
   "result": {
     "item": "witchery_expansion:arcane_grimoire",

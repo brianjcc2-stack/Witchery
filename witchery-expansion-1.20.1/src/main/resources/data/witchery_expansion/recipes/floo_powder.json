@@ -1,15 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:blaze_powder"
-    },
-    {
-      "item": "minecraft:emerald"
-    },
-    {
-      "item": "minecraft:gunpowder"
-    }
+    { "item": "witchery:wood_ash" },
+    { "item": "witchery:exhale_of_the_horned_one" },
+    { "item": "minecraft:emerald" }
   ],
   "result": {
     "item": "witchery_expansion:floo_powder",

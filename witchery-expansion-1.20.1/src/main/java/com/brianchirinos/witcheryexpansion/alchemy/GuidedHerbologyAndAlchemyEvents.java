@@ -187,7 +187,8 @@ public final class GuidedHerbologyAndAlchemyEvents {
             }
         }
 
-        if (state.is(ModBlocks.RITUAL_CANDLE.get()) && state.getValue(RitualFocusCandleBlock.LIT)) {
+        if (WitcheryCompat.isWitchChalkOrCandle(state)
+                && (!(state.getBlock() instanceof RitualFocusCandleBlock) || state.getValue(RitualFocusCandleBlock.LIT))) {
             if (held.is(Items.BOOK) || held.is(Items.GOLD_INGOT)) {
                 if (!level.isClientSide && level instanceof ServerLevel sl
                         && sl.getEntitiesOfClass(OccultMerchantEntity.class, new AABB(pos).inflate(24.0)).size() < 3) {

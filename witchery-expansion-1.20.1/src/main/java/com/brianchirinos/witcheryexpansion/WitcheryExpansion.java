@@ -40,11 +40,7 @@ public class WitcheryExpansion {
             ModNetwork.register();
             RiteRegistry.ensureInitialized();
         });
-        if (WitcheryCompat.isWitcheryLoaded()) {
-            LOGGER.info("Witchery Unofficial Fork detected! Integration hooks enabled.");
-        } else {
-            LOGGER.warn("Witchery Unofficial Fork not found. Running Witchery Expansion in standalone mode.");
-        }
+        LOGGER.info("Witchery Expansion loaded as a mandatory extension of Witchery (integrated={}).", WitcheryCompat.isWitcheryLoaded());
         AddonUpdateManager.initializeOnStartup();
     }
 }

@@ -108,20 +108,22 @@ public class MysticBranchItem extends Item {
         Player player = ctx.getPlayer();
         if (player == null || !player.isShiftKeyDown()) return InteractionResult.PASS;
 
-        // Wandlore consecration on Grimoire Lectern or Ritual Candle using offhand catalyst!
-        if (state.is(ModBlocks.GRIMOIRE_LECTERN.get()) || state.is(ModBlocks.RITUAL_CANDLE.get()) || state.is(ModBlocks.SKULL_CANDLE.get())) {
+        // Wandlore consecration on Grimoire Lectern, Ritual Candle, or native Witchery Candelabra/Chalk!
+        if (state.is(ModBlocks.GRIMOIRE_LECTERN.get())
+                || com.brianchirinos.witcheryexpansion.integration.WitcheryCompat.isWitchChalkOrCandle(state)) {
             ItemStack wand = ctx.getItemInHand();
             ItemStack off = player.getOffhandItem();
             if (off.isEmpty()) return InteractionResult.PASS;
+            String wp = com.brianchirinos.witcheryexpansion.integration.WitcheryCompat.getItemPath(off);
 
             boolean changed = false;
-            if (off.is(Items.OAK_SAPLING) || off.is(ModBlocks.MOON_ROSE.get().asItem())) {
+            if (off.is(Items.OAK_SAPLING) || off.is(ModBlocks.MOON_ROSE.get().asItem()) || wp.equals("rowan_sapling")) {
                 wand.getOrCreateTag().putString("WandWood", WandWood.ROWAN.id);
                 changed = true;
-            } else if (off.is(Items.BIRCH_SAPLING) || off.is(ModItems.SPANISH_MOSS.get())) {
+            } else if (off.is(Items.BIRCH_SAPLING) || off.is(ModItems.SPANISH_MOSS.get()) || wp.equals("alder_sapling") || wp.equals("spanish_moss")) {
                 wand.getOrCreateTag().putString("WandWood", WandWood.ALDER.id);
                 changed = true;
-            } else if (off.is(Items.DARK_OAK_SAPLING) || off.is(ModBlocks.GRAVE_ROSE.get().asItem())) {
+            } else if (off.is(Items.DARK_OAK_SAPLING) || off.is(ModBlocks.GRAVE_ROSE.get().asItem()) || wp.equals("hawthorn_sapling")) {
                 wand.getOrCreateTag().putString("WandWood", WandWood.HAWTHORN.id);
                 changed = true;
             } else if (off.is(Items.FEATHER)) {

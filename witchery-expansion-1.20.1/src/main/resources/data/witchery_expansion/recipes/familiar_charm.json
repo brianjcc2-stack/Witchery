@@ -6,18 +6,10 @@
     " F "
   ],
   "key": {
-    "S": {
-      "item": "minecraft:string"
-    },
-    "G": {
-      "item": "minecraft:gold_ingot"
-    },
-    "A": {
-      "item": "minecraft:amethyst_shard"
-    },
-    "F": {
-      "item": "minecraft:feather"
-    }
+    "S": { "item": "minecraft:string" },
+    "G": { "item": "minecraft:gold_ingot" },
+    "A": { "item": "witchery:attuned_stone" },
+    "F": { "item": "minecraft:feather" }
   },
   "result": {
     "item": "witchery_expansion:familiar_charm"

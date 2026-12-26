@@ -6,18 +6,10 @@
     "EWE"
   ],
   "key": {
-    "F": {
-      "item": "minecraft:feather"
-    },
-    "W": {
-      "tag": "minecraft:planks"
-    },
-    "C": {
-      "item": "minecraft:cauldron"
-    },
-    "E": {
-      "item": "minecraft:ender_eye"
-    }
+    "F": { "item": "witchery:mutandis" },
+    "W": { "tag": "minecraft:planks" },
+    "C": { "item": "witchery:cauldron" },
+    "E": { "item": "witchery:attuned_stone" }
   },
   "result": {
     "item": "witchery_expansion:flying_mortar"

@@ -491,7 +491,7 @@ public class GrimoireScreen extends Screen {
 
         // Minimal Footer
         int footY = top + PANEL_H - 17;
-        String status = WitcheryCompat.isWitcheryLoaded() ? "Witchery conectado" : "Modo independiente";
+        String status = "Integrado con Witchery";
         g.drawString(font, status + "  ·  También puedes usar /baba <pregunta> en chat", x, footY, 0x8F85A3);
     }
 

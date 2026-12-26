@@ -65,7 +65,7 @@ public class PatternPolygon implements IRitualPattern {
         ResourceLocation key = ForgeRegistries.BLOCKS.getKey(state.getBlock());
         if (key == null) return false;
         String path = key.getPath();
-        return path.contains("candle") || path.contains("chalk") || path.contains("glyph")
+        return path.contains("candle") || path.contains("candelabra") || path.contains("chalk") || path.contains("glyph")
                 || path.contains("circle") || path.contains("skull") || path.contains("rose");
     }
 }

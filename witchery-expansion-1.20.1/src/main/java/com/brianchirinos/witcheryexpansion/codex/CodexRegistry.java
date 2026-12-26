@@ -132,6 +132,18 @@ public final class CodexRegistry {
                 MagicBranch.NATURE, Affinity.SHADOW, 3, "La Bruja (Black Phillip)", false));
         register(new CodexEntry("relic_tome_unseen", CodexEntry.Category.RELIC_TRAVEL,
                 MagicBranch.SPIRIT, Affinity.SHADOW, 4, "Horror Cósmico (Grimorio)", false));
+
+        // --- LEGACY 1.7.10 ENHANCEMENTS (Native Witchery Integration) ---
+        register(new CodexEntry("relic_arthana_hilts", CodexEntry.Category.RELIC_TRAVEL,
+                MagicBranch.RITUALS, Affinity.SPIRIT, 1, "Empuñaduras del Arthana", true));
+        register(new CodexEntry("relic_crystal_nexus", CodexEntry.Category.RITUAL,
+                MagicBranch.RITUALS, Affinity.NATURE, 2, "Nexo de Cristal de Altar", true));
+        register(new CodexEntry("relic_warded_brazier", CodexEntry.Category.RITUAL,
+                MagicBranch.RITUALS, Affinity.FLAME, 2, "Brasero Guardián (24m)", true));
+        register(new CodexEntry("curse_bringer_fetish", CodexEntry.Category.CURSE,
+                MagicBranch.CURSES, Affinity.SHADOW, 2, "Fetiche Portador de Maldiciones", true));
+        register(new CodexEntry("relic_witch_styles", CodexEntry.Category.RELIC_TRAVEL,
+                MagicBranch.HERBOLOGY, Affinity.NATURE, 1, "Estilos de Indumentaria", true));
     }
 
     private CodexRegistry() {

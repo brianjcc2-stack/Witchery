@@ -1,12 +1,8 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:candle"
-    },
-    {
-      "item": "minecraft:amethyst_shard"
-    }
+    { "item": "minecraft:candle" },
+    { "item": "witchery:wood_ash" }
   ],
   "result": {
     "item": "witchery_expansion:ritual_candle",

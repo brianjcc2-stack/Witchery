@@ -58,8 +58,9 @@ public class SoulInfusionFocusItem extends Item {
         Player player = ctx.getPlayer();
         if (player == null) return InteractionResult.PASS;
 
-        if ((state.is(ModBlocks.RITUAL_CANDLE.get()) || state.is(ModBlocks.SKULL_CANDLE.get()))
-                && state.getValue(RitualFocusCandleBlock.LIT)) {
+        boolean isFocusBlock = com.brianchirinos.witcheryexpansion.integration.WitcheryCompat.isWitchChalkOrCandle(state);
+        boolean isLit = !(state.getBlock() instanceof RitualFocusCandleBlock) || state.getValue(RitualFocusCandleBlock.LIT);
+        if (isFocusBlock && isLit) {
             if (!level.isClientSide && player instanceof ServerPlayer sp) {
                 MagicDataProvider.get(sp).ifPresent(data -> {
                     if (sp.isShiftKeyDown()) {

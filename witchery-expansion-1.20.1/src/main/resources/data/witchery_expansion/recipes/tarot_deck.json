@@ -6,15 +6,9 @@
     "PPP"
   ],
   "key": {
-    "P": {
-      "item": "minecraft:paper"
-    },
-    "A": {
-      "item": "minecraft:amethyst_shard"
-    },
-    "G": {
-      "item": "minecraft:gold_ingot"
-    }
+    "P": { "item": "minecraft:paper" },
+    "A": { "item": "witchery:spectral_dust" },
+    "G": { "item": "minecraft:gold_ingot" }
   },
   "result": {
     "item": "witchery_expansion:tarot_deck"

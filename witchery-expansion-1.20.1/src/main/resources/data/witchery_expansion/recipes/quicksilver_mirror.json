@@ -6,15 +6,9 @@
     " I "
   ],
   "key": {
-    "A": {
-      "item": "minecraft:amethyst_shard"
-    },
-    "G": {
-      "item": "minecraft:glass_pane"
-    },
-    "I": {
-      "item": "minecraft:iron_ingot"
-    }
+    "A": { "item": "witchery:attuned_stone" },
+    "G": { "item": "minecraft:glass_pane" },
+    "I": { "item": "minecraft:iron_ingot" }
   },
   "result": {
     "item": "witchery_expansion:quicksilver_mirror"

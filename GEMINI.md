@@ -33,8 +33,10 @@ description: Reglas de diseño y arquitectura para Witchery Expansion (1.7.10 y 
   - **Cine y series clásicas de brujería:** priorizar siempre rituales con preparación, ingredientes con significado simbólico, reglas estrictas y consecuencias/costes reales frente a magia genérica "de botón".
 
 ## Arquitectura del Port 1.20.1 (`witchery-expansion-1.20.1/`)
-- El mod 1.20.1 se construye como un **addon independiente para Forge 1.20.1 (Forge 47)** que depende opcionalmente de `witchery` (**Witchery Unofficial Fork** de DoomCatMods, colocado en `libs/`).
+- El mod 1.20.1 es un **addon que depende obligatoriamente (`mandatory=true`) de `witchery`** (**Witchery Unofficial Fork** de DoomCatMods, colocado en `libs/`). **No debe diseñarse como mod standalone** ni duplicar ítems, bloques, recetas o sistemas que ya existan en `witchery:*`: todo debe extender y mejorar el mod base (usando sus ingredientes, herramientas, caldero, tizas, altares y rituales cuando existan en `witchery:*`).
+- **Límite técnico con JAR cerrado:** Mientras no exista una API pública de DoomCatMods y se mantenga la regla de no decompilar su código fuente, la integración obligatoria se realiza mediante `mandatory=true` en `mods.toml`, referencias por `ResourceLocation` en `WitcheryCompat`, recetas JSON con `witchery:*` y eventos de Forge — nunca simulando sistemas paralelos con fallback standalone.
 - No decompilar, copiar ni redistribuir código fuente cerrado de DoomCatMods; extender mediante APIs, eventos, Capabilities/`SavedData` y hooks suaves (`WitcheryCompat`).
+- **Funcionar como un solo mod (`WitcheryCompat`):** Toda herramienta, caldero, tiza, ritual, brebaje o varita del addon debe aceptar también su equivalente nativo de `witchery:*` mediante helpers en `WitcheryCompat` (`isWitchHand`, `isMysticBranch`, `isBoline`, `isTaglockKit`, `isVoodooPoppet`, `isWitchCauldron`, `isWitchChalkOrCandle`) y aceptar hierbas/humos nativos de Witchery como catalizadores equivalentes.
 - Mantener la localización sincronizada en `es_es.json` y `en_us.json` (y en 1.7.10, `es_ES.lang` y `en_US.lang`).
 
 ## Despliegue en el Servidor Remoto (Mac mini)
