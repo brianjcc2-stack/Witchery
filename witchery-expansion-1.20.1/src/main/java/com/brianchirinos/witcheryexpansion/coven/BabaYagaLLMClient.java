@@ -40,6 +40,11 @@ public final class BabaYagaLLMClient {
     private static final Path CONFIG_PATH = Paths.get("config", "witchery_expansion-ai.properties");
     private static final int TIMEOUT_MS = 15000;
     private static final Pattern GIVE_TAG_PATTERN = Pattern.compile("\\[\\[GIVE:([a-z0-9_]+:[a-z0-9_]+)(?::(\\d+))?\\]\\]");
+    private static final Pattern TIME_TAG_PATTERN = Pattern.compile("\\[\\[TIME:(day|night|noon|midnight)\\]\\]");
+    private static final Pattern WEATHER_TAG_PATTERN = Pattern.compile("\\[\\[WEATHER:(clear|rain|thunder)\\]\\]");
+    private static final Pattern HEAL_TAG_PATTERN = Pattern.compile("\\[\\[HEAL\\]\\]");
+    private static final Pattern CLEAR_TAG_PATTERN = Pattern.compile("\\[\\[CLEAR_HOSTILES(?::(\\d+))?\\]\\]");
+    private static final Pattern ENERGY_TAG_PATTERN = Pattern.compile("\\[\\[ENERGY:(\\d+)\\]\\]");
 
     private static volatile boolean loaded = false;
     private static volatile boolean enabled = true;
@@ -119,11 +124,9 @@ public final class BabaYagaLLMClient {
         boolean isFav = isFavoritePlayer(player);
         String favDirective = isFav
                 ? playerName + " es tu APRENDIZ PREDILECTO/A: eres protectora y permisiva con él/ella. "
-                  + "Si pide o necesita un ítem concreto del mod o vanilla, entrégaselo añadiendo AL FINAL de tu respuesta la etiqueta exacta [[GIVE:namespace:item_id:cantidad]] "
-                  + "(ejemplos: [[GIVE:witchery_expansion:mystic_branch:1]], [[GIVE:witchery_expansion:boline:1]], [[GIVE:witchery_expansion:arcane_grimoire:1]], "
-                  + "[[GIVE:witchery_expansion:ritual_candle:4]], [[GIVE:witchery_expansion:custom_brew_flask:1]], [[GIVE:witchery_expansion:familiar_charm:1]], "
-                  + "[[GIVE:witchery_expansion:soul_infusion_focus:1]], [[GIVE:witchery_expansion:tarot_deck:1]], [[GIVE:witchery_expansion:enchanted_broom:1]], "
-                  + "[[GIVE:witchery_expansion:taglock_kit:2]], [[GIVE:witchery_expansion:voodoo_poppet:1]]). Solo entrega 1 etiqueta si la pide. "
+                  + "Puedes usar etiquetas ocultas al final de tu respuesta según lo que pida: "
+                  + "[[GIVE:namespace:item_id:cantidad]] (ej. [[GIVE:witchery_expansion:mystic_branch:1]], [[GIVE:witchery_expansion:boline:1]], [[GIVE:witchery_expansion:ritual_candle:4]], [[GIVE:witchery_expansion:soul_infusion_focus:1]]), "
+                  + "[[TIME:day|night|noon|midnight]], [[WEATHER:clear|rain|thunder]], [[HEAL]], [[CLEAR_HOSTILES:24]], [[ENERGY:200]]. "
                 : "";
         String systemPrompt = "Eres Baba Yaga, mentora suprema de Witchery y Witchery Expansion. "
                 + "REGLAS ESTRICTAS DE ESTILO: habla CLARO, CONCRETO y DIRECTO (1 o 2 frases cortas, máximo 35 palabras). "
@@ -142,40 +145,122 @@ public final class BabaYagaLLMClient {
             String finalReply = (aiReply != null && !aiReply.isBlank()) ? aiReply.trim() : localFacts;
             if (server != null) {
                 server.execute(() -> {
-                    String cleanReply = isFav ? processFavoriteGiftTags(player, finalReply) : stripGiftTags(finalReply);
+                    String cleanReply = isFav
+                            ? processFavoriteSuperActions(player, userPrompt, finalReply)
+                            : stripAllActionTags(finalReply);
                     onReply.accept(cleanReply);
                 });
             }
         });
     }
 
-    private static String stripGiftTags(String text) {
-        return GIVE_TAG_PATTERN.matcher(text).replaceAll("").trim();
+    private static String stripAllActionTags(String text) {
+        String s = GIVE_TAG_PATTERN.matcher(text).replaceAll("");
+        s = TIME_TAG_PATTERN.matcher(s).replaceAll("");
+        s = WEATHER_TAG_PATTERN.matcher(s).replaceAll("");
+        s = HEAL_TAG_PATTERN.matcher(s).replaceAll("");
+        s = CLEAR_TAG_PATTERN.matcher(s).replaceAll("");
+        s = ENERGY_TAG_PATTERN.matcher(s).replaceAll("");
+        return s.trim();
     }
 
-    private static String processFavoriteGiftTags(ServerPlayer player, String text) {
-        Matcher m = GIVE_TAG_PATTERN.matcher(text);
-        if (m.find()) {
-            String itemId = m.group(1);
-            int count = 1;
-            if (m.group(2) != null) {
-                try {
-                    count = Math.max(1, Math.min(8, Integer.parseInt(m.group(2))));
-                } catch (NumberFormatException ignored) {
-                }
-            }
-            Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(itemId));
-            if (item != null && item != Items.AIR) {
-                ItemStack gift = new ItemStack(item, count);
-                if (!player.getInventory().add(gift)) {
-                    player.drop(gift, false);
-                }
-                player.level().playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME,
-                        SoundSource.PLAYERS, 0.9f, 1.2f);
+    private static String processFavoriteSuperActions(ServerPlayer player, String userPrompt, String text) {
+        var sl = player.serverLevel();
+        boolean gaveItem = false;
+
+        // 1. [[GIVE:ns:id:count]]
+        Matcher gm = GIVE_TAG_PATTERN.matcher(text);
+        if (gm.find()) {
+            gaveItem = giveItemById(player, gm.group(1), parseClampedInt(gm.group(2), 1, 1, 8));
+        }
+
+        // Direct safety-net if LLM omitted tag when favorite explicitly asked for mystic branch
+        if (!gaveItem && userPrompt != null) {
+            String ql = userPrompt.toLowerCase();
+            if ((ql.contains("dame") || ql.contains("regala") || ql.contains("quiero"))
+                    && (ql.contains("mystic branch") || ql.contains("rama mistica") || ql.contains("rama mística"))) {
+                giveItemById(player, "witchery_expansion:mystic_branch", 1);
             }
         }
-        String clean = stripGiftTags(text);
-        return clean.isBlank() ? "Ahí lo tienes, aprendiz. Úsalo bien." : clean;
+
+        // 2. [[TIME:...]]
+        Matcher tm = TIME_TAG_PATTERN.matcher(text);
+        if (tm.find()) {
+            long ticks = switch (tm.group(1)) {
+                case "day" -> 1000L;
+                case "noon" -> 6000L;
+                case "night" -> 13000L;
+                case "midnight" -> 18000L;
+                default -> 1000L;
+            };
+            sl.setDayTime(ticks);
+        }
+
+        // 3. [[WEATHER:...]]
+        Matcher wm = WEATHER_TAG_PATTERN.matcher(text);
+        if (wm.find()) {
+            switch (wm.group(1)) {
+                case "clear" -> sl.setWeatherParameters(6000, 0, false, false);
+                case "rain" -> sl.setWeatherParameters(0, 6000, true, false);
+                case "thunder" -> sl.setWeatherParameters(0, 6000, true, true);
+            }
+        }
+
+        // 4. [[HEAL]]
+        if (HEAL_TAG_PATTERN.matcher(text).find()) {
+            player.setHealth(player.getMaxHealth());
+            player.getFoodData().setFoodLevel(20);
+            player.getFoodData().setSaturation(20f);
+            player.clearFire();
+            player.getActiveEffects().stream()
+                    .filter(e -> !e.getEffect().isBeneficial())
+                    .map(net.minecraft.world.effect.MobEffectInstance::getEffect)
+                    .toList()
+                    .forEach(player::removeEffect);
+        }
+
+        // 5. [[CLEAR_HOSTILES:radius]]
+        Matcher cm = CLEAR_TAG_PATTERN.matcher(text);
+        if (cm.find()) {
+            int r = parseClampedInt(cm.group(1), 24, 6, 48);
+            sl.getEntitiesOfClass(net.minecraft.world.entity.monster.Monster.class,
+                    new net.minecraft.world.phys.AABB(player.blockPosition()).inflate(r))
+                    .forEach(net.minecraft.world.entity.Entity::discard);
+        }
+
+        // 6. [[ENERGY:amount]]
+        Matcher em = ENERGY_TAG_PATTERN.matcher(text);
+        if (em.find()) {
+            int amt = parseClampedInt(em.group(1), 150, 10, 500);
+            com.brianchirinos.witcheryexpansion.capability.MagicDataProvider.get(player).ifPresent(d -> {
+                d.addInfusionEnergy(amt);
+                com.brianchirinos.witcheryexpansion.network.ModNetwork.syncToClient(player);
+            });
+        }
+
+        String clean = stripAllActionTags(text);
+        return clean.isBlank() ? "Hecho, aprendiz." : clean;
+    }
+
+    private static int parseClampedInt(String raw, int def, int min, int max) {
+        if (raw == null) return def;
+        try {
+            return Math.max(min, Math.min(max, Integer.parseInt(raw)));
+        } catch (NumberFormatException ignored) {
+            return def;
+        }
+    }
+
+    private static boolean giveItemById(ServerPlayer player, String itemId, int count) {
+        Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(itemId));
+        if (item == null || item == Items.AIR) return false;
+        ItemStack gift = new ItemStack(item, count);
+        if (!player.getInventory().add(gift)) {
+            player.drop(gift, false);
+        }
+        player.level().playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME,
+                SoundSource.PLAYERS, 0.9f, 1.2f);
+        return true;
     }
 
     private static String callChatCompletion(String systemPrompt, String userPrompt, String key) {
@@ -205,7 +290,7 @@ public final class BabaYagaLLMClient {
             JsonObject body = new JsonObject();
             body.addProperty("model", model);
             body.add("messages", messages);
-            body.addProperty("max_tokens", 200);
+            body.addProperty("max_tokens", 320);
             body.addProperty("temperature", 0.6);
 
             // Prevent reasoning models from wasting tokens on hidden thoughts (OpenRouter compatible)

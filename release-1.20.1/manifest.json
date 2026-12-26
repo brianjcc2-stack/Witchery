@@ -2,9 +2,9 @@
     "mod_id": "witchery_expansion",
     "minecraft_version": "1.20.1",
     "forge_version": "47.3.0",
-    "version": "0.1.13-alpha",
-    "sha256": "9d8f8a6a9621735f8323afcc59768ef3334c3f7fb249949e92d5f867a41e4c72",
-    "timestamp": 1798323101443,
+    "version": "0.1.14-alpha",
+    "sha256": "5039933e7cb4c59c81d77ff70ea0797b5e5af2c3a34011dbac0f9b6ca7291904",
+    "timestamp": 1798323410189,
     "jar_file": "witchery_expansion-1.20.1-latest.jar",
-    "notes": "feat(1.20.1): direct non-abstract Baba Yaga replies + real favorite-player item gifts"
+    "notes": "feat(1.20.1): put Infusions first in progression + Baba Yaga super-user actions"
 }

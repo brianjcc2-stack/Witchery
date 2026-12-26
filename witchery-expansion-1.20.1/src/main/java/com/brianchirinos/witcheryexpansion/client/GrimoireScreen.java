@@ -496,32 +496,32 @@ public class GrimoireScreen extends Screen {
     }
 
     private static String[] computeStoryChapter(IPlayerMagicData data) {
+        if ("none".equalsIgnoreCase(data.getInfusionType())) {
+            return new String[]{
+                    "Capítulo I — Tu Primera Infusión del Alma",
+                    "En Witchery todo inicia sintonizando una Infusión (Luz, Alma del Mundo, Otro Lado o Infernal).",
+                    "Usa la Mano de Bruja + Shift+Clic der. en una Vela Ritual encendida."
+            };
+        }
         if (data.getMagicLevel() < 3 && data.getPrimarySpecialty() == null) {
             return new String[]{
-                    "Capítulo I — El Despertar del Caldero",
-                    "Baba Yaga percibe la chispa en ti. Antes de entrar al Aquelarre, debes elegir tu arte.",
+                    "Capítulo II — El Despertar del Caldero",
+                    "Ya canalizas una Infusión. Ahora elige tu Especialidad para potenciar tu magia.",
                     "Abre 'Magia' y elige tu Especialidad principal."
             };
         }
         if (data.getMajorPath() == MajorPath.NONE) {
             return new String[]{
-                    "Capítulo II — La Encrucijada del Alma",
-                    "Las tres lunas reclaman tu sangre o tu espíritu. Toda bruja debe jurar una Senda.",
-                    "Elige o despierta una Senda Mayor mediante un ritual."
+                    "Capítulo III — La Encrucijada del Alma",
+                    "Cuando domines tu base, puedes jurar una Senda Mayor mediante un ritual.",
+                    "Explora las 6 opciones en 'Sendas' (Auror, Tenebroso, Vampiro, Licántropo, Animago, Espiritual)."
             };
         }
         if (data.getRecruitedCovenCount() < 2) {
             return new String[]{
-                    "Capítulo III — El Llamado del Aquelarre",
+                    "Capítulo IV — El Llamado del Aquelarre",
                     "Ninguna bruja sobrevive sola a la Inquisición. Reúne hermanas bajo tu círculo.",
                     "Usa el Faro del Sabbat o pide una tarea en 'Aquelarre'."
-            };
-        }
-        if (data.getCompletedWonders().size() < 4) {
-            return new String[]{
-                    "Capítulo IV — Espejos, Sueños y Reliquias",
-                    "Los Santuarios de los Sueños y el Horrocrux guardan los secretos antiguos.",
-                    "Completa Hitos Arcanos y explora los rituales."
             };
         }
         return new String[]{

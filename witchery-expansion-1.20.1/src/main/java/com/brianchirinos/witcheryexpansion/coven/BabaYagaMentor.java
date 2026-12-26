@@ -102,10 +102,10 @@ public final class BabaYagaMentor {
     }
 
     public static int computeChapterNumber(IPlayerMagicData data) {
-        if (data.getMagicLevel() < 3 && data.getPrimarySpecialty() == null) return 1;
-        if (data.getMajorPath() == MajorPath.NONE) return 2;
-        if (data.getRecruitedCovenCount() < 2) return 3;
-        if (data.getCompletedWonders().size() < 4) return 4;
+        if ("none".equalsIgnoreCase(data.getInfusionType())) return 1;
+        if (data.getMagicLevel() < 3 && data.getPrimarySpecialty() == null) return 2;
+        if (data.getMajorPath() == MajorPath.NONE) return 3;
+        if (data.getRecruitedCovenCount() < 2) return 4;
         return 5;
     }
 
@@ -121,10 +121,10 @@ public final class BabaYagaMentor {
             if (cur > last) {
                 sp.getPersistentData().putInt(NBT_LAST_CHAPTER, cur);
                 String msg = switch (cur) {
-                    case 1 -> "Hueles a humo verde y tierra nueva, aprendiz. Abre tu Grimorio y elige tu Especialidad en 'Magia'.";
-                    case 2 -> "Ya conoces tu arte. Las tres lunas esperan: jura una Senda Mayor o pregúntame con /baba sendas.";
-                    case 3 -> "Una bruja sola es presa fácil. Reúne 2 hermanas con el Faro del Sabbat o pide contratos en 'Aquelarre'.";
-                    case 4 -> "El bosque recuerda tu nombre. Explora Santuarios de los Sueños, Espejos y completa Hitos Arcanos.";
+                    case 1 -> "Todo empieza con tu Infusión del Alma: craftea la Mano de Bruja y haz Shift+Clic der. en una Vela Ritual encendida.";
+                    case 2 -> "Ya canalizas una Infusión. Ahora abre tu Grimorio (G) y elige tu Especialidad en 'Vocaciones'.";
+                    case 3 -> "Dominas tu base. Cuando estés listo, consagra una Senda Mayor en la pestaña 'Sendas'.";
+                    case 4 -> "Una bruja sola es presa fácil. Reúne 2 hermanas con el Faro del Sabbat o pide contratos en 'Aquelarre'.";
                     default -> "Has cruzado el umbral, igual que yo. Ya puedes consultarme cualquier secreto del velo o de Witchery.";
                 };
                 sp.sendSystemMessage(Component.literal("✦ [Baba Yaga · Cap. " + toRoman(cur) + "] ")
@@ -545,12 +545,14 @@ public final class BabaYagaMentor {
         StringBuilder sb = new StringBuilder("Cap. ").append(toRoman(ch)).append(" (Nvl ").append(data.getMagicLevel())
                 .append(", Favor ").append(getFavor(player)).append("/100, ").append(isNight ? "noche" : "día").append("): ");
 
-        if (data.getSkillPoints() > 0) {
-            sb.append("tienes ").append(data.getSkillPoints()).append(" punto(s) sin gastar en 'Magia → Vocaciones'. ");
+        if ("none".equalsIgnoreCase(data.getInfusionType())) {
+            sb.append("sintoniza primero tu Infusión del Alma (Mano de Bruja + Shift+Clic der. en Vela Ritual). ");
+        } else if (data.getSkillPoints() > 0) {
+            sb.append("tienes ").append(data.getSkillPoints()).append(" punto(s) sin gastar en 'Vocaciones'. ");
         } else if (data.getPrimarySpecialty() == null) {
-            sb.append("elige tu Especialidad en 'Magia → Vocaciones'. ");
+            sb.append("elige tu Especialidad en 'Vocaciones'. ");
         } else if (data.getMajorPath() == MajorPath.NONE) {
-            sb.append("jura una Senda Mayor (pregúntame por cualquiera). ");
+            sb.append("cuando quieras dar el siguiente paso, jura una Senda Mayor en 'Sendas'. ");
         } else if (data.getRecruitedCovenCount() < 2) {
             sb.append("reúne 2 hermanas con el Faro del Sabbat (miel + esmeralda). ");
         } else if (data.getCompletedWonders().size() < 7) {
