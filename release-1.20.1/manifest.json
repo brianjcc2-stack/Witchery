@@ -3,8 +3,8 @@
     "minecraft_version": "1.20.1",
     "forge_version": "47.3.0",
     "version": "0.1.20-alpha",
-    "sha256": "491838136678a4c63d969901c1739f70a1fe153e82d9c200cf6820d74a428b09",
-    "timestamp": 1798327443664,
+    "sha256": "8b92932e02aee018817a349804f76d9137804837e8e94aad206986284a612a96",
+    "timestamp": 1798327504460,
     "jar_file": "witchery_expansion-1.20.1-latest.jar",
-    "notes": "feat(1.20.1): enforce mandatory=true Witchery dependency, witchery:* recipes & Candelabra/Chalk hooks"
+    "notes": "Port 1.7.10: Mano de Bruja, empu\u00f1aduras Arthana, familiares, Nexo de Cristal, Braseros Guardianes, Fetiche Curse Bringer, Inquisici\u00f3n Mayor, estilos y /spells + /hobgoblin"
 }
