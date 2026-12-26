@@ -5,9 +5,14 @@
     "GI"
   ],
   "key": {
-    "K": {
-      "item": "witchery_expansion:koboldite_dust"
-    },
+    "K": [
+      {
+        "item": "witchery:koboldite_dust"
+      },
+      {
+        "item": "witchery_expansion:koboldite_dust"
+      }
+    ],
     "G": {
       "item": "minecraft:gold_ingot"
     },

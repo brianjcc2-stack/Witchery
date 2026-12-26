@@ -3,7 +3,7 @@
   "pattern": [
     "SLS",
     "LCL",
-    "LLL"
+    "LAL"
   ],
   "key": {
     "S": {
@@ -14,6 +14,9 @@
     },
     "C": {
       "item": "minecraft:chest"
+    },
+    "A": {
+      "item": "witchery:wood_ash"
     }
   },
   "result": {

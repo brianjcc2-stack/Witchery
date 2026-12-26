@@ -6,12 +6,28 @@
     "S S"
   ],
   "key": {
-    "P": {
-      "tag": "minecraft:planks"
-    },
-    "S": {
-      "tag": "minecraft:wooden_slabs"
-    }
+    "P": [
+      {
+        "item": "witchery:rowan_planks"
+      },
+      {
+        "item": "witchery:alder_planks"
+      },
+      {
+        "item": "witchery:hawthorn_planks"
+      }
+    ],
+    "S": [
+      {
+        "item": "witchery:rowan_slab"
+      },
+      {
+        "item": "witchery:alder_slab"
+      },
+      {
+        "item": "witchery:hawthorn_slab"
+      }
+    ]
   },
   "result": {
     "item": "witchery_expansion:rocking_chair"

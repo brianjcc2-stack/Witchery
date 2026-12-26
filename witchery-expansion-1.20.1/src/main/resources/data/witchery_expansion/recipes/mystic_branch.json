@@ -7,10 +7,10 @@
   ],
   "key": {
     "A": {
-      "item": "minecraft:amethyst_shard"
+      "item": "witchery:attuned_stone"
     },
     "S": {
-      "item": "minecraft:stick"
+      "item": "witchery:rowan_sapling"
     },
     "F": {
       "item": "minecraft:feather"

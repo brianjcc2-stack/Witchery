@@ -50,7 +50,8 @@ public final class GarmentStitchHelper {
     }
 
     public static boolean isValidGarment(ItemStack stack) {
-        return !stack.isEmpty() && stack.getItem() instanceof ArmorItem;
+        return !stack.isEmpty() && (stack.getItem() instanceof ArmorItem
+                || com.brianchirinos.witcheryexpansion.integration.WitcheryCompat.isWitcheryGarment(stack));
     }
 
     public static String getMajorLining(ItemStack garment) {

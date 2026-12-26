@@ -6,9 +6,17 @@
     "WWW"
   ],
   "key": {
-    "W": {
-      "tag": "minecraft:wooden_slabs"
-    },
+    "W": [
+      {
+        "item": "witchery:rowan_slab"
+      },
+      {
+        "item": "witchery:alder_slab"
+      },
+      {
+        "item": "witchery:hawthorn_slab"
+      }
+    ],
     "B": {
       "item": "minecraft:glass_bottle"
     }

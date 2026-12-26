@@ -9,9 +9,17 @@
     "S": {
       "item": "minecraft:stick"
     },
-    "W": {
-      "tag": "minecraft:planks"
-    }
+    "W": [
+      {
+        "item": "witchery:rowan_planks"
+      },
+      {
+        "item": "witchery:alder_planks"
+      },
+      {
+        "item": "witchery:hawthorn_planks"
+      }
+    ]
   },
   "result": {
     "item": "witchery_expansion:witch_rack"

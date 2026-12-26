@@ -10,7 +10,7 @@
       "item": "minecraft:string"
     },
     "A": {
-      "item": "minecraft:amethyst_shard"
+      "item": "witchery:spectral_dust"
     }
   },
   "result": {

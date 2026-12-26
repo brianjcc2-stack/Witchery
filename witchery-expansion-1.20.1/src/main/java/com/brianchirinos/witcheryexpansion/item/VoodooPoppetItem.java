@@ -141,7 +141,8 @@ public class VoodooPoppetItem extends Item {
 
         for (int i = 0; i < player.getInventory().items.size(); i++) {
             ItemStack s = player.getInventory().items.get(i);
-            if (s.getItem() instanceof VoodooPoppetItem && getMode(s) == MODE_DEATH_WARD) {
+            if (com.brianchirinos.witcheryexpansion.integration.WitcheryCompat.isVoodooPoppet(s)
+                    && s.getItem() instanceof VoodooPoppetItem && getMode(s) == MODE_DEATH_WARD) {
                 UUID bound = TaglockKitItem.getBoundUUID(s);
                 if (bound == null || bound.equals(player.getUUID())) {
                     event.setCanceled(true);

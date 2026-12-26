@@ -2,14 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     " I",
-    "B "
+    "A "
   ],
   "key": {
     "I": {
       "item": "minecraft:iron_ingot"
     },
-    "B": {
-      "item": "minecraft:bone"
+    "A": {
+      "item": "witchery:wood_ash"
     }
   },
   "result": {

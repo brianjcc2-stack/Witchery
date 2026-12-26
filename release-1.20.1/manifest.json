@@ -2,9 +2,9 @@
     "mod_id": "witchery_expansion",
     "minecraft_version": "1.20.1",
     "forge_version": "47.3.0",
-    "version": "0.1.20-alpha",
-    "sha256": "8b92932e02aee018817a349804f76d9137804837e8e94aad206986284a612a96",
-    "timestamp": 1798327504460,
+    "version": "0.1.21-alpha",
+    "sha256": "a5bfdd0f38e70763e5d70482bcba5ffd60c7b8bf7ddc712ec8c0eaa452ded450",
+    "timestamp": 1798327646427,
     "jar_file": "witchery_expansion-1.20.1-latest.jar",
-    "notes": "Port 1.7.10: Mano de Bruja, empu\u00f1aduras Arthana, familiares, Nexo de Cristal, Braseros Guardianes, Fetiche Curse Bringer, Inquisici\u00f3n Mayor, estilos y /spells + /hobgoblin"
+    "notes": "feat(1.20.1): complete WitcheryCompat wiring and tie all 46 recipes to witchery:*"
 }

@@ -1,19 +1,19 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "  S",
+    "  B",
     " A ",
-    "W  "
+    "S  "
   ],
   "key": {
-    "S": {
-      "item": "minecraft:stick"
+    "B": {
+      "item": "witchery:broom"
     },
     "A": {
       "item": "witchery_expansion:arcane_thread"
     },
-    "W": {
-      "item": "minecraft:wheat"
+    "S": {
+      "item": "witchery:attuned_stone"
     }
   },
   "result": {

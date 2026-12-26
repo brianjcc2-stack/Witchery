@@ -3,7 +3,7 @@
   "pattern": [
     " I ",
     "IGI",
-    " B "
+    " P "
   ],
   "key": {
     "I": {
@@ -12,8 +12,8 @@
     "G": {
       "item": "minecraft:gold_ingot"
     },
-    "B": {
-      "item": "minecraft:book"
+    "P": {
+      "item": "witchery:odour_of_purity"
     }
   },
   "result": {

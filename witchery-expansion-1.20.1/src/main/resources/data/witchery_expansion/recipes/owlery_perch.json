@@ -12,9 +12,17 @@
     "F": {
       "item": "minecraft:feather"
     },
-    "P": {
-      "tag": "minecraft:planks"
-    }
+    "P": [
+      {
+        "item": "witchery:rowan_planks"
+      },
+      {
+        "item": "witchery:alder_planks"
+      },
+      {
+        "item": "witchery:hawthorn_planks"
+      }
+    ]
   },
   "result": {
     "item": "witchery_expansion:owlery_perch"

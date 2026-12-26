@@ -13,7 +13,7 @@
       "item": "minecraft:stick"
     },
     "P": {
-      "tag": "minecraft:planks"
+      "item": "witchery:rowan_planks"
     }
   },
   "result": {

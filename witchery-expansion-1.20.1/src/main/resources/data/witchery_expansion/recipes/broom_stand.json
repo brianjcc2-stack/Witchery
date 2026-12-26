@@ -9,9 +9,17 @@
     "S": {
       "item": "minecraft:stick"
     },
-    "W": {
-      "tag": "minecraft:wooden_slabs"
-    }
+    "W": [
+      {
+        "item": "witchery:rowan_slab"
+      },
+      {
+        "item": "witchery:alder_slab"
+      },
+      {
+        "item": "witchery:hawthorn_slab"
+      }
+    ]
   },
   "result": {
     "item": "witchery_expansion:broom_stand"

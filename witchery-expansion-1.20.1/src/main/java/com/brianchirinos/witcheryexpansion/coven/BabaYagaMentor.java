@@ -45,20 +45,17 @@ import java.util.stream.Collectors;
  * and classic base Witchery lore/mechanics.
  * - Zero moral/level lockouts: she tells you everything, but philosophically questions your motives on dark arts.
  * - Tracks persistent Favor (0-100) per player based on politeness/respect vs rudeness.
- * - Sends periodic Owl Post gifts (strictly rate-limited) to help players grow when Favor >= 15.
+ * - Periodic random Owl Post gifts are disabled (she no longer drops unrequested random items).
  */
 @Mod.EventBusSubscriber(modid = WitcheryExpansion.MOD_ID)
 public final class BabaYagaMentor {
     private static final String NBT_LAST_CHAPTER = "WITCBabaLastChapter";
     private static final String NBT_FAVOR = "WITCBabaFavor";
-    private static final String NBT_NEXT_OWL_TICK = "WITCBabaNextOwlTick";
     private static final String NBT_LAST_FAVOR_TICK = "WITCBabaLastFavorTick";
     private static final String NBT_PENDING_WISH = "WITCBabaPendingWish";
     private static final String NBT_WISH_DUE_TICK = "WITCBabaWishDueTick";
     private static final String NBT_LAST_WISH_GRANT_TICK = "WITCBabaLastWishGrantTick";
     private static final String NBT_LAST_RESCUE_TICK = "WITCBabaLastRescueTick";
-    private static final long OWL_COOLDOWN_TICKS = 20L * 60L * 18L; // 18 minutes
-    private static final long FAVORITE_OWL_COOLDOWN_TICKS = 20L * 60L * 10L; // 10 minutes
     private static final long WISH_COOLDOWN_TICKS = 20L * 60L * 8L; // 8 minutes
     private static final long RESCUE_COOLDOWN_TICKS = 20L * 60L * 6L; // 6 minutes
 
@@ -142,15 +139,6 @@ public final class BabaYagaMentor {
             sp.getPersistentData().remove(NBT_PENDING_WISH);
             sp.getPersistentData().putLong(NBT_LAST_WISH_GRANT_TICK, now);
             fulfillIndirectWish(sp, wish);
-        }
-
-        // 3. Periodic Owl Post Gift delivery (faster for Favorite Apprentice!)
-        long nextOwl = sp.getPersistentData().getLong(NBT_NEXT_OWL_TICK);
-        if (nextOwl == 0L) {
-            long firstDelay = BabaYagaLLMClient.isFavoritePlayer(sp) ? 20L * 60L * 2L : 20L * 60L * 5L;
-            sp.getPersistentData().putLong(NBT_NEXT_OWL_TICK, now + firstDelay);
-        } else if (now >= nextOwl && getFavor(sp) >= 15) {
-            deliverOwlGift(sp);
         }
     }
 
@@ -248,54 +236,6 @@ public final class BabaYagaMentor {
         return null;
     }
 
-    public static void deliverOwlGift(ServerPlayer sp) {
-        ServerLevel sl = sp.serverLevel();
-        int favor = getFavor(sp);
-        Random rand = new Random();
-        ItemStack gift;
-        String note;
-
-        if (favor >= 75) {
-            gift = switch (rand.nextInt(4)) {
-                case 0 -> new ItemStack(ModItems.BLOOD_CROWN_COIN.get(), 1);
-                case 1 -> new ItemStack(Items.ENDER_PEARL, 2);
-                case 2 -> new ItemStack(ModItems.KOBOLDITE_DUST.get(), 2);
-                default -> new ItemStack(Items.GOLDEN_APPLE, 1);
-            };
-            note = "Mi lechuza más fiel te trae un tesoro digno de una verdadera bruja.";
-        } else if (favor >= 40) {
-            gift = switch (rand.nextInt(4)) {
-                case 0 -> new ItemStack(ModItems.SILVER_WITCH_COIN.get(), 2);
-                case 1 -> new ItemStack(ModItems.TAGLOCK_KIT.get(), 2);
-                case 2 -> new ItemStack(ModItems.ARCANE_THREAD.get(), 1);
-                default -> new ItemStack(Items.EXPERIENCE_BOTTLE, 3);
-            };
-            note = "Te has portado bien con esta vieja; usa esto para crecer en tu oficio.";
-        } else {
-            gift = switch (rand.nextInt(4)) {
-                case 0 -> new ItemStack(ModItems.LUNAR_OBOL.get(), 3);
-                case 1 -> new ItemStack(ModItems.FLOO_POWDER.get(), 2);
-                case 2 -> new ItemStack(ModBlocks.MOON_ROSE.get(), 1);
-                default -> new ItemStack(ModBlocks.RITUAL_CANDLE.get(), 2);
-            };
-            note = "Una pequeña ofrenda del bosque para quien sabe hablar con respeto.";
-        }
-
-        if (!sp.getInventory().add(gift.copy())) {
-            sl.addFreshEntity(new ItemEntity(sl, sp.getX(), sp.getY() + 0.5, sp.getZ(), gift.copy()));
-        }
-        long cd = BabaYagaLLMClient.isFavoritePlayer(sp) ? FAVORITE_OWL_COOLDOWN_TICKS : OWL_COOLDOWN_TICKS;
-        sp.getPersistentData().putLong(NBT_NEXT_OWL_TICK, sl.getGameTime() + cd);
-        sl.sendParticles(ParticleTypes.END_ROD, sp.getX(), sp.getY() + 1.5, sp.getZ(), 18, 0.5, 0.5, 0.5, 0.04);
-        sl.playSound(null, sp.blockPosition(), SoundEvents.PARROT_AMBIENT, SoundSource.PLAYERS, 0.8f, 0.65f);
-        sl.playSound(null, sp.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.7f, 1.25f);
-
-        sp.sendSystemMessage(Component.literal("🦉 [Lechuza de Baba Yaga] ")
-                .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
-                .append(Component.literal(note + " (+" + gift.getCount() + " " + gift.getHoverName().getString() + ")")
-                        .withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.ITALIC)));
-    }
-
     public static String consult(ServerPlayer player, String rawQuestion) {
         String q = normalize(rawQuestion);
         IPlayerMagicData data = MagicDataProvider.get(player).resolve().orElse(null);
@@ -337,7 +277,7 @@ public final class BabaYagaMentor {
         // If player asks directly about their favor / owl gifts
         if (containsAny(q, "lechuza", "regalo", "favor", "confianza", "amistad", "relacion")) {
             int f = getFavor(player);
-            return "Tu Favor conmigo es " + f + "/100. Si me hablas con respeto y creces en tu arte, mis lechuzas te traerán ofrendas útiles cada cierto tiempo."
+            return "Tu Favor conmigo es " + f + "/100. Ya no envío regalos al azar con mis lechuzas; el respeto guía mi consejo, no mis alforjas."
                     + (f >= 75 ? " Ya confío mucho en ti." : f >= 40 ? " Vas ganándote mi aprecio." : " Aún eres un desconocido prudente.") + toneNote;
         }
 
