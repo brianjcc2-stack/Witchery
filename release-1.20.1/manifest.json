@@ -2,9 +2,9 @@
     "mod_id": "witchery_expansion",
     "minecraft_version": "1.20.1",
     "forge_version": "47.3.0",
-    "version": "0.1.16-alpha",
-    "sha256": "d18df40d5538d82fcf031e67b2a50a59e218167ef7151fca160ccec4b52aafc0",
-    "timestamp": 1798325865404,
+    "version": "0.1.17-alpha",
+    "sha256": "46c328f5c4bbd6f31b32af6e2b2dcf9dd6aa922e14d1bb7cf0e975f269d99534",
+    "timestamp": 1798326089322,
     "jar_file": "witchery_expansion-1.20.1-latest.jar",
-    "notes": "feat(1.20.1): add BabaYagaKnowledgeBase RAG indexing all recipes, spells, rituals, brews & Witchery base"
+    "notes": "feat(1.20.1): index 461 base Witchery entries with priority in BabaYagaKnowledgeBase"
 }

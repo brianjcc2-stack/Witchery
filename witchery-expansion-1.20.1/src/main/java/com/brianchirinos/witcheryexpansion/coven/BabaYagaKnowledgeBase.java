@@ -26,7 +26,7 @@ import java.util.stream.Collectors;
  *  - Core Witchery base mechanics (Witches' Oven, Distillery, Altar, Chalks, Poppets, Spirit World, Bosses)
  */
 public final class BabaYagaKnowledgeBase {
-    private record Entry(String keywords, String fact) {
+    private record Entry(String keywords, String fact, boolean isWitcheryBase) {
     }
 
     private static final List<Entry> ENTRIES = new ArrayList<>();
@@ -46,11 +46,29 @@ public final class BabaYagaKnowledgeBase {
         if (initialized) return;
         initialized = true;
 
+        loadCoreWitcheryEncyclopedia();
+        loadWitcheryBaseIndex();
         loadRecipeIndex();
         loadSymbologyEntries();
         loadRitualEntries();
         loadCodexEntries();
-        loadCoreWitcheryEncyclopedia();
+    }
+
+    private static void loadWitcheryBaseIndex() {
+        try (InputStream in = BabaYagaKnowledgeBase.class.getResourceAsStream(
+                "/data/witchery_expansion/baba_witchery_base_index.txt")) {
+            if (in == null) return;
+            try (BufferedReader br = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
+                String line;
+                while ((line = br.readLine()) != null) {
+                    String[] parts = line.split("\\|", 4);
+                    if (parts.length == 4) {
+                        addBase(parts[0] + " " + parts[1] + " " + parts[2] + " " + parts[3], parts[3]);
+                    }
+                }
+            }
+        } catch (Exception ignored) {
+        }
     }
 
     private static void loadRecipeIndex() {
@@ -146,7 +164,11 @@ public final class BabaYagaKnowledgeBase {
     }
 
     private static void add(String keywords, String fact) {
-        ENTRIES.add(new Entry(normalize(keywords), fact));
+        ENTRIES.add(new Entry(normalize(keywords), fact, false));
+    }
+
+    private static void addBase(String keywords, String fact) {
+        ENTRIES.add(new Entry(normalize(keywords), fact, true));
     }
 
     public static String retrieveContext(String rawQuestion, int maxFacts) {
@@ -170,6 +192,9 @@ public final class BabaYagaKnowledgeBase {
                 }
             }
             if (score > 0) {
+                if (e.isWitcheryBase) {
+                    score += 6; // Prioritize base Witchery knowledge above addon extensions
+                }
                 scored.add(Map.entry(score, e.fact));
             }
         }

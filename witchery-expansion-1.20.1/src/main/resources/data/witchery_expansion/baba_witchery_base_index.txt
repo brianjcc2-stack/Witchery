@@ -1,0 +1,461 @@
+BASE_BREW|snow|Nieve|Brebaje/Poción de Witchery base: Nieve (witchery:brew.snow).
+BASE_BREW|swimming|Impulso de Nado|Brebaje/Poción de Witchery base: Impulso de Nado (witchery:brew.swimming).
+BASE_BREW|colorful.|colorful.|Brebaje/Poción de Witchery base: colorful. (witchery:potion.colorful.).
+BASE_BREW|enderinhibition|Inhibición Ender|Brebaje/Poción de Witchery base: Inhibición Ender (witchery:potion.enderinhibition).
+BASE_BREW|moonshine|Licor Clandestino|Brebaje/Poción de Witchery base: Licor Clandestino (witchery:brew.moonshine).
+BASE_BREW|extinguish|Extinguir|Brebaje/Poción de Witchery base: Extinguir (witchery:brew.extinguish).
+BASE_BREW|dissipate|Disipación|Brebaje/Poción de Witchery base: Disipación (witchery:brew.dissipate).
+BASE_BREW|flowers|Flores|Brebaje/Poción de Witchery base: Flores (witchery:brew.flowers).
+BASE_BREW|fertilization|Fertilización|Brebaje/Poción de Witchery base: Fertilización (witchery:brew.fertilization).
+BASE_BREW|harvesting|Cosecha|Brebaje/Poción de Witchery base: Cosecha (witchery:brew.harvesting).
+BASE_BREW|tilling|Arado|Brebaje/Poción de Witchery base: Arado (witchery:brew.tilling).
+BASE_BREW|planting|Plantación|Brebaje/Poción de Witchery base: Plantación (witchery:brew.planting).
+BASE_BREW|pruning|Poda|Brebaje/Poción de Witchery base: Poda (witchery:brew.pruning).
+BASE_BREW|pulverisation|Pulverización|Brebaje/Poción de Witchery base: Pulverización (witchery:brew.pulverisation).
+BASE_BREW|tidehold|Freno de Marea|Brebaje/Poción de Witchery base: Freno de Marea (witchery:brew.tidehold).
+BASE_BREW|lilify|Nenúfar|Brebaje/Poción de Witchery base: Nenúfar (witchery:brew.lilify).
+BASE_BREW|regrowth|Rebrote|Brebaje/Poción de Witchery base: Rebrote (witchery:brew.regrowth).
+BASE_BREW|wolfsbane|Acónito|Brebaje/Poción de Witchery base: Acónito (witchery:potion.wolfsbane).
+BASE_BREW|removedebuffs|Curar Efectos Negativos|Brebaje/Poción de Witchery base: Curar Efectos Negativos (witchery:brew.removedebuffs).
+BASE_BREW|removebuffs|Eliminar Efectos Positivos|Brebaje/Poción de Witchery base: Eliminar Efectos Positivos (witchery:brew.removebuffs).
+BASE_BREW|lavahold|Freno de Lava|Brebaje/Poción de Witchery base: Freno de Lava (witchery:brew.lavahold).
+BASE_BREW|repellattacker|Repeler|Brebaje/Poción de Witchery base: Repeler (witchery:potion.repellattacker).
+BASE_BREW|gasmask|Máscara Antigás|Brebaje/Poción de Witchery base: Máscara Antigás (witchery:potion.gasmask).
+BASE_BREW|poison|Veneno|Brebaje/Poción de Witchery base: Veneno (witchery:brew.poison).
+BASE_BREW|movespeed|Velocidad|Brebaje/Poción de Witchery base: Velocidad (witchery:brew.movespeed).
+BASE_BREW|moveslow|Lentitud|Brebaje/Poción de Witchery base: Lentitud (witchery:brew.moveslow).
+BASE_BREW|waterbreathing|Branquias|Brebaje/Poción de Witchery base: Branquias (witchery:brew.waterbreathing).
+BASE_BREW|resistfire|Resistencia al Fuego|Brebaje/Poción de Witchery base: Resistencia al Fuego (witchery:brew.resistfire).
+BASE_BREW|nightvision|Ojo de Búho|Brebaje/Poción de Witchery base: Ojo de Búho (witchery:brew.nightvision).
+BASE_BREW|invisibility|Invisibilidad|Brebaje/Poción de Witchery base: Invisibilidad (witchery:brew.invisibility).
+BASE_BREW|regeneration|Regeneración|Brebaje/Poción de Witchery base: Regeneración (witchery:brew.regeneration).
+BASE_BREW|damageboost|Fuerza|Brebaje/Poción de Witchery base: Fuerza (witchery:brew.damageboost).
+BASE_BREW|weakness|Debilidad|Brebaje/Poción de Witchery base: Debilidad (witchery:brew.weakness).
+BASE_BREW|healing|Curación|Brebaje/Poción de Witchery base: Curación (witchery:brew.healing).
+BASE_BREW|harming|Daño|Brebaje/Poción de Witchery base: Daño (witchery:brew.harming).
+BASE_BREW|floating|Flotación|Brebaje/Poción de Witchery base: Flotación (witchery:brew.floating).
+BASE_BREW|jump|Salto|Brebaje/Poción de Witchery base: Salto (witchery:brew.jump).
+BASE_BREW|featherfall|Caída de Pluma|Brebaje/Poción de Witchery base: Caída de Pluma (witchery:brew.featherfall).
+BASE_BREW|poisonweapons|Armas Envenenadas|Brebaje/Poción de Witchery base: Armas Envenenadas (witchery:potion.poisonweapons).
+BASE_BREW|reflectprojectiles|Reflejar Proyectiles|Brebaje/Poción de Witchery base: Reflejar Proyectiles (witchery:potion.reflectprojectiles).
+BASE_BREW|attractprojectiles|Atraer Proyectiles|Brebaje/Poción de Witchery base: Atraer Proyectiles (witchery:potion.attractprojectiles).
+BASE_BREW|batburst|Ráfaga de Murciélagos|Brebaje/Poción de Witchery base: Ráfaga de Murciélagos (witchery:brew.batburst).
+BASE_BREW|bodega|bodega|Brebaje/Poción de Witchery base: bodega (witchery:brew.bodega).
+BASE_BREW|airhike|Salto Aéreo|Brebaje/Poción de Witchery base: Salto Aéreo (witchery:brew.airhike).
+BASE_BREW|frogtongue|Lengua de Rana|Brebaje/Poción de Witchery base: Lengua de Rana (witchery:brew.frogtongue).
+BASE_BREW|harmundead|Azote de No-Muertos|Brebaje/Poción de Witchery base: Azote de No-Muertos (witchery:brew.harmundead).
+BASE_BREW|harminsects|Azote de Insectos|Brebaje/Poción de Witchery base: Azote de Insectos (witchery:brew.harminsects).
+BASE_BREW|erosion|Erosión|Brebaje/Poción de Witchery base: Erosión (witchery:brew.erosion).
+BASE_BREW|levelling|Nivelación|Brebaje/Poción de Witchery base: Nivelación (witchery:brew.levelling).
+BASE_BREW|webs|Telarañas|Brebaje/Poción de Witchery base: Telarañas (witchery:brew.webs).
+BASE_BREW|vines|Vides|Brebaje/Poción de Witchery base: Vides (witchery:brew.vines).
+BASE_BREW|thorns|Espinas|Brebaje/Poción de Witchery base: Espinas (witchery:brew.thorns).
+BASE_BREW|sprouting|Brote|Brebaje/Poción de Witchery base: Brote (witchery:brew.sprouting).
+BASE_BREW|cold|Frío|Brebaje/Poción de Witchery base: Frío (witchery:brew.cold).
+BASE_BREW|knockback|Empuje|Brebaje/Poción de Witchery base: Empuje (witchery:brew.knockback).
+BASE_BREW|treeoak|Roble|Brebaje/Poción de Witchery base: Roble (witchery:brew.treeoak).
+BASE_BREW|treespruce|Abeto|Brebaje/Poción de Witchery base: Abeto (witchery:brew.treespruce).
+BASE_BREW|treebirch|Abedul|Brebaje/Poción de Witchery base: Abedul (witchery:brew.treebirch).
+BASE_BREW|treejungle|Jungla|Brebaje/Poción de Witchery base: Jungla (witchery:brew.treejungle).
+BASE_BREW|treeacacia|Acacia|Brebaje/Poción de Witchery base: Acacia (witchery:brew.treeacacia).
+BASE_BREW|treedarkoak|Roble Oscuro|Brebaje/Poción de Witchery base: Roble Oscuro (witchery:brew.treedarkoak).
+BASE_BREW|treerowan|Serbal|Brebaje/Poción de Witchery base: Serbal (witchery:brew.treerowan).
+BASE_BREW|treealder|Aliso|Brebaje/Poción de Witchery base: Aliso (witchery:brew.treealder).
+BASE_BREW|treehawthorn|Espino|Brebaje/Poción de Witchery base: Espino (witchery:brew.treehawthorn).
+BASE_BREW|animalattraction|Atracción Animal|Brebaje/Poción de Witchery base: Atracción Animal (witchery:brew.animalattraction).
+BASE_BREW|animalrepulsion|Repulsión Animal|Brebaje/Poción de Witchery base: Repulsión Animal (witchery:brew.animalrepulsion).
+BASE_BREW|harmwerewolves|Dañar Hombres Lobo|Brebaje/Poción de Witchery base: Dañar Hombres Lobo (witchery:brew.harmwerewolves).
+BASE_BREW|weakenvampires|Debilitar Vampiros|Brebaje/Poción de Witchery base: Debilitar Vampiros (witchery:brew.weakenvampires).
+BASE_BREW|wither|Descomposición|Brebaje/Poción de Witchery base: Descomposición (witchery:brew.wither).
+BASE_BREW|inferno|Llamas|Brebaje/Poción de Witchery base: Llamas (witchery:brew.inferno).
+BASE_BREW|fear|Miedo|Brebaje/Poción de Witchery base: Miedo (witchery:brew.fear).
+BASE_BREW|blindness|Tinta|Brebaje/Poción de Witchery base: Tinta (witchery:brew.blindness).
+BASE_BREW|love|Amor|Brebaje/Poción de Witchery base: Amor (witchery:brew.love).
+BASE_BREW|paralysis|Parálisis|Brebaje/Poción de Witchery base: Parálisis (witchery:brew.paralysis).
+BASE_BREW|potionmaster|Decantación|Brebaje/Poción de Witchery base: Decantación (witchery:brew.potionmaster).
+BASE_BREW|insanity|Demencia|Brebaje/Poción de Witchery base: Demencia (witchery:brew.insanity).
+BASE_BREW|diseased|Enfermedad|Brebaje/Poción de Witchery base: Enfermedad (witchery:potion.diseased).
+BASE_BREW|sinking|Hundimiento|Brebaje/Poción de Witchery base: Hundimiento (witchery:brew.sinking).
+BASE_BREW|overheating|Sobrecalentamiento|Brebaje/Poción de Witchery base: Sobrecalentamiento (witchery:brew.overheating).
+BASE_BREW|brittle|Quebradizo|Brebaje/Poción de Witchery base: Quebradizo (witchery:brew.brittle).
+BASE_BREW|wakingnightmare|Pesadilla Despierta|Brebaje/Poción de Witchery base: Pesadilla Despierta (witchery:brew.wakingnightmare).
+BASE_BREW|frogsleg|Pata de Rana|Brebaje/Poción de Witchery base: Pata de Rana (witchery:brew.frogsleg).
+BASE_BREW|absorbsion|Absorción|Brebaje/Poción de Witchery base: Absorción (witchery:brew.absorbsion).
+BASE_BREW|healthboost|Aumento de Salud|Brebaje/Poción de Witchery base: Aumento de Salud (witchery:brew.healthboost).
+BASE_BREW|wasting|Desgaste|Brebaje/Poción de Witchery base: Desgaste (witchery:brew.wasting).
+BASE_BREW|fullness|Saciedad|Brebaje/Poción de Witchery base: Saciedad (witchery:brew.fullness).
+BASE_BREW|revealing|Revelación|Brebaje/Poción de Witchery base: Revelación (witchery:brew.revealing).
+BASE_BREW|stoutbelly|Estómago Fuerte|Brebaje/Poción de Witchery base: Estómago Fuerte (witchery:potion.stoutbelly).
+BASE_BREW|blight|Plaga|Brebaje/Poción de Witchery base: Plaga (witchery:brew.blight).
+BASE_BREW|transpose|Transponer|Brebaje/Poción de Witchery base: Transponer (witchery:brew.transpose).
+BASE_BREW|transposeore|Transponer Mineral|Brebaje/Poción de Witchery base: Transponer Mineral (witchery:brew.transposeore).
+BASE_BREW|volatility|Volatilidad|Brebaje/Poción de Witchery base: Volatilidad (witchery:potion.volatility).
+BASE_BREW|allergydark|Presa del Grue|Brebaje/Poción de Witchery base: Presa del Grue (witchery:brew.allergydark).
+BASE_BREW|absorbmagic|Absorber Magia|Brebaje/Poción de Witchery base: Absorber Magia (witchery:potion.absorbmagic).
+BASE_BREW|raiseland|Elevar Terreno|Brebaje/Poción de Witchery base: Elevar Terreno (witchery:brew.raiseland).
+BASE_BREW|harmdemons|Azote de Demonios|Brebaje/Poción de Witchery base: Azote de Demonios (witchery:brew.harmdemons).
+BASE_BREW|iceshell|Cáscara Helada|Brebaje/Poción de Witchery base: Cáscara Helada (witchery:brew.iceshell).
+BASE_BREW|reflectdamage|Reflejar Daño|Brebaje/Poción de Witchery base: Reflejar Daño (witchery:potion.reflectdamage).
+BASE_BREW|hellgate|Infierno|Brebaje/Poción de Witchery base: Infierno (witchery:brew.hellgate).
+BASE_BREW|blast|Detonación|Brebaje/Poción de Witchery base: Detonación (witchery:brew.blast).
+BASE_BREW|poisontoad|Sapo Venenoso|Brebaje/Poción de Witchery base: Sapo Venenoso (witchery:brew.poisontoad).
+BASE_BREW|iceworld|Mundo de Hielo|Brebaje/Poción de Witchery base: Mundo de Hielo (witchery:brew.iceworld).
+BASE_BREW|drainmagic|Drenar Magia|Brebaje/Poción de Witchery base: Drenar Magia (witchery:brew.drainmagic).
+BASE_BREW|fortune|Fortuna|Brebaje/Poción de Witchery base: Fortuna (witchery:potion.fortune).
+BASE_BREW|allergysun|Maldición del No-Muerto|Brebaje/Poción de Witchery base: Maldición del No-Muerto (witchery:brew.allergysun).
+BASE_BREW|illfitting|Ropa Suelta|Brebaje/Poción de Witchery base: Ropa Suelta (witchery:potion.illfitting).
+BASE_BREW|reincarnate|Reencarnación|Brebaje/Poción de Witchery base: Reencarnación (witchery:brew.reincarnate).
+BASE_BREW|durationboost|Longevidad de Poción|Brebaje/Poción de Witchery base: Longevidad de Poción (witchery:brew.durationboost).
+BASE_BREW|resizing|Cambio de Tamaño|Brebaje/Poción de Witchery base: Cambio de Tamaño (witchery:brew.resizing).
+BASE_BREW|stealbuffs|Robar Beneficios|Brebaje/Poción de Witchery base: Robar Beneficios (witchery:brew.stealbuffs).
+BASE_BREW|keepinventory|Objetos Pegajosos|Brebaje/Poción de Witchery base: Objetos Pegajosos (witchery:brew.keepinventory).
+BASE_BREW|keepeffects|Efectos Pegajosos|Brebaje/Poción de Witchery base: Efectos Pegajosos (witchery:potion.keepeffects).
+BASE_BREW|seasons|Cambio de Estaciones|Brebaje/Poción de Witchery base: Cambio de Estaciones (witchery:brew.seasons).
+BASE_BREW|spreaddebuffs|Esparcir Perjuicios|Brebaje/Poción de Witchery base: Esparcir Perjuicios (witchery:brew.spreaddebuffs).
+BASE_BREW|phasewalk|Paso Etéreo|Brebaje/Poción de Witchery base: Paso Etéreo (witchery:brew.phasewalk).
+BASE_BREW|rooted|Enraizamiento|Brebaje/Poción de Witchery base: Enraizamiento (witchery:brew.rooted).
+BASE_BREW|lifesteal|Robo de Vida|Brebaje/Poción de Witchery base: Robo de Vida (witchery:brew.lifesteal).
+BASE_BREW|frailty|Fragilidad|Brebaje/Poción de Witchery base: Fragilidad (witchery:brew.frailty).
+BASE_BREW|berserk|Frenesí|Brebaje/Poción de Witchery base: Frenesí (witchery:brew.berserk).
+BASE_BREW|pacified|Pacificar|Brebaje/Poción de Witchery base: Pacificar (witchery:brew.pacified).
+BASE_BREW|manasiphon|Sifón de Maná|Brebaje/Poción de Witchery base: Sifón de Maná (witchery:brew.manasiphon).
+BASE_BREW|comprehension|Comprensión|Brebaje/Poción de Witchery base: Comprensión (witchery:brew.comprehension).
+BASE_BREW|provoke|Provocar|Brebaje/Poción de Witchery base: Provocar (witchery:brew.provoke).
+BASE_BREW|spectralsight|Visión Espectral|Brebaje/Poción de Witchery base: Visión Espectral (witchery:brew.spectralsight).
+BASE_BREW|petrify|Petrificación|Brebaje/Poción de Witchery base: Petrificación (witchery:brew.petrify).
+BASE_BREW|glaciate|Glaciación|Brebaje/Poción de Witchery base: Glaciación (witchery:brew.glaciate).
+BASE_BREW|glasswork|Vitrificación|Brebaje/Poción de Witchery base: Vitrificación (witchery:brew.glasswork).
+BASE_BREW|soultether|Atadura de Almas|Brebaje/Poción de Witchery base: Atadura de Almas (witchery:brew.soultether).
+BASE_BREW|soulswap|Intercambio de Almas|Brebaje/Poción de Witchery base: Intercambio de Almas (witchery:brew.soulswap).
+BASE_BREW|astralprojection|ProyecciÃ³n Astral|Brebaje/Poción de Witchery base: ProyecciÃ³n Astral (witchery:brew.astralprojection).
+BASE_BREW|banishment|Destierro|Brebaje/Poción de Witchery base: Destierro (witchery:brew.banishment).
+BASE_BREW|voodoolink|VÃ­nculo VudÃº|Brebaje/Poción de Witchery base: VÃ­nculo VudÃº (witchery:brew.voodoolink).
+BASE_BREW|polymorph.pig|Polimorfia (Cerdo)|Brebaje/Poción de Witchery base: Polimorfia (Cerdo) (witchery:brew.polymorph.pig).
+BASE_BREW|polymorph.chicken|Polimorfia (Pollo)|Brebaje/Poción de Witchery base: Polimorfia (Pollo) (witchery:brew.polymorph.chicken).
+BASE_BREW|polymorph.toad|Polimorfia (Sapo)|Brebaje/Poción de Witchery base: Polimorfia (Sapo) (witchery:brew.polymorph.toad).
+BASE_BREW|polymorph.owl|Polimorfia (Búho)|Brebaje/Poción de Witchery base: Polimorfia (Búho) (witchery:brew.polymorph.owl).
+BASE_BREW|polymorph.cat|Polimorfia (Gato)|Brebaje/Poción de Witchery base: Polimorfia (Gato) (witchery:brew.polymorph.cat).
+BASE_BREW|frenzy|FrenesÃ­|Brebaje/Poción de Witchery base: FrenesÃ­ (witchery:brew.frenzy).
+BASE_BREW|covencall|Llamado del Aquelarre|Brebaje/Poción de Witchery base: Llamado del Aquelarre (witchery:brew.covencall).
+BASE_BREW|amnesia|amnesia|Brebaje/Poción de Witchery base: amnesia (witchery:brew.amnesia).
+BASE_BREW|spectralthief|spectralthief|Brebaje/Poción de Witchery base: spectralthief (witchery:brew.spectralthief).
+BASE_BREW|doppelganger|doppelganger|Brebaje/Poción de Witchery base: doppelganger (witchery:brew.doppelganger).
+BASE_BREW|etherealchains|etherealchains|Brebaje/Poción de Witchery base: etherealchains (witchery:brew.etherealchains).
+BASE_BREW|marionette|marionette|Brebaje/Poción de Witchery base: marionette (witchery:brew.marionette).
+BASE_BREW|sirensong|sirensong|Brebaje/Poción de Witchery base: sirensong (witchery:brew.sirensong).
+BASE_BREW|silence|silence|Brebaje/Poción de Witchery base: silence (witchery:brew.silence).
+BASE_BREW|spiritflame|Llama Astral|Brebaje/Poción de Witchery base: Llama Astral (witchery:brew.spiritflame).
+BASE_BREW|lifedrain|Sifón Vital|Brebaje/Poción de Witchery base: Sifón Vital (witchery:brew.lifedrain).
+BASE_BREW|soulstun|Aturdimiento de Alma|Brebaje/Poción de Witchery base: Aturdimiento de Alma (witchery:brew.soulstun).
+BASE_BREW|soullink|Vínculo de Almas|Brebaje/Poción de Witchery base: Vínculo de Almas (witchery:brew.soullink).
+BASE_BREW|dimensionallock|Ancla Dimensional|Brebaje/Poción de Witchery base: Ancla Dimensional (witchery:brew.dimensionallock).
+BASE_BREW|bloodboil|Hervor de Sangre|Brebaje/Poción de Witchery base: Hervor de Sangre (witchery:brew.bloodboil).
+BASE_BREW|shadowfade|Destierro Umbrío|Brebaje/Poción de Witchery base: Destierro Umbrío (witchery:brew.shadowfade).
+BASE_BREW|corrosion|Corrosión|Brebaje/Poción de Witchery base: Corrosión (witchery:brew.corrosion).
+BASE_BREW|drinkspeed|{9Consumo: %s{0|Brebaje/Poción de Witchery base: {9Consumo: %s{0 (witchery:brew.drinkspeed).
+BASE_BREW|drinkspeed.veryslow|Muy Lento|Brebaje/Poción de Witchery base: Muy Lento (witchery:brew.drinkspeed.veryslow).
+BASE_BREW|drinkspeed.slow|Lento|Brebaje/Poción de Witchery base: Lento (witchery:brew.drinkspeed.slow).
+BASE_BREW|drinkspeed.veryfast|Muy Rápido|Brebaje/Poción de Witchery base: Muy Rápido (witchery:brew.drinkspeed.veryfast).
+BASE_BREW|drinkspeed.fast|Rápido|Brebaje/Poción de Witchery base: Rápido (witchery:brew.drinkspeed.fast).
+BASE_SPELL|accio|Accio|Hechizo de Rama Mística de Witchery base: Accio (accio).
+BASE_SPELL|aguamenti|Aguamenti|Hechizo de Rama Mística de Witchery base: Aguamenti (aguamenti).
+BASE_SPELL|alohomora|Alohomora|Hechizo de Rama Mística de Witchery base: Alohomora (alohomora).
+BASE_SPELL|avadakedavra|Avada Kedavra|Hechizo de Rama Mística de Witchery base: Avada Kedavra (avadakedavra).
+BASE_SPELL|caveinimicum|Cave Inimicum|Hechizo de Rama Mística de Witchery base: Cave Inimicum (caveinimicum).
+BASE_SPELL|colloportus|Colloportus|Hechizo de Rama Mística de Witchery base: Colloportus (colloportus).
+BASE_SPELL|flipendo|Flipendo|Hechizo de Rama Mística de Witchery base: Flipendo (flipendo).
+BASE_SPELL|confundus|Confundus|Hechizo de Rama Mística de Witchery base: Confundus (confundus).
+BASE_SPELL|crucio|Crucio|Hechizo de Rama Mística de Witchery base: Crucio (crucio).
+BASE_SPELL|defodio|Defodio|Hechizo de Rama Mística de Witchery base: Defodio (defodio).
+BASE_SPELL|ennervate|Ennervate|Hechizo de Rama Mística de Witchery base: Ennervate (ennervate).
+BASE_SPELL|episkey|Episkey|Hechizo de Rama Mística de Witchery base: Episkey (episkey).
+BASE_SPELL|expelliarmus|Expelliarmus|Hechizo de Rama Mística de Witchery base: Expelliarmus (expelliarmus).
+BASE_SPELL|flagrate|Flagrate|Hechizo de Rama Mística de Witchery base: Flagrate (flagrate).
+BASE_SPELL|impedimenta|Impedimenta|Hechizo de Rama Mística de Witchery base: Impedimenta (impedimenta).
+BASE_SPELL|imperio|Imperio|Hechizo de Rama Mística de Witchery base: Imperio (imperio).
+BASE_SPELL|incendio|Incendio|Hechizo de Rama Mística de Witchery base: Incendio (incendio).
+BASE_SPELL|lumos|Lumos|Hechizo de Rama Mística de Witchery base: Lumos (lumos).
+BASE_SPELL|meteolojinxrecanto|Meteolojinx Recanto|Hechizo de Rama Mística de Witchery base: Meteolojinx Recanto (meteolojinxrecanto).
+BASE_SPELL|nox|Nox|Hechizo de Rama Mística de Witchery base: Nox (nox).
+BASE_SPELL|lumos.extinguished|Tu Lumos fue extinguido por Nox.|Hechizo de Rama Mística de Witchery base: Tu Lumos fue extinguido por Nox. (lumos.extinguished).
+BASE_SPELL|protego|Protego|Hechizo de Rama Mística de Witchery base: Protego (protego).
+BASE_SPELL|petrificustotalus|Petrificus Totalus|Hechizo de Rama Mística de Witchery base: Petrificus Totalus (petrificustotalus).
+BASE_SPELL|glacius|Glacius|Hechizo de Rama Mística de Witchery base: Glacius (glacius).
+BASE_SPELL|stupefy|Stupefy|Hechizo de Rama Mística de Witchery base: Stupefy (stupefy).
+BASE_SPELL|ignianima|Ignianima|Hechizo de Rama Mística de Witchery base: Ignianima (ignianima).
+BASE_SPELL|carnosadiem|Carnosa Diem|Hechizo de Rama Mística de Witchery base: Carnosa Diem (carnosadiem).
+BASE_SPELL|morsmordre|Morsmordre|Hechizo de Rama Mística de Witchery base: Morsmordre (morsmordre).
+BASE_SPELL|tormentum|Tormentum|Hechizo de Rama Mística de Witchery base: Tormentum (tormentum).
+BASE_SPELL|leonard1|Caelum|Hechizo de Rama Mística de Witchery base: Caelum (leonard1).
+BASE_SPELL|leonard2|Baratrum|Hechizo de Rama Mística de Witchery base: Baratrum (leonard2).
+BASE_SPELL|leonard3|Ortus|Hechizo de Rama Mística de Witchery base: Ortus (leonard3).
+BASE_SPELL|leonard4|Occasus|Hechizo de Rama Mística de Witchery base: Occasus (leonard4).
+BASE_SPELL|flagrateritualis|Flagrate Ritualis|Hechizo de Rama Mística de Witchery base: Flagrate Ritualis (flagrateritualis).
+BASE_SPELL|flagrateaureus|Flagrate Aureus|Hechizo de Rama Mística de Witchery base: Flagrate Aureus (flagrateaureus).
+BASE_SPELL|flagratealibi|Flagrate Alibi|Hechizo de Rama Mística de Witchery base: Flagrate Alibi (flagratealibi).
+BASE_SPELL|revelopotionis|Revelio Potionis|Hechizo de Rama Mística de Witchery base: Revelio Potionis (revelopotionis).
+BASE_SPELL|reparo|Reparo|Hechizo de Rama Mística de Witchery base: Reparo (reparo).
+BASE_SPELL|ictus|Ictus|Hechizo de Rama Mística de Witchery base: Ictus (ictus).
+BASE_SPELL|expectopatronum|Expecto Patronum|Hechizo de Rama Mística de Witchery base: Expecto Patronum (expectopatronum).
+BASE_SPELL|sectumsempra|Sectumsempra|Hechizo de Rama Mística de Witchery base: Sectumsempra (sectumsempra).
+BASE_SPELL|obliviate|Obliviate|Hechizo de Rama Mística de Witchery base: Obliviate (obliviate).
+BASE_SPELL|confringo|Confringo|Hechizo de Rama Mística de Witchery base: Confringo (confringo).
+BASE_SPELL|lumosmaxima|Lumos Maxima|Hechizo de Rama Mística de Witchery base: Lumos Maxima (lumosmaxima).
+BASE_SPELL|wingardiumleviosa|Wingardium Leviosa|Hechizo de Rama Mística de Witchery base: Wingardium Leviosa (wingardiumleviosa).
+BASE_SPELL|descendo|Descendo|Hechizo de Rama Mística de Witchery base: Descendo (descendo).
+BASE_SPELL|geminio|Geminio|Hechizo de Rama Mística de Witchery base: Geminio (geminio).
+BASE_SPELL|bombarda|Bombarda|Hechizo de Rama Mística de Witchery base: Bombarda (bombarda).
+BASE_SPELL|bombardamaxima|Bombarda Maxima|Hechizo de Rama Mística de Witchery base: Bombarda Maxima (bombardamaxima).
+BASE_SPELL|diffindo|Diffindo|Hechizo de Rama Mística de Witchery base: Diffindo (diffindo).
+BASE_SPELL|avis|Avis|Hechizo de Rama Mística de Witchery base: Avis (avis).
+BASE_SPELL|oppugno|Oppugno|Hechizo de Rama Mística de Witchery base: Oppugno (oppugno).
+BASE_SPELL|piertotumlocomotor|Piertotum Locomotor|Hechizo de Rama Mística de Witchery base: Piertotum Locomotor (piertotumlocomotor).
+BASE_SPELL|reducto|Reducto|Hechizo de Rama Mística de Witchery base: Reducto (reducto).
+BASE_SPELL|araniaexumai|Arania Exumai|Hechizo de Rama Mística de Witchery base: Arania Exumai (araniaexumai).
+BASE_SPELL|silencio|Silencio|Hechizo de Rama Mística de Witchery base: Silencio (silencio).
+BASE_SPELL|protegomaxima|Protego Maxima|Hechizo de Rama Mística de Witchery base: Protego Maxima (protegomaxima).
+BASE_SPELL|apparition|Apparition|Hechizo de Rama Mística de Witchery base: Apparition (apparition).
+BASE_SPELL|fiendfyre|Fiendfyre|Hechizo de Rama Mística de Witchery base: Fiendfyre (fiendfyre).
+BASE_SPELL|expulso|Expulso|Hechizo de Rama Mística de Witchery base: Expulso (expulso).
+BASE_SPELL|engorgio|Engorgio|Hechizo de Rama Mística de Witchery base: Engorgio (engorgio).
+BASE_SPELL|finiteincantatem|Finite Incantatem|Hechizo de Rama Mística de Witchery base: Finite Incantatem (finiteincantatem).
+BASE_SPELL|finiteincantatem.cleanse|finiteincantatem.cleanse|Hechizo de Rama Mística de Witchery base: finiteincantatem.cleanse (finiteincantatem.cleanse).
+BASE_SPELL|herbivicus|Herbivicus|Hechizo de Rama Mística de Witchery base: Herbivicus (herbivicus).
+BASE_SPELL|impervius|Impervius|Hechizo de Rama Mística de Witchery base: Impervius (impervius).
+BASE_SPELL|erecto|Erecto|Hechizo de Rama Mística de Witchery base: Erecto (erecto).
+BASE_SPELL|portuspersonal|Portus Personal|Hechizo de Rama Mística de Witchery base: Portus Personal (portuspersonal).
+BASE_SPELL|portustraslador|Portus Traslador|Hechizo de Rama Mística de Witchery base: Portus Traslador (portustraslador).
+BASE_SPELL|taglockhex|Maleficio de Mechón|Hechizo de Rama Mística de Witchery base: Maleficio de Mechón (taglockhex).
+BASE_SPELL|smeltray|Rayo de Fundición|Hechizo de Rama Mística de Witchery base: Rayo de Fundición (smeltray).
+BASE_SPELL|earthpillar|Pilar de Tierra|Hechizo de Rama Mística de Witchery base: Pilar de Tierra (earthpillar).
+BASE_SPELL|transmutation|Transmutación|Hechizo de Rama Mística de Witchery base: Transmutación (transmutation).
+BASE_SPELL|excavation|Excavación|Hechizo de Rama Mística de Witchery base: Excavación (excavation).
+BASE_SPELL|broomsummon|Invocar Escoba|Hechizo de Rama Mística de Witchery base: Invocar Escoba (broomsummon).
+BASE_SPELL|broomsummon.nobroom|§c¡No tienes ninguna escoba encantada en tu inventario, cofre de ender ni activa en el mundo!|Hechizo de Rama Mística de Witchery base: §c¡No tienes ninguna escoba encantada en tu inventario, cofre de ender ni activa en el mundo! (broomsummon.nobroom).
+BASE_SPELL|toadleap|Salto de Sapo|Hechizo de Rama Mística de Witchery base: Salto de Sapo (toadleap).
+BASE_SPELL|etherealvault|Bóveda Etérea|Hechizo de Rama Mística de Witchery base: Bóveda Etérea (etherealvault).
+BASE_SPELL|asis|Asis|Hechizo de Rama Mística de Witchery base: Asis (asis).
+BASE_SPELL|revelio|Revelio|Hechizo de Rama Mística de Witchery base: Revelio (revelio).
+BASE_SPELL|speculummutatio|Speculum Mutatio|Hechizo de Rama Mística de Witchery base: Speculum Mutatio (speculummutatio).
+BASE_SPELL|orchideous|Orchideous|Hechizo de Rama Mística de Witchery base: Orchideous (orchideous).
+BASE_SPELL|fumos|Fumos|Hechizo de Rama Mística de Witchery base: Fumos (fumos).
+BASE_SPELL|incarcerous|Incarcerous|Hechizo de Rama Mística de Witchery base: Incarcerous (incarcerous).
+BASE_SPELL|vermillious|Vermillious|Hechizo de Rama Mística de Witchery base: Vermillious (vermillious).
+BASE_RITE|annihilation|Rito de la Aniquilación{r Erradica todos los bloques no protegidos sobre el círculo en una inmensa cúpula.|Ritual de Witchery base: Rito de la Aniquilación{r Erradica todos los bloques no protegidos sobre el círculo en una inmensa cúpula..
+BASE_RITE|aparecium|Ritual de Aparecium|Ritual de Witchery base: Ritual de Aparecium.
+BASE_RITE|awakenvampirism.book|Ritual del Despertar Sangriento|Ritual de Witchery base: Ritual del Despertar Sangriento.
+BASE_RITE|banishdemon|Rito del Destierro{r Envía Demonios cercanos de vuelta al Pozo.|Ritual de Witchery base: Rito del Destierro{r Envía Demonios cercanos de vuelta al Pozo..
+BASE_RITE|banishdemonportable|Rito del Destierro{r Envía Demonios cercanos de vuelta al Pozo.|Ritual de Witchery base: Rito del Destierro{r Envía Demonios cercanos de vuelta al Pozo..
+BASE_RITE|barrier|Rito de Protección{r Conjura un domo, impenetrable para los monstruos. Dura indefinidamente, pero requiere 24 E°/seg.|Ritual de Witchery base: Rito de Protección{r Conjura un domo, impenetrable para los monstruos. Dura indefinidamente, pero requiere 24 E°/seg..
+BASE_RITE|barrierlarge|Rito de Protección{r Conjura un domo, impenetrable para todos. Dura indefinidamente, pero requiere 28 E° /seg.|Ritual de Witchery base: Rito de Protección{r Conjura un domo, impenetrable para todos. Dura indefinidamente, pero requiere 28 E° /seg..
+BASE_RITE|barrierportable|Rito de Protección{r Conjura un un domo impenetrable durante 60 segundos.|Ritual de Witchery base: Rito de Protección{r Conjura un un domo impenetrable durante 60 segundos..
+BASE_RITE|bindcircle|Rito de Enlace{r Guarda los círculos en el talismán.|Ritual de Witchery base: Rito de Enlace{r Guarda los círculos en el talismán..
+BASE_RITE|bindcircleportable|Rito de Enlace{r Guarda los círculos en el talisman.|Ritual de Witchery base: Rito de Enlace{r Guarda los círculos en el talisman..
+BASE_RITE|bindfamiliar|Rito de Enlace{r Enlaza una lechuza, sapo o gato domesticados como familiar.|Ritual de Witchery base: Rito de Enlace{r Enlaza una lechuza, sapo o gato domesticados como familiar..
+BASE_RITE|bindfetish|Rito de Enlace{r Liga criaturas espectrales a un Espantapájaros, una Efigie de Madera o una Escalera de Bruja para crear un efecto.|Ritual de Witchery base: Rito de Enlace{r Liga criaturas espectrales a un Espantapájaros, una Efigie de Madera o una Escalera de Bruja para crear un efecto..
+BASE_RITE|bindspectral|Rito de Enlace{r Enlaza hasta tres criaturas espectrales del mismo tipo a una Piedra Espectral.|Ritual de Witchery base: Rito de Enlace{r Enlaza hasta tres criaturas espectrales del mismo tipo a una Piedra Espectral..
+BASE_RITE|bindstatuetoplayer|Rito de Enlace{r Liga una persona que esté dentro del círculo a la estatua.|Ritual de Witchery base: Rito de Enlace{r Liga una persona que esté dentro del círculo a la estatua..
+BASE_RITE|bindwaystone|Rite de enlace{r Enlaza la Piedra del Camino al sitio del ritual.|Ritual de Witchery base: Rite de enlace{r Enlaza la Piedra del Camino al sitio del ritual..
+BASE_RITE|bindwaystonecopy|Rito de Enlace{r Enlaza la coordenadas de una Piedra del Camino con otra Piedra del Camino.|Ritual de Witchery base: Rito de Enlace{r Enlaza la coordenadas de una Piedra del Camino con otra Piedra del Camino..
+BASE_RITE|bindwaystonecopyportable|Rito de Enlace{r Enlaza la coordenadas de una Piedra del Camino con otra Piedra del Camino.|Ritual de Witchery base: Rito de Enlace{r Enlaza la coordenadas de una Piedra del Camino con otra Piedra del Camino..
+BASE_RITE|bindwaystoneportable|Rito de Enlace{r Enlaza la Piedra del Camino a la localización del ritual.|Ritual de Witchery base: Rito de Enlace{r Enlaza la Piedra del Camino a la localización del ritual..
+BASE_RITE|bindwaystonetoplayer|Rito de Enlace{r Crea una Piedra de Camino Ensangrentada ligada a la localización de una criatura.|Ritual de Witchery base: Rito de Enlace{r Crea una Piedra de Camino Ensangrentada ligada a la localización de una criatura..
+BASE_RITE|blackmagicdampening|Algo esta disipando la magia.|Ritual de Witchery base: Algo esta disipando la magia..
+BASE_RITE|callbeasts|Rito de la Llamada Bestial{r Llama animales. Requiere un aquelarre de 3 brujas o más.|Ritual de Witchery base: Rito de la Llamada Bestial{r Llama animales. Requiere un aquelarre de 3 brujas o más..
+BASE_RITE|callfamiliar|Rito de Invocación{r Invoca un familiar que ha sido despedido o ha muerto.|Ritual de Witchery base: Rito de Invocación{r Invoca un familiar que ha sido despedido o ha muerto..
+BASE_RITE|chargestone|Rito de Carga{r Carga la Piedra Armonizada.|Ritual de Witchery base: Rito de Carga{r Carga la Piedra Armonizada..
+BASE_RITE|climatechange|Rito de las Estaciones Cambiantes{r Elije el bioma con un objeto focal del bioma y piedra luminosa. Requiere un aquelarre de 4 brujas omás.|Ritual de Witchery base: Rito de las Estaciones Cambiantes{r Elije el bioma con un objeto focal del bioma y piedra luminosa. Requiere un aquelarre de 4 brujas omás..
+BASE_RITE|cookfood|Rito del Achicharramiento{r Cocina cualquier comida que se coloce dentro del círculo. Puede cocer de más la comida.|Ritual de Witchery base: Rito del Achicharramiento{r Cocina cualquier comida que se coloce dentro del círculo. Puede cocer de más la comida..
+BASE_RITE|corruptvoodooprotection|Maleficio del Muñeco Corrupto{r Destruye la protección contra el vudú del ser vinculado. Es necesario tener un gato comofamiliar.|Ritual de Witchery base: Maleficio del Muñeco Corrupto{r Destruye la protección contra el vudú del ser vinculado. Es necesario tener un gato comofamiliar..
+BASE_RITE|coventoosmall|Hacen falta más miembros en el aquelarre para realizar este rito.|Ritual de Witchery base: Hacen falta más miembros en el aquelarre para realizar este rito..
+BASE_RITE|curenightmare|Rito para Quitar la Maldición{r Libera al ser vinculado de las pesadillas. Las cosas pueden empeorar.|Ritual de Witchery base: Rito para Quitar la Maldición{r Libera al ser vinculado de las pesadillas. Las cosas pueden empeorar..
+BASE_RITE|cureoverheating|Rito de Quitar la Maldición{r Libera al ser vinculado del maleficio del calor. Las cosas pueden empeorar.|Ritual de Witchery base: Rito de Quitar la Maldición{r Libera al ser vinculado del maleficio del calor. Las cosas pueden empeorar..
+BASE_RITE|curseblight|Maleficio de la Plaga{r Hace que la tierra cercana sea infertil y causa enfermedad.|Ritual de Witchery base: Maleficio de la Plaga{r Hace que la tierra cercana sea infertil y causa enfermedad..
+BASE_RITE|curseblindness|Maleficio de Ceguera{r Enceguece a las criaturas cercanas.|Ritual de Witchery base: Maleficio de Ceguera{r Enceguece a las criaturas cercanas..
+BASE_RITE|cursecreature1|Maleficio del Infortunio{r Echa una maldición sobre el ser vinculado con el kit. Se efectúa durante una tormenta.|Ritual de Witchery base: Maleficio del Infortunio{r Echa una maldición sobre el ser vinculado con el kit. Se efectúa durante una tormenta..
+BASE_RITE|curseinsanity1|Maleficio de la Locura{r Echa una maldición sobre el ser vinculado para que vea visiones de monstruos. Debe efectuarse durante unatormenta.|Ritual de Witchery base: Maleficio de la Locura{r Echa una maldición sobre el ser vinculado para que vea visiones de monstruos. Debe efectuarse durante unatormenta..
+BASE_RITE|cursenightmare|Maleficio de Vivir en Pesadilla{r Debe efectuarse durante una tormenta.|Ritual de Witchery base: Maleficio de Vivir en Pesadilla{r Debe efectuarse durante una tormenta..
+BASE_RITE|curseoverheating|Maleficio del Calor{r Causa que el ser vinculado con el kit sufra de un exceso de calor.|Ritual de Witchery base: Maleficio del Calor{r Causa que el ser vinculado con el kit sufra de un exceso de calor..
+BASE_RITE|cursesinking1|Maleficio de la Zozobra{r Vuelve más pesado al ser vinculado con el kit. Debe efectuarse durante una tormenta.|Ritual de Witchery base: Maleficio de la Zozobra{r Vuelve más pesado al ser vinculado con el kit. Debe efectuarse durante una tormenta..
+BASE_RITE|dementorkiss|Rito del Beso del Dementor{r Devora el alma de una criatura enlazada con un mechón, dejándola marchita, ciega y vacía.|Ritual de Witchery base: Rito del Beso del Dementor{r Devora el alma de una criatura enlazada con un mechón, dejándola marchita, ciega y vacía..
+BASE_RITE|dementorkiss.victim|¡Un terror helado te envuelve mientras algo se alimenta de tu propia alma!|Ritual de Witchery base: ¡Un terror helado te envuelve mientras algo se alimenta de tu propia alma!.
+BASE_RITE|dimensionalanchor|Ritual de Anclaje Dimensional|Ritual de Witchery base: Ritual de Anclaje Dimensional.
+BASE_RITE|disabled|El ritual no puede comenzar. Este rito ha sido desabilitado en el servidor.|Ritual de Witchery base: El ritual no puede comenzar. Este rito ha sido desabilitado en el servidor..
+BASE_RITE|eclipse|Rito del Eclipse Total{r Bloquea el sol.|Ritual de Witchery base: Rito del Eclipse Total{r Bloquea el sol..
+BASE_RITE|eclipse.cooldown|El Rito del Eclipse Total se ha usado recientemente en este mundo, espera un tiempo.|Ritual de Witchery base: El Rito del Eclipse Total se ha usado recientemente en este mundo, espera un tiempo..
+BASE_RITE|eclipseportable|Rito del Eclipse Total{r Bloquea el sol.|Ritual de Witchery base: Rito del Eclipse Total{r Bloquea el sol..
+BASE_RITE|empaticlink|Ritual de VÃ­nculo EmpÃ¡tico|Ritual de Witchery base: Ritual de VÃ­nculo EmpÃ¡tico.
+BASE_RITE|fertility|Rito de Fertilidad{r Hace que la tierra cercana sea fertil. Cura a los aldeaos enfermos.|Ritual de Witchery base: Rito de Fertilidad{r Hace que la tierra cercana sea fertil. Cura a los aldeaos enfermos..
+BASE_RITE|fertilityportable|Rito de Fertilidad{r Hace que la tierra cercana sea fertil. Cura a los aldeanos enfermos.|Ritual de Witchery base: Rito de Fertilidad{r Hace que la tierra cercana sea fertil. Cura a los aldeanos enfermos..
+BASE_RITE|fidelio|Rito de Fidelio{r Oculta al guardián del secreto ante el mundo, purificándolo y escondiéndolo de los cazadores.|Ritual de Witchery base: Rito de Fidelio{r Oculta al guardián del secreto ante el mundo, purificándolo y escondiéndolo de los cazadores..
+BASE_RITE|fidelio.hidden|El encantamiento Fidelius desciende sobre ti; te desvaneces y quedas protegido y oculto del mundo.|Ritual de Witchery base: El encantamiento Fidelius desciende sobre ti; te desvaneces y quedas protegido y oculto del mundo..
+BASE_RITE|forestation|Rito del Bosque{r Hace crecer un bosque. Reemplaza el brote por el tipo deseado.|Ritual de Witchery base: Rito del Bosque{r Hace crecer un bosque. Reemplaza el brote por el tipo deseado..
+BASE_RITE|glyphictransform|Rito de la Transformación del Glifo{r Crea tiza de color deseado, 1=pequeño, 2=mediano, 3=grande.|Ritual de Witchery base: Rito de la Transformación del Glifo{r Crea tiza de color deseado, 1=pequeño, 2=mediano, 3=grande..
+BASE_RITE|hellonearth|Maleficio del Infierno sobre la Tierra{r Solamente funciona en la superficie y de noche. Requires 200 E°/seg.|Ritual de Witchery base: Maleficio del Infierno sobre la Tierra{r Solamente funciona en la superficie y de noche. Requires 200 E°/seg..
+BASE_RITE|herbivicus|Ritual de Crecimiento Fenfocalizado (Herbivicus)|Ritual de Witchery base: Ritual de Crecimiento Fenfocalizado (Herbivicus).
+BASE_RITE|heretictrial.summoned|¡La Santa Inquisición ha llegado para purgar tus pecados!|Ritual de Witchery base: ¡La Santa Inquisición ha llegado para purgar tus pecados!.
+BASE_RITE|horrocrux|Rito del Horrocrux{r Divide tu alma. La próxima vez que vayas a morir, recuperarás la vida y el horrocrux se consumirá.|Ritual de Witchery base: Rito del Horrocrux{r Divide tu alma. La próxima vez que vayas a morir, recuperarás la vida y el horrocrux se consumirá..
+BASE_RITE|horrocrux.created|Sientes cómo un fragmento de tu alma se desprende y se arraiga. La Muerte no te reclamará... una vez.|Ritual de Witchery base: Sientes cómo un fragmento de tu alma se desprende y se arraiga. La Muerte no te reclamará... una vez..
+BASE_RITE|horrocrux.exists|Tu alma ya está dividida; no puede fragmentarse de nuevo hasta que el horrocrux sea consumido.|Ritual de Witchery base: Tu alma ya está dividida; no puede fragmentarse de nuevo hasta que el horrocrux sea consumido..
+BASE_RITE|horrocrux.saved|¡Tu horrocrux se hace añicos mientras tu alma es arrastrada de vuelta a tu cuerpo!|Ritual de Witchery base: ¡Tu horrocrux se hace añicos mientras tu alma es arrastrada de vuelta a tu cuerpo!.
+BASE_RITE|iceshell|Rito de la Expansión Glacial{r Crea una esfera de hielo. Requiere un aquelarre de 2 brujas o más.|Ritual de Witchery base: Rito de la Expansión Glacial{r Crea una esfera de hielo. Requiere un aquelarre de 2 brujas o más..
+BASE_RITE|identify|Ritual de IdentificaciÃ³n|Ritual de Witchery base: Ritual de IdentificaciÃ³n.
+BASE_RITE|identify.enchanted|Â¡Este Ã­tem estÃ¡ encantado!|Ritual de Witchery base: Â¡Este Ã­tem estÃ¡ encantado!.
+BASE_RITE|identify.result|La identificaciÃ³n revela: %s|Ritual de Witchery base: La identificaciÃ³n revela: %s.
+BASE_RITE|imprisonment|Rito de Encarcelamiento{r Los monstruos no pueden salir del círculo. Dura indefinidamente, pero requiere 16 E°/seg.|Ritual de Witchery base: Rito de Encarcelamiento{r Los monstruos no pueden salir del círculo. Dura indefinidamente, pero requiere 16 E°/seg..
+BASE_RITE|infusebrewgrave|Rito de Infusión{r Infunde el Brebaje de la Tumba.|Ritual de Witchery base: Rito de Infusión{r Infunde el Brebaje de la Tumba..
+BASE_RITE|infusebrewsoaring|Rito de Infusión{r Infunde el Brebaje de la Elevación.|Ritual de Witchery base: Rito de Infusión{r Infunde el Brebaje de la Elevación..
+BASE_RITE|infusionearth|Rito de Infusión{r Debes pararte dentro del círculo.|Ritual de Witchery base: Rito de Infusión{r Debes pararte dentro del círculo..
+BASE_RITE|infusionender|Rito de Infusión{r Debes pararte dentro del círculo.|Ritual de Witchery base: Rito de Infusión{r Debes pararte dentro del círculo..
+BASE_RITE|infusionfuture|Rito de Infusión{r Infunde una bola de cristal para ver el futuro. Debe efectuarse durante la noche.|Ritual de Witchery base: Rito de Infusión{r Infunde una bola de cristal para ver el futuro. Debe efectuarse durante la noche..
+BASE_RITE|infusionhell|Rito de Infusión{r Debes pararte dentro del círculo.|Ritual de Witchery base: Rito de Infusión{r Debes pararte dentro del círculo..
+BASE_RITE|infusionlight|Rito de Infusión{r Debes pararte dentro del círculo.|Ritual de Witchery base: Rito de Infusión{r Debes pararte dentro del círculo..
+BASE_RITE|infusionmirror|Rito de Infusión{r Atrapa un demonio dentro de un espejo.|Ritual de Witchery base: Rito de Infusión{r Atrapa un demonio dentro de un espejo..
+BASE_RITE|infusionrecharge|Rito de Carga{r Recarga un poder infundido al pararse dentro del círculo. Dura indefinidamente, pero consume 40 E°/seg.|Ritual de Witchery base: Rito de Carga{r Recarga un poder infundido al pararse dentro del círculo. Dura indefinidamente, pero consume 40 E°/seg..
+BASE_RITE|infusionseerstone|Rito de Infusión{r Infunde una piedra para comunicarse con un aquelarre.Debe efectuarse durante la noche.|Ritual de Witchery base: Rito de Infusión{r Infunde una piedra para comunicarse con un aquelarre.Debe efectuarse durante la noche..
+BASE_RITE|infusionsky|Rito de Infusión{r Se efectúa durante la noche.|Ritual de Witchery base: Rito de Infusión{r Se efectúa durante la noche..
+BASE_RITE|infusiontree|Rito de Infusión{r Infunde una rama mística. Se efectúa de noche.|Ritual de Witchery base: Rito de Infusión{r Infunde una rama mística. Se efectúa de noche..
+BASE_RITE|inquisitiontrial|Juicio del Hereje|Ritual de Witchery base: Juicio del Hereje.
+BASE_RITE|insufficientpower|El altar no tiene suficiente energía.|Ritual de Witchery base: El altar no tiene suficiente energía..
+BASE_RITE|legilimency|Rito de Legeremancia{r Sondea la mente de una criatura enlazada para revelar su ubicación y posesiones.|Ritual de Witchery base: Rito de Legeremancia{r Sondea la mente de una criatura enlazada para revelar su ubicación y posesiones..
+BASE_RITE|legilimency.read|La legeremancia revela a %s: en %s en (%s, %s, %s), %s de salud, empuñando %s.|Ritual de Witchery base: La legeremancia revela a %s: en %s en (%s, %s, %s), %s de salud, empuñando %s..
+BASE_RITE|lumosmaxima|Ritual de Luz Eterna (Lumos Maxima)|Ritual de Witchery base: Ritual de Luz Eterna (Lumos Maxima).
+BASE_RITE|magicalprison|PrisiÃ³n MÃ¡gica|Ritual de Witchery base: PrisiÃ³n MÃ¡gica.
+BASE_RITE|manifest|Rito de Manifestación{r Manifestarse como un fantasma del Mundo del Espíritu.|Ritual de Witchery base: Rito de Manifestación{r Manifestarse como un fantasma del Mundo del Espíritu..
+BASE_RITE|manifestation.countdown|Te percibes más corpóreo, solo quedan %s segundos.|Ritual de Witchery base: Te percibes más corpóreo, solo quedan %s segundos..
+BASE_RITE|mirrormirror|<%s> Espejito, espejito en la pared, ¿quién es la persona más bella de todas?|Ritual de Witchery base: <%s> Espejito, espejito en la pared, ¿quién es la persona más bella de todas?.
+BASE_RITE|mirrormirror.anotherf|Bella sin duda eres. Pero aguarda, a otra puedo ver. Ay, ella es más bella que tú.|Ritual de Witchery base: Bella sin duda eres. Pero aguarda, a otra puedo ver. Ay, ella es más bella que tú..
+BASE_RITE|mirrormirror.anotherm|Bello sin duda eres. Pero aguarda, a otro puedo ver. Ay, él es más bello que tú.|Ritual de Witchery base: Bello sin duda eres. Pero aguarda, a otro puedo ver. Ay, él es más bello que tú..
+BASE_RITE|mirrormirror.anotherplayer|Sin duda lo eres. Pero aguarda, a otros puedo ver. Ay, son más bellos que tú.|Ritual de Witchery base: Sin duda lo eres. Pero aguarda, a otros puedo ver. Ay, son más bellos que tú..
+BASE_RITE|mirrormirror.bearing0|Hacia el Norte estará quien ostente tal belleza.|Ritual de Witchery base: Hacia el Norte estará quien ostente tal belleza..
+BASE_RITE|mirrormirror.bearing1|Hacia el Noreste estará quien ostente tal belleza.|Ritual de Witchery base: Hacia el Noreste estará quien ostente tal belleza..
+BASE_RITE|mirrormirror.bearing2|Hacia el Este estará quien ostente tal belleza.|Ritual de Witchery base: Hacia el Este estará quien ostente tal belleza..
+BASE_RITE|mirrormirror.bearing3|Hacia el Sureste estará quien ostente tal belleza.|Ritual de Witchery base: Hacia el Sureste estará quien ostente tal belleza..
+BASE_RITE|mirrormirror.bearing4|Hacia el Sur estará quien ostente tal belleza.|Ritual de Witchery base: Hacia el Sur estará quien ostente tal belleza..
+BASE_RITE|mirrormirror.bearing5|Hacia el Suroeste estará quien ostente tal belleza.|Ritual de Witchery base: Hacia el Suroeste estará quien ostente tal belleza..
+BASE_RITE|mirrormirror.bearing6|Hacia el Oeste estará quien ostente tal belleza.|Ritual de Witchery base: Hacia el Oeste estará quien ostente tal belleza..
+BASE_RITE|mirrormirror.bearing7|Hacia el Noroeste estará quien ostente tal belleza.|Ritual de Witchery base: Hacia el Noroeste estará quien ostente tal belleza..
+BASE_RITE|mirrormirror.escapecooldown|El cántico falla, el enfriamiento está activo (quedan %s segundos).|Ritual de Witchery base: El cántico falla, el enfriamiento está activo (quedan %s segundos)..
+BASE_RITE|mirrormirror.nopower|El espejo no tiene suficiente energía mística de un altar (100 requerida).|Ritual de Witchery base: El espejo no tiene suficiente energía mística de un altar (100 requerida)..
+BASE_RITE|mirrormirror.opchatreveal|En el siguiente mensaje, el jugador %s es en realidad: %s|Ritual de Witchery base: En el siguiente mensaje, el jugador %s es en realidad: %s.
+BASE_RITE|mirrormirror.playersnotseen|Además, aparte de ti, nadie más se ha postrado ante mí.|Ritual de Witchery base: Además, aparte de ti, nadie más se ha postrado ante mí..
+BASE_RITE|mirrormirror.playersseen|Además, aparte de ti, otros se han postrado ante mí: %s|Ritual de Witchery base: Además, aparte de ti, otros se han postrado ante mí: %s.
+BASE_RITE|mirrormirror.you|En todo el mundo no puedo contemplar a nadie más bello que tú.|Ritual de Witchery base: En todo el mundo no puedo contemplar a nadie más bello que tú..
+BASE_RITE|mirrormirrorigiveup|espejito espejito me rindo|Ritual de Witchery base: espejito espejito me rindo.
+BASE_RITE|mirrormirrorsendmehome|espejito espejito envíame a casa|Ritual de Witchery base: espejito espejito envíame a casa.
+BASE_RITE|missingbiomefoci|Falta un objeto que represente el bioma deseado.|Ritual de Witchery base: Falta un objeto que represente el bioma deseado..
+BASE_RITE|missingitem|Falta el objeto focal.|Ritual de Witchery base: Falta el objeto focal..
+BASE_RITE|missinglava|No hay lava debajo.|Ritual de Witchery base: No hay lava debajo..
+BASE_RITE|missinglivingsacrifice|Falta el sacrificio de una criatura.|Ritual de Witchery base: Falta el sacrificio de una criatura..
+BASE_RITE|missingpowersource|No hay un altar cercano.|Ritual de Witchery base: No hay un altar cercano..
+BASE_RITE|morsmordre|Rito de la Marca Tenebrosa{r Conjura la Marca Tenebrosa en lo alto del cielo como presagio de terror.|Ritual de Witchery base: Rito de la Marca Tenebrosa{r Conjura la Marca Tenebrosa en lo alto del cielo como presagio de terror..
+BASE_RITE|naturespower|Rito del Poder de la Naturaleza{r Libera la naturaleza en un área infertil.|Ritual de Witchery base: Rito del Poder de la Naturaleza{r Libera la naturaleza en un área infertil..
+BASE_RITE|necrostone|Rito de Necromancia{r Crea una Piedra de Necromancia. Se efectúa durante la noche.|Ritual de Witchery base: Rito de Necromancia{r Crea una Piedra de Necromancia. Se efectúa durante la noche..
+BASE_RITE|noplacelikehome|no hay ningún lugar como el hogar|Ritual de Witchery base: no hay ningún lugar como el hogar.
+BASE_RITE|nullfield|El ritual no puede comenzar, la magía circular está siendo anulada en esta área.|Ritual de Witchery base: El ritual no puede comenzar, la magía circular está siendo anulada en esta área..
+BASE_RITE|obstructedcircle|El área alrededor del glifo central no está vacía.|Ritual de Witchery base: El área alrededor del glifo central no está vacía..
+BASE_RITE|optional|(opcional)|Ritual de Witchery base: (opcional).
+BASE_RITE|partearth|Rito de la Tierra Quebrada{r Parte la tierra, la posición del objeto focal controla la dirección.|Ritual de Witchery base: Rito de la Tierra Quebrada{r Parte la tierra, la posición del objeto focal controla la dirección..
+BASE_RITE|philosopherstone|Rito de la Piedra Filosofal{r Realiza la Gran Obra: transmuta metales comunes en oro y obtén una recompensa de valor incalculable.|Ritual de Witchery base: Rito de la Piedra Filosofal{r Realiza la Gran Obra: transmuta metales comunes en oro y obtén una recompensa de valor incalculable..
+BASE_RITE|priorincarnation|Rito de la Encarnación Anterior{r Invoca la encarnación anterior de un jugador (y sus ítems) cerca de donde murió.|Ritual de Witchery base: Rito de la Encarnación Anterior{r Invoca la encarnación anterior de un jugador (y sus ítems) cerca de donde murió..
+BASE_RITE|promisedland|Rito de la Tierra Prometida{r Bendice la tierra circundante transformándola en un paraíso exuberante y floreciente.|Ritual de Witchery base: Rito de la Tierra Prometida{r Bendice la tierra circundante transformándola en un paraíso exuberante y floreciente..
+BASE_RITE|protection|Rito de Santidad{r Los monstruos no pueden entrar al círculo. Dura indefinidamente, pero requiere 16 E°/seg.|Ritual de Witchery base: Rito de Santidad{r Los monstruos no pueden entrar al círculo. Dura indefinidamente, pero requiere 16 E°/seg..
+BASE_RITE|rainoffrogs|Maleficio de la Lluvia de Sapos.{r Causa que lluevan sapos venenosos. Requiere un aquelarre de una bruja o más.|Ritual de Witchery base: Maleficio de la Lluvia de Sapos.{r Causa que lluevan sapos venenosos. Requiere un aquelarre de una bruja o más..
+BASE_RITE|raiseearth|Rito de la Tierra Móvil{r Eleva una columna de tierra.|Ritual de Witchery base: Rito de la Tierra Móvil{r Eleva una columna de tierra..
+BASE_RITE|removecurse1|Rito para Quitar la Maldición{r Libera al ser vinculado con el kit del infortunio. Las cosas pueden empeorar.|Ritual de Witchery base: Rito para Quitar la Maldición{r Libera al ser vinculado con el kit del infortunio. Las cosas pueden empeorar..
+BASE_RITE|removeinsanity1|Rito para Quitar la Maldición{r Libera al ser vinculado de la locura. Las cosas pueden empeorar.|Ritual de Witchery base: Rito para Quitar la Maldición{r Libera al ser vinculado de la locura. Las cosas pueden empeorar..
+BASE_RITE|removesinking1|Rito para Quitar la Maldición{r Libera al ser vinculado del maleficio de zozobra. Las cosas pueden empeorar.|Ritual de Witchery base: Rito para Quitar la Maldición{r Libera al ser vinculado del maleficio de zozobra. Las cosas pueden empeorar..
+BASE_RITE|reparo|Ritual de ReparaciÃ³n|Ritual de Witchery base: Ritual de ReparaciÃ³n.
+BASE_RITE|requirescursemastery|Este rito solo puede realizarse con un gato como familiar.|Ritual de Witchery base: Este rito solo puede realizarse con un gato como familiar..
+BASE_RITE|secretguardian|Rito del Guardián Secreto{r Alza una cúpula protectora de barreras mágicas alrededor del círculo.|Ritual de Witchery base: Rito del Guardián Secreto{r Alza una cúpula protectora de barreras mágicas alrededor del círculo..
+BASE_RITE|slippersoncooldown|No sucede nada (espera %s minuto(s)).|Ritual de Witchery base: No sucede nada (espera %s minuto(s))..
+BASE_RITE|soulthief|Rito del Ladrón de Almas{r Arranca un fragmento del alma de una criatura enlazada, cosechándola como un espíritu subyugado.|Ritual de Witchery base: Rito del Ladrón de Almas{r Arranca un fragmento del alma de una criatura enlazada, cosechándola como un espíritu subyugado..
+BASE_RITE|spectralstone|Rito de Necromancia{r Infunde una Piedra Espectral. Debe efectuarse durante la noche.|Ritual de Witchery base: Rito de Necromancia{r Infunde una Piedra Espectral. Debe efectuarse durante la noche..
+BASE_RITE|storm|Rito de la Ira del Cielo{r Invoca una tormenta eléctrica dentro del círculo.|Ritual de Witchery base: Rito de la Ira del Cielo{r Invoca una tormenta eléctrica dentro del círculo..
+BASE_RITE|stormlarge|Rito de la Ira de Cielo{r Invoca una tormenta eléctrica fuera del círculo.|Ritual de Witchery base: Rito de la Ira de Cielo{r Invoca una tormenta eléctrica fuera del círculo..
+BASE_RITE|stormportable|Rito de la Ira de Cielo{r Invoca una tormenta eléctrica fuera del círculo.|Ritual de Witchery base: Rito de la Ira de Cielo{r Invoca una tormenta eléctrica fuera del círculo..
+BASE_RITE|summondemon|Rito de Invocación{r Invoca un demonio. El área interior debe tener un espacio sin bloques de 7x7x4!|Ritual de Witchery base: Rito de Invocación{r Invoca un demonio. El área interior debe tener un espacio sin bloques de 7x7x4!.
+BASE_RITE|summondemonexpensive|Rito de Invocación{r Invoca un demonio. El área interior debe tener un espacio sin bloques de 7x7x4!|Ritual de Witchery base: Rito de Invocación{r Invoca un demonio. El área interior debe tener un espacio sin bloques de 7x7x4!.
+BASE_RITE|summonfamiliar|Rito de Invocación{r Invoca un familiar que busca cosas. Intenta darle un diamante al familiar! El área interior debe tener un espaciosin bloques de 7x7x4!|Ritual de Witchery base: Rito de Invocación{r Invoca un familiar que busca cosas. Intenta darle un diamante al familiar! El área interior debe tener un espaciosin bloques de 7x7x4!.
+BASE_RITE|summonimp|Rito de Invocación{r Invoca un Diablillo. El área interior debe tener un espacio sin bloques de 7x7x4!|Ritual de Witchery base: Rito de Invocación{r Invoca un Diablillo. El área interior debe tener un espacio sin bloques de 7x7x4!.
+BASE_RITE|summonreflection|Rito de Invocación{r Invoca al demonio del espejo. ¡El área interior debe estar despejada 7x7x4 bloques!|Ritual de Witchery base: Rito de Invocación{r Invoca al demonio del espejo. ¡El área interior debe estar despejada 7x7x4 bloques!.
+BASE_RITE|summonwitch|Rito de Invocación{r Invoca una bruja. El área interior debe tener un espacio sin bloques de 7x7x4!|Ritual de Witchery base: Rito de Invocación{r Invoca una bruja. El área interior debe tener un espacio sin bloques de 7x7x4!.
+BASE_RITE|summonwither|Rito de Invocación{r Invoca un Wither. El área interior debe tener un espacio sin bloques de 7x7x4!|Ritual de Witchery base: Rito de Invocación{r Invoca un Wither. El área interior debe tener un espacio sin bloques de 7x7x4!.
+BASE_RITE|summonwitherexpensive|Rito de Invocación{r Invoca un Wither. El área interior debe tener un espacio sin bloques de 7x7x4!|Ritual de Witchery base: Rito de Invocación{r Invoca un Wither. El área interior debe tener un espacio sin bloques de 7x7x4!.
+BASE_RITE|teleportentity|Rito de Transposición{r Invoca la criatura o jugador vinculado al kit.|Ritual de Witchery base: Rito de Transposición{r Invoca la criatura o jugador vinculado al kit..
+BASE_RITE|teleportironore|Rito de Transposición{r Eleva el hierro a la superficie.|Ritual de Witchery base: Rito de Transposición{r Eleva el hierro a la superficie..
+BASE_RITE|teleporttowaystone|Rito de Transposición{r Teletransporta a la localización a la que está ligada la Piedra del Camino.|Ritual de Witchery base: Rito de Transposición{r Teletransporta a la localización a la que está ligada la Piedra del Camino..
+BASE_RITE|toofaraway|El rito no se puede realizar tan lejos (puede que sea necesario un gran aquelarre).|Ritual de Witchery base: El rito no se puede realizar tan lejos (puede que sea necesario un gran aquelarre)..
+BASE_RITE|unbreakablevow|Rito del Juramento Inquebrantable{r Vincula una bendición protectora duradera a todos los que permanezcan en el círculo.|Ritual de Witchery base: Rito del Juramento Inquebrantable{r Vincula una bendición protectora duradera a todos los que permanezcan en el círculo..
+BASE_RITE|unbreakablevow.blessed|Un juramento inquebrantable te protege de todo daño.|Ritual de Witchery base: Un juramento inquebrantable te protege de todo daño..
+BASE_RITE|unknownchant|Cántico desconocido|Ritual de Witchery base: Cántico desconocido.
+BASE_RITE|unknownritual|Rito desconocido.|Ritual de Witchery base: Rito desconocido..
+BASE_RITE|vampirecure.book|Rito de Purificación de Maldición{r Purifica al ser enlazado del vampirismo.|Ritual de Witchery base: Rito de Purificación de Maldición{r Purifica al ser enlazado del vampirismo..
+BASE_RITE|vociferador|Ritual del Vociferador|Ritual de Witchery base: Ritual del Vociferador.
+BASE_RITE|volcano|Rito de la Ira de la Tierra{r Crea un volcán. Tiene que haber una pileta de lava debajo.|Ritual de Witchery base: Rito de la Ira de la Tierra{r Crea un volcán. Tiene que haber una pileta de lava debajo..
+BASE_RITE|voodooprotectionactivated|El rito falló. El jugador tenía protección contra el vudú.|Ritual de Witchery base: El rito falló. El jugador tenía protección contra el vudú..
+BASE_RITE|wolfcure.book|Rito de Purificación de Maldición{r Purifica al ser enlazado de la licantropía.|Ritual de Witchery base: Rito de Purificación de Maldición{r Purifica al ser enlazado de la licantropía..
+BASE_RITE|wolfcurse.alreadyactive|El objetivo ya sufre la maldición.|Ritual de Witchery base: El objetivo ya sufre la maldición..
+BASE_RITE|wolfcurse.book|Maldición del Lobo{r Realizar bajo luna llena con un aquelarre completo.|Ritual de Witchery base: Maldición del Lobo{r Realizar bajo luna llena con un aquelarre completo..
+BASE_RITE|wolfcurse.hybridsnotallow|No se permiten híbridos de Vampiro y Hombre Lobo.|Ritual de Witchery base: No se permiten híbridos de Vampiro y Hombre Lobo..
+BASE_RITE|wolfcurse.notactive|El objetivo no sufre la maldición.|Ritual de Witchery base: El objetivo no sufre la maldición..
+BASE_RITE|wolfcurse.nothuman|El objetivo no es un aldeano o jugador común.|Ritual de Witchery base: El objetivo no es un aldeano o jugador común..
+BASE_RITE|wolfcurse.requirescat|Se requiere un gato como familiar.|Ritual de Witchery base: Se requiere un gato como familiar..
+BASE_RITE|wolfcurse.requiresfullcoven|Se requiere un aquelarre completo de seis brujas adicionales.|Ritual de Witchery base: Se requiere un aquelarre completo de seis brujas adicionales..
+BASE_RITE|wolfcurse.requiresfullmoon|Debe realizarse bajo luna llena.|Ritual de Witchery base: Debe realizarse bajo luna llena..
+BASE_RITE|wolfcurse.toofar|El hombre lobo es demasiado poderoso; debe estar dentro del círculo para que la cura funcione.|Ritual de Witchery base: El hombre lobo es demasiado poderoso; debe estar dentro del círculo para que la cura funcione..
+BASE_RITE|wrongdimension|El rito no se puede realizar en esta dimensión.|Ritual de Witchery base: El rito no se puede realizar en esta dimensión..
+BASE_ITEM|babashat|Sombrero de Baba Yaga|Witchery base — Sombrero de Baba Yaga: {5Los jugadores infundidos tienen una posibilidad de ser{0 {5teletransportados en vez de recibir un golpe.{0 {9+25% de posibilidad de unsegundo brebaje{0 {9+25% de posibilidad de un tercer brebaje{0
+BASE_ITEM|barkbelt|Cinturón de Corteza|Witchery base — Cinturón de Corteza: Así que así es como se siente un Ent. {5Hace crecer piezas de corteza cuando te paras sobre pasto o micelio{0 {5Las piezas de cortezanmitigan el daño recibido.{0
+BASE_ITEM|bitingbelt|Cinturón Punzante|Witchery base — Cinturón Punzante: Cuidado... muerde. {5Se craftea con hasta 2 pociones que son{0 {aplicadas cuando el jugador es golpeado.{0
+BASE_ITEM|boline|Vara Ósea|Witchery base — Vara Ósea: Similar a las tijeras pero también puede recolectar plantas con trampa y telarañas.
+BASE_ITEM|brew.water|Brebaje de Agua Infinita|Witchery base — Brebaje de Agua Infinita: Agua Infinita (%s/%s)
+BASE_ITEM|canesword|Espada Bastón|Witchery base — Espada Bastón: Agáchate y usa para desenvainar/envainar. Extrae sangre de tus bajas hacia una reserva interna; usa envainada para extraerla. {4Reserva de sangre: %d{0
+BASE_ITEM|cauldronbook|Brebajes de Brujas|Witchery base — Brebajes de Brujas: La guía definitiva de calderos y elaboración de pociones.
+BASE_ITEM|deathscowl|Capucha de la Muerte|Witchery base — Capucha de la Muerte: {9Su mirada causa un terror que paraliza a las víctimas.{0
+BASE_ITEM|deathsfeet|Calzado de la Muerte|Witchery base — Calzado de la Muerte: {9Camina sobre las aguas.{0
+BASE_ITEM|deathshand|Mano de la Muerte|Witchery base — Mano de la Muerte: {9El toque espectral ignora la armadura.{0 {9Bonus de la armadura completa de la Muerte: Invoca la Guadaña de la Muerte {9 {9que causadaño por hambre con un efecto de área.{9
+BASE_ITEM|deathsrobe|Vestido de la Muerte|Witchery base — Vestido de la Muerte: {9Resistente al fuego.{0
+BASE_ITEM|devilstonguecharm|Encanto de la Lengua del Diablo|Witchery base — Encanto de la Lengua del Diablo: Inluso los demonios te encuentran inteligente irresistible... la mayor parte del tiempo.
+BASE_ITEM|dupgrenade|Granada de Duplicación|Witchery base — Granada de Duplicación: {3Reflejo de: %s{0
+BASE_ITEM|earmuffs|Orejeras|Witchery base — Orejeras: Protección contra las Mandrágoras
+BASE_ITEM|glassgoblet|Cáliz de Cristal|Witchery base — Cáliz de Cristal: Sangre: {4%s{0
+BASE_ITEM|gurdleofgulg|Cinturón de Gulg|Witchery base — Cinturón de Gulg: {9Envía a los enemigos volando por los aires golpeándolos con tus puños.{0 {5Vuélvete más fuerte cuando estás cerca de un jugador quelleva el Carcaj de Mog.{0
+BASE_ITEM|hornofthehunt|Cuerno de la Cacería|Witchery base — Cuerno de la Cacería: Invoca al Cazador Cornudo y luego desaparece.
+BASE_ITEM|hunterboots|Botas del Cazador de Brujas|Witchery base — Botas del Cazador de Brujas: {9Set bonuses: Protección contra maleficios.{0 {9Permite el uso de proyectiles invalidantes.{0 {9No puede usar muñecos.{0
+BASE_ITEM|hunterbootsgarlicked|Botas del Alba de Cazador de Brujas|Witchery base — Botas del Alba de Cazador de Brujas: {9Protección contra vampiros.{0 {9Protección contra hombres lobo.{0 {9Bonificación de set: Protección contra maldiciones.{0 {9Habilita virotes drenantes.{0 {9No puede usar muñecos vudú.{0
+BASE_ITEM|hunterbootssilvered|Botas de Cazador de Brujas (Plateadas)|Witchery base — Botas de Cazador de Brujas (Plateadas): {9Protección contra hombres lobo.{0 {9Bonificación de set: Protección contra maldiciones.{0 {9Habilita virotes drenantes.{0 {9No puede usar muñecos vudú.{0
+BASE_ITEM|huntercoat|Abrigo del Cazador de Brujas|Witchery base — Abrigo del Cazador de Brujas: {9Bonus: Protección contra maleficios.{0 {9Permite el uso de proyectiles invalidantes.{0 {9No puede usar muñecos.{0
+BASE_ITEM|huntercoatgarlicked|Abrigo del Alba de Cazador de Brujas|Witchery base — Abrigo del Alba de Cazador de Brujas: {9Protección contra vampiros.{0 {9Protección contra hombres lobo.{0 {9Bonificación de set: Protección contra maldiciones.{0 {9Habilita virotes drenantes.{0 {9No puede usar muñecos vudú.{0
+BASE_ITEM|huntercoatsilvered|Abrigo de Cazador de Brujas (Plateado)|Witchery base — Abrigo de Cazador de Brujas (Plateado): {9Protección contra hombres lobo.{0 {9Bonificación de set: Protección contra maldiciones.{0 {9Habilita virotes drenantes.{0 {9No puede usar muñecos vudú.{0
+BASE_ITEM|hunterhat|Sombrero del Cazador de Brujas|Witchery base — Sombrero del Cazador de Brujas: {9Bonus: Protección contra maleficios.{0 {9Permite el uso de proyectiles invalidantes.{0 {9No puede usar muñecos.{0
+BASE_ITEM|hunterhatgarlicked|Sombrero del Alba de Cazador de Brujas|Witchery base — Sombrero del Alba de Cazador de Brujas: {9Protección contra vampiros.{0 {9Protección contra hombres lobo.{0 {9Bonificación de set: Protección contra maldiciones.{0 {9Habilita virotes drenantes.{0 {9No puede usar muñecos vudú.{0
+BASE_ITEM|hunterhatsilvered|Sombrero de Cazador de Brujas (Plateado)|Witchery base — Sombrero de Cazador de Brujas (Plateado): {9Protección contra hombres lobo.{0 {9Bonificación de set: Protección contra maldiciones.{0 {9Habilita virotes drenantes.{0 {9No puede usar muñecos vudú.{0
+BASE_ITEM|hunterlegs|Pantalón del Cazador de Brujas|Witchery base — Pantalón del Cazador de Brujas: {9Set bonuses: Protección contra maleficios.{0 {9Permite el uso de proyectiles invalidantes.{0 {9No puede usar muñecos.{0
+BASE_ITEM|hunterlegsgarlicked|Pantalones del Alba de Cazador de Brujas|Witchery base — Pantalones del Alba de Cazador de Brujas: {9Protección contra vampiros.{0 {9Protección contra hombres lobo.{0 {9Bonificación de set: Protección contra maldiciones.{0 {9Habilita virotes drenantes.{0 {9No puede usar muñecos vudú.{0
+BASE_ITEM|hunterlegssilvered|Pantalones de Cazador de Brujas (Plateados)|Witchery base — Pantalones de Cazador de Brujas (Plateados): {9Protección contra hombres lobo.{0 {9Bonificación de set: Protección contra maldiciones.{0 {9Habilita virotes drenantes.{0 {9No puede usar muñecos vudú.{0
+BASE_ITEM|huntsmanspear|Lanza del Cazador|Witchery base — Lanza del Cazador: {5Puede invocar un lobo si te golpean mientras bloqueas{0.
+BASE_ITEM|iceslippers|Pantuflas Heladas|Witchery base — Pantuflas Heladas: Frías al tacto. {5Congela el agua cercana y{0 {5convierte lava en obsidiana (causa daño a las pantuflas){0
+BASE_ITEM|ingredient.contractTorment|Tormento|Witchery base — Tormento: Lee este texto en un círculo de piedras erguidas. Cuidado con la entrada explosiva.
+BASE_ITEM|kobolditehelm|Banda de la Distorsión|Witchery base — Banda de la Distorsión: {9Desorienta a los observadores.{0
+BASE_ITEM|leonardsurn|Urna de Leonard|Witchery base — Urna de Leonard: Coloca un brebaje en la Urna para enfocar su poder, y libéralo a través de tu varita.
+BASE_ITEM|mooncharm|Amuleto Lunar|Witchery base — Amuleto Lunar: Ayuda a los licántropos a forzar una transformación.
+BASE_ITEM|necromancerrobe|Vestido del Nigromante|Witchery base — Vestido del Nigromante: Mantiene los muertos vivientes bajo control. {5Los muertos vivientes por lo general ignorarán a quien lo viste.{0 {9+35%deprobabilidad de un segundo brebaje necromántico{0
+BASE_ITEM|polynesiacharm|Encanto de la Polinesia|Witchery base — Encanto de la Polinesia: Él habla con los animales...
+BASE_ITEM|quiverofmog|Carcaj de Mog|Witchery base — Carcaj de Mog: {9Infinitas flechas rápidas que destruyen objetivos aéreos.{0 {5Vuélvete más fuerte cuando estás cerca de un jugador que viste elCinturón de Gulg.{0
+BASE_ITEM|rubyslippers|Pantuflas de Rubí|Witchery base — Pantuflas de Rubí: No hay ningún lugar como el hogar. {5Teletranspórtate usando una Piedra del Camino (tiempo de espera de 1 minuto){0 {5Teletranspórtatea tu cama (tiempo de espera de 30 min){0
+BASE_ITEM|seepingshoes|Zapatos Agujereados|Witchery base — Zapatos Agujereados: La perdición de las arañas de cueva. {5Quita el evenenamiento cuando estás parado en el piso{0
+BASE_ITEM|silversword|Espada de Plata|Witchery base — Espada de Plata: Daño imparable x2 contra hombres lobo.
+BASE_ITEM|vampirebook|Observaciones de un Inmortal|Witchery base — Observaciones de un Inmortal: El relato de un erudito condenado sobre sus encuentros con los no-muertos.
+BASE_ITEM|vampireboots|Botas Oxford Vampíricas|Witchery base — Botas Oxford Vampíricas: Bonificaciones de conjunto: 2 piezas - Beber más rápido 3 piezas - Resistencia al fuego 3 piezas - Hipnosis potenciada 4 piezas - Resistencia al fuego extendida
+BASE_ITEM|vampirechaincoat|Cota de Malla Vampírica|Witchery base — Cota de Malla Vampírica: Bonificaciones de conjunto: 2 piezas - Resistencia al fuego
+BASE_ITEM|vampirechaincoat_female|Cota de Malla Vampírica (Dama)|Witchery base — Cota de Malla Vampírica (Dama): Bonificaciones de conjunto: 2 piezas - Resistencia al fuego
+BASE_ITEM|vampirecoat|Frac Vampírico|Witchery base — Frac Vampírico: Bonificaciones de conjunto: 2 piezas - Beber más rápido 3 piezas - Resistencia al fuego 3 piezas - Hipnosis potenciada 4 piezas - Resistencia al fuego extendida
+BASE_ITEM|vampirecoat_female|Chaqueta de Vestir Vampírica (Dama)|Witchery base — Chaqueta de Vestir Vampírica (Dama): Bonificaciones de conjunto: 2 piezas - Beber más rápido 3 piezas - Resistencia al fuego 3 piezas - Hipnosis potenciada 4 piezas - Resistencia al fuego extendida
+BASE_ITEM|vampirehat|Sombrero de Copa Vampírico|Witchery base — Sombrero de Copa Vampírico: Bonificaciones de conjunto: 2 piezas - Beber más rápido 3 piezas - Resistencia al fuego 3 piezas - Hipnosis potenciada 4 piezas - Resistencia al fuego extendida
+BASE_ITEM|vampirehelmet|Yelmo Vampírico|Witchery base — Yelmo Vampírico: Bonificaciones de conjunto: 2 piezas - Resistencia al fuego
+BASE_ITEM|vampirelegs|Pantalones Vampíricos|Witchery base — Pantalones Vampíricos: Bonificaciones de conjunto: 2 piezas - Beber más rápido 3 piezas - Resistencia al fuego 3 piezas - Hipnosis potenciada 4 piezas - Resistencia al fuego extendida
+BASE_ITEM|vampirelegs_kilt|Falda-Pantalón Vampírica|Witchery base — Falda-Pantalón Vampírica: Bonificaciones de conjunto: 2 piezas - Beber más rápido 3 piezas - Resistencia al fuego 3 piezas - Hipnosis potenciada 4 piezas - Resistencia al fuego extendida
+BASE_ITEM|witchhat|Sombrero de Brujas|Witchery base — Sombrero de Brujas: Qué original... un sombrero puntiagudo. {9+35% de probalidad de un segundo brebaje{0
+BASE_ITEM|witchrobe|Vestido de Bruja|Witchery base — Vestido de Bruja: Para la perspicaz bruja de mundo. {5Los creepers ignoran a quien lo viste.{0 {9+35% de posibilidad de un segundo brebaje(exceptonecromántico){0
+BASE_ITEM|wolftoken|Ficha Creativa de Murciélago/Lobo|Witchery base — Ficha Creativa de Murciélago/Lobo: (solo creativo) Usa para cambiar entre niveles de hombre lobo. Agáchate y usa para cambiar entre niveles de vampiro.
