@@ -1,6 +1,7 @@
 package com.brianchirinos.witcheryexpansion.client;
 
 import com.brianchirinos.witcheryexpansion.capability.MagicDataProvider;
+import com.brianchirinos.witcheryexpansion.integration.WitcheryCompat;
 import com.brianchirinos.witcheryexpansion.item.MysticBranchItem;
 import com.brianchirinos.witcheryexpansion.network.CastSymbolSpellPacket;
 import com.brianchirinos.witcheryexpansion.network.ModNetwork;
@@ -44,7 +45,7 @@ public final class SymbologyClientHandler {
             return;
         }
 
-        boolean holdingBranch = player.isUsingItem() && player.getUseItem().getItem() instanceof MysticBranchItem;
+        boolean holdingBranch = player.isUsingItem() && WitcheryCompat.isMysticBranch(player.getUseItem());
         if (holdingBranch) {
             if (!wasTracing) {
                 wasTracing = true;
@@ -113,7 +114,7 @@ public final class SymbologyClientHandler {
         // Also render Infusion Energy & Light Shield mini-bar when holding Mystic Branch or Soul Infusion active!
         MagicDataProvider.get(mc.player).ifPresent(data -> {
             boolean showInfusionBar = !"none".equals(data.getInfusionType())
-                    || mc.player.getMainHandItem().getItem() instanceof MysticBranchItem;
+                    || WitcheryCompat.isMysticBranch(mc.player.getMainHandItem());
             if (showInfusionBar && !mc.options.hideGui) {
                 renderInfusionMiniHud(graphics, mc, data, screenWidth, screenHeight);
             }

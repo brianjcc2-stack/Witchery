@@ -67,6 +67,65 @@ public final class WitcheryCompat {
                 && (p.equals("witch_hand") || p.equals("witches_hand") || p.contains("witch_hand"));
     }
 
+    public static boolean isMysticBranch(ItemStack stack) {
+        if (stack.isEmpty()) return false;
+        if (stack.getItem() instanceof com.brianchirinos.witcheryexpansion.item.MysticBranchItem) {
+            return true;
+        }
+        ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());
+        if (id == null) return false;
+        String p = id.getPath();
+        return WITCHERY_MOD_ID.equals(id.getNamespace())
+                && (p.contains("mystic_branch") || p.equals("branch"));
+    }
+
+    public static boolean isBoline(ItemStack stack) {
+        if (stack.isEmpty()) return false;
+        if (stack.getItem() instanceof com.brianchirinos.witcheryexpansion.item.BolineKnifeItem) {
+            return true;
+        }
+        ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());
+        return id != null && WITCHERY_MOD_ID.equals(id.getNamespace()) && id.getPath().contains("boline");
+    }
+
+    public static boolean isTaglockKit(ItemStack stack) {
+        if (stack.isEmpty()) return false;
+        if (stack.getItem() instanceof com.brianchirinos.witcheryexpansion.item.TaglockKitItem) {
+            return true;
+        }
+        ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());
+        return id != null && WITCHERY_MOD_ID.equals(id.getNamespace()) && id.getPath().contains("taglock");
+    }
+
+    public static boolean isVoodooPoppet(ItemStack stack) {
+        if (stack.isEmpty()) return false;
+        if (stack.getItem() instanceof com.brianchirinos.witcheryexpansion.item.VoodooPoppetItem) {
+            return true;
+        }
+        ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());
+        return id != null && WITCHERY_MOD_ID.equals(id.getNamespace()) && id.getPath().contains("poppet");
+    }
+
+    public static boolean isWitchCauldron(net.minecraft.world.level.block.state.BlockState state) {
+        if (state.is(net.minecraft.world.level.block.Blocks.WATER_CAULDRON)) return true;
+        ResourceLocation id = ForgeRegistries.BLOCKS.getKey(state.getBlock());
+        return id != null && WITCHERY_MOD_ID.equals(id.getNamespace())
+                && (id.getPath().contains("cauldron") || id.getPath().contains("kettle"));
+    }
+
+    public static boolean isWitchChalkOrCandle(net.minecraft.world.level.block.state.BlockState state) {
+        if (state.getBlock() instanceof com.brianchirinos.witcheryexpansion.block.RitualFocusCandleBlock) return true;
+        ResourceLocation id = ForgeRegistries.BLOCKS.getKey(state.getBlock());
+        return id != null && WITCHERY_MOD_ID.equals(id.getNamespace())
+                && (id.getPath().contains("chalk") || id.getPath().contains("glyph") || id.getPath().contains("candelabra"));
+    }
+
+    public static String getItemPath(ItemStack stack) {
+        if (stack.isEmpty()) return "";
+        ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());
+        return id != null ? id.getPath() : "";
+    }
+
     public static boolean isWitcheryGarment(ItemStack stack) {
         if (stack.isEmpty()) return false;
         ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());

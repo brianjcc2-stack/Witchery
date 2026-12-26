@@ -2,9 +2,9 @@
     "mod_id": "witchery_expansion",
     "minecraft_version": "1.20.1",
     "forge_version": "47.3.0",
-    "version": "0.1.17-alpha",
-    "sha256": "46c328f5c4bbd6f31b32af6e2b2dcf9dd6aa922e14d1bb7cf0e975f269d99534",
-    "timestamp": 1798326089322,
+    "version": "0.1.18-alpha",
+    "sha256": "f2f97d38ac9e460e02e5ea83d00746446003b7271046ece85436ec3c0b08fe66",
+    "timestamp": 1798326317412,
     "jar_file": "witchery_expansion-1.20.1-latest.jar",
-    "notes": "feat(1.20.1): index 461 base Witchery entries with priority in BabaYagaKnowledgeBase"
+    "notes": "feat(1.20.1): unify native witchery:* hooks for Mystic Branch, Cauldron & herbs"
 }

@@ -224,8 +224,8 @@ public final class GuidedHerbologyAndAlchemyEvents {
             }
         }
 
-        // 3. Heated Water Cauldron: Balanced 3:1 Sympathetic Transmutation & Kettle Herbal Tisanes
-        if (state.is(Blocks.WATER_CAULDRON) && isCauldronHeated(level, pos)) {
+        // 3. Heated Water Cauldron (vanilla OR native Witchery cauldron!): Balanced 3:1 Sympathetic Transmutation & Custom Brews
+        if (WitcheryCompat.isWitchCauldron(state) && (isCauldronHeated(level, pos) || !state.is(Blocks.WATER_CAULDRON))) {
             if (!level.isClientSide && level instanceof ServerLevel sl) {
                 if (handleBalancedCauldronInteraction(sl, pos, state, player, held)) {
                     event.setCanceled(true);
@@ -310,13 +310,15 @@ public final class GuidedHerbologyAndAlchemyEvents {
 
         // Custom Cauldron Brews: Glass Bottle (main hand) + Symbolic Catalyst (offhand) -> CustomBrewFlaskItem
         if (held.is(Items.GLASS_BOTTLE) && !player.getOffhandItem().isEmpty()) {
-            String brewEffectId = matchCauldronBrewCatalyst(player.getOffhandItem().getItem());
+            String brewEffectId = matchCauldronBrewCatalyst(player.getOffhandItem());
             if (brewEffectId != null) {
                 if (!player.getAbilities().instabuild) {
                     held.shrink(1);
                     player.getOffhandItem().shrink(1);
                 }
-                LayeredCauldronBlock.lowerFillLevel(state, sl, pos);
+                if (state.is(Blocks.WATER_CAULDRON)) {
+                    LayeredCauldronBlock.lowerFillLevel(state, sl, pos);
+                }
                 ItemStack flask = new ItemStack(ModItems.CUSTOM_BREW_FLASK.get());
                 flask.getOrCreateTag().putString("Dispersal", "chain");
                 flask.getOrCreateTag().putString("BrewEffect", WitcheryExpansion.MOD_ID + ":" + brewEffectId);
@@ -373,7 +375,24 @@ public final class GuidedHerbologyAndAlchemyEvents {
         return false;
     }
 
-    private static String matchCauldronBrewCatalyst(Item item) {
+    private static String matchCauldronBrewCatalyst(ItemStack stack) {
+        Item item = stack.getItem();
+        // Native Witchery herb/fume aliases accepted seamlessly!
+        String wp = WitcheryCompat.getItemPath(stack);
+        if (wp.contains("belladonna")) return "cursed_wound";
+        if (wp.contains("mandrake")) return "bell_curse";
+        if (wp.contains("water_artichoke") || wp.contains("artichoke")) return "water_strider";
+        if (wp.contains("wolfsbane")) return "creature_truce";
+        if (wp.contains("breath_of_the_goddess")) return "easy_glide";
+        if (wp.contains("reek_of_misfortune")) return "delayed_hex";
+        if (wp.contains("odour_of_purity")) return "safe_feast";
+        if (wp.contains("exhale_of_the_horned_one")) return "step_up";
+        if (wp.contains("spectral_dust")) return "mist_escape";
+        if (wp.contains("toe_of_frog")) return "bouncy_world";
+        if (wp.contains("wool_of_bat")) return "shadow_glide";
+        if (wp.contains("tongue_of_dog")) return "instant_tame";
+        if (wp.contains("ender_dew")) return "shadow_blink";
+
         if (item == Items.GOLDEN_APPLE) return "creature_truce";
         if (item == Items.LILY_PAD) return "water_strider";
         if (item == Items.MAGMA_CREAM) return "cool_feet";
