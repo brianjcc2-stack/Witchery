@@ -25,12 +25,9 @@ public final class ModItems {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, WitcheryExpansion.MOD_ID);
 
-    // Core Grimoire & Symbology Wand
+    // Core Grimoire (mystic_branch, witch_hand, boline, taglock_kit, voodoo_poppet, broom_enchanted use native witchery:*)
     public static final RegistryObject<Item> ARCANE_GRIMOIRE = ITEMS.register("arcane_grimoire",
             () -> new ItemExpansionGrimoire(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
-
-    public static final RegistryObject<Item> SOUL_INFUSION_FOCUS = ITEMS.register("soul_infusion_focus",
-            () -> new SoulInfusionFocusItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
 
     // Witch Economy Coins, Boline, Owl Post & Reagents
     public static final RegistryObject<Item> LUNAR_OBOL = ITEMS.register("lunar_obol",
@@ -57,9 +54,6 @@ public final class ModItems {
 
     public static final RegistryObject<Item> FAMILIAR_CHARM = ITEMS.register("familiar_charm",
             () -> new FamiliarCharmItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
-
-    public static final RegistryObject<Item> ENCHANTED_BROOM = ITEMS.register("enchanted_broom",
-            () -> new EnchantedBroomItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
 
     // Gothic Faction Relics (Inquisitor Order 1-10, Vampire Penumbra QoL, Werewolf Wild Hunt Horn)
     public static final RegistryObject<Item> INQUISITOR_SEAL = ITEMS.register("inquisitor_seal",

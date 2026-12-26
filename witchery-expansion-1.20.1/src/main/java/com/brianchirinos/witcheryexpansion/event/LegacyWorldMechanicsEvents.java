@@ -151,8 +151,8 @@ public final class LegacyWorldMechanicsEvents {
         if (!(event.getEntity() instanceof ServerPlayer sp)) return;
         ItemStack stack = event.getItemStack();
 
-        // 1. Enchanted Broom owner lock
-        if (stack.getItem() instanceof EnchantedBroomItem) {
+        // 1. Enchanted Broom owner lock (native witchery:broom_enchanted)
+        if (WitcheryCompat.isEnchantedBroom(stack)) {
             var tag = stack.getOrCreateTag();
             if (!tag.hasUUID("BroomOwnerUUID")) {
                 tag.putUUID("BroomOwnerUUID", sp.getUUID());
@@ -194,7 +194,7 @@ public final class LegacyWorldMechanicsEvents {
                     .append(Component.translatable("witchery_expansion.style." + STYLE_IDS[style])
                             .withStyle(ChatFormatting.LIGHT_PURPLE)));
         }
-        if (stack.getItem() instanceof EnchantedBroomItem && stack.hasTag() && stack.getTag().contains("BroomOwnerName")) {
+        if (WitcheryCompat.isEnchantedBroom(stack) && stack.hasTag() && stack.getTag().contains("BroomOwnerName")) {
             event.getToolTip().add(Component.literal("Dueño: " + stack.getTag().getString("BroomOwnerName"))
                     .withStyle(ChatFormatting.AQUA));
         }

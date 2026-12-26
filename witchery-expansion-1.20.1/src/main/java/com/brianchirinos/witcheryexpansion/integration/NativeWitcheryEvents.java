@@ -6,6 +6,9 @@ import com.brianchirinos.witcheryexpansion.block.ModBlocks;
 import com.brianchirinos.witcheryexpansion.block.MysticRoseBlock;
 import com.brianchirinos.witcheryexpansion.capability.MagicDataProvider;
 import com.brianchirinos.witcheryexpansion.effect.ModEffects;
+import com.brianchirinos.witcheryexpansion.infusion.SoulInfusionFocusItem;
+import com.brianchirinos.witcheryexpansion.infusion.SoulInfusionManager;
+import com.brianchirinos.witcheryexpansion.item.EnchantedBroomItem;
 import com.brianchirinos.witcheryexpansion.item.MysticBranchItem;
 import com.brianchirinos.witcheryexpansion.item.TaglockKitItem;
 import com.brianchirinos.witcheryexpansion.item.VoodooPoppetItem;
@@ -38,6 +41,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
+import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
@@ -52,11 +57,13 @@ import java.util.UUID;
 
 /**
  * Attaches Witchery Expansion mechanics directly onto native base Witchery items and blocks
- * (witchery:mystic_branch, witchery:boline, witchery:taglock_kit, witchery:voodoo_poppet,
- * and witchery:spinning_wheel) so zero duplicate registries exist.
+ * (witchery:mystic_branch, witchery:witch_hand, witchery:boline, witchery:taglock_kit,
+ * witchery:voodoo_poppet, witchery:broom_enchanted, and witchery:spinning_wheel)
+ * so zero duplicate or overlapping registries exist.
  */
 @Mod.EventBusSubscriber(modid = WitcheryExpansion.MOD_ID)
 public final class NativeWitcheryEvents {
+    private static final String[] INFUSION_CYCLE = {"light", "overworld", "otherwhere", "infernal"};
     private static final Map<Long, BedTrace> BED_TRACES = new HashMap<>();
 
     private record BedTrace(UUID sleeperUuid, String sleeperName, boolean purifiedDecoy) {}
@@ -210,6 +217,45 @@ public final class NativeWitcheryEvents {
             }
         }
 
+        // 5. Native witchery:witch_hand -> Attune Soul Infusion (Shift+Right-click) or recharge energy on lit candle/chalk
+        if (WitcheryCompat.isWitchHand(held) && WitcheryCompat.isWitchChalkOrCandle(state)) {
+            boolean isLit = !(state.getBlock() instanceof com.brianchirinos.witcheryexpansion.block.RitualFocusCandleBlock)
+                    || state.getValue(com.brianchirinos.witcheryexpansion.block.RitualFocusCandleBlock.LIT);
+            if (isLit) {
+                if (!level.isClientSide && player instanceof ServerPlayer sp) {
+                    MagicDataProvider.get(sp).ifPresent(data -> {
+                        if (sp.isShiftKeyDown()) {
+                            String cur = data.getInfusionType();
+                            int nextIdx = 0;
+                            for (int i = 0; i < INFUSION_CYCLE.length; i++) {
+                                if (INFUSION_CYCLE[i].equals(cur)) {
+                                    nextIdx = (i + 1) % INFUSION_CYCLE.length;
+                                    break;
+                                }
+                            }
+                            String next = INFUSION_CYCLE[nextIdx];
+                            data.setInfusionType(next);
+                            data.setInfusionEnergy(data.getMaxInfusionEnergy());
+                            level.playSound(null, pos, SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 0.9f, 1.25f);
+                            sp.sendSystemMessage(Component.literal("✦ Infusión del Alma consagrada: "
+                                            + SoulInfusionFocusItem.prettyInfusionName(next))
+                                    .withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD));
+                        } else {
+                            data.setInfusionEnergy(data.getMaxInfusionEnergy());
+                            level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0f, 1.4f);
+                            sp.displayClientMessage(Component.literal("⚡ Energía de Infusión restaurada al máximo ("
+                                            + Math.round(data.getMaxInfusionEnergy()) + ").")
+                                    .withStyle(ChatFormatting.GREEN), true);
+                        }
+                        ModNetwork.syncToClient(sp);
+                    });
+                }
+                event.setCanceled(true);
+                event.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide));
+                return;
+            }
+        }
+
         // 4. Native witchery:taglock_kit -> Shift + Right-click Bed Purification Decoy & Sleeper Taglock extraction
         if (WitcheryCompat.isTaglockKit(held) && state.is(BlockTags.BEDS) && player.isShiftKeyDown()) {
             if (!level.isClientSide && level instanceof ServerLevel) {
@@ -275,12 +321,77 @@ public final class NativeWitcheryEvents {
     }
 
     @SubscribeEvent
+    public static void onAttackEntity(AttackEntityEvent event) {
+        Player player = event.getEntity();
+        if (player.level().isClientSide || !(player instanceof ServerPlayer sp)) return;
+        if (!(event.getTarget() instanceof LivingEntity target)) return;
+        if (WitcheryCompat.isWitchHand(player.getMainHandItem())) {
+            SoulInfusionManager.onLeftClickEntityWithFocus(sp, target);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onUseItemStop(LivingEntityUseItemEvent.Stop event) {
+        if (event.getEntity().level().isClientSide || !(event.getEntity() instanceof ServerPlayer sp)) return;
+        if (WitcheryCompat.isWitchHand(event.getItem())) {
+            int elapsed = event.getItem().getUseDuration() - event.getDuration();
+            SoulInfusionManager.onReleaseFocus(sp, elapsed);
+        }
+    }
+
+    @SubscribeEvent
     public static void onRightClickItem(PlayerInteractEvent.RightClickItem event) {
         ItemStack stack = event.getItemStack();
-        if (!WitcheryCompat.isExactVoodooPoppet(stack)) return;
-
         Player player = event.getEntity();
         Level level = event.getLevel();
+
+        // Native witchery:broom_enchanted -> Wood specialization cycle (Shift+RC) & Agile Aerial Soar (RC in air)
+        if (WitcheryCompat.isEnchantedBroom(stack)) {
+            if (event.isCanceled()) return;
+            if (player.isShiftKeyDown()) {
+                if (!level.isClientSide) {
+                    int next = (EnchantedBroomItem.getBroomWood(stack).ordinal() + 1) % EnchantedBroomItem.BroomWood.values().length;
+                    stack.getOrCreateTag().putInt("BroomWoodIdx", next);
+                    EnchantedBroomItem.BroomWood w = EnchantedBroomItem.BroomWood.values()[next];
+                    player.displayClientMessage(Component.literal("🧹 Madera de Escoba: " + w.title).withStyle(w.color), true);
+                }
+                event.setCanceled(true);
+                event.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide));
+                return;
+            }
+            if (!player.getCooldowns().isOnCooldown(stack.getItem())) {
+                EnchantedBroomItem.BroomWood wood = EnchantedBroomItem.getBroomWood(stack);
+                Vec3 look = player.getLookAngle();
+                player.setDeltaMovement(look.x * wood.thrust, Math.max(0.45, look.y * wood.thrust), look.z * wood.thrust);
+                player.hurtMarked = true;
+                player.resetFallDistance();
+                if (!level.isClientSide) {
+                    player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 160, 0, true, false));
+                    if (wood == EnchantedBroomItem.BroomWood.ROWAN) {
+                        player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 120, 1, true, false));
+                    }
+                    level.playSound(null, player.blockPosition(), SoundEvents.ELYTRA_FLYING, SoundSource.PLAYERS, 0.6f, 1.35f);
+                    player.getCooldowns().addCooldown(stack.getItem(), wood == EnchantedBroomItem.BroomWood.ALDER ? 14 : 20);
+                }
+                event.setCanceled(true);
+                event.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide));
+            }
+            return;
+        }
+
+        // Native witchery:witch_hand -> Trigger Soul Infusion active power (instant fallback if native item has no use duration)
+        if (WitcheryCompat.isWitchHand(stack)) {
+            if (!level.isClientSide && player instanceof ServerPlayer sp && !player.getCooldowns().isOnCooldown(stack.getItem())) {
+                SoulInfusionManager.onReleaseFocus(sp, 25);
+                player.getCooldowns().addCooldown(stack.getItem(), 15);
+            }
+            event.setCanceled(true);
+            event.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide));
+            return;
+        }
+
+        if (!WitcheryCompat.isExactVoodooPoppet(stack)) return;
+
         ItemStack off = player.getOffhandItem();
 
         // 1. Bind Taglock from offhand (Shift + Right-click)
@@ -448,6 +559,13 @@ public final class NativeWitcheryEvents {
             } else {
                 event.getToolTip().add(Component.literal("Shift+Clic der. en criatura/jefe o lecho (con Amatista/Cuarzo para señuelo)").withStyle(ChatFormatting.DARK_GRAY));
             }
+        } else if (WitcheryCompat.isWitchHand(stack)) {
+            event.getToolTip().add(Component.translatable("item.witchery_expansion.soul_infusion_focus.desc").withStyle(ChatFormatting.AQUA));
+            event.getToolTip().add(Component.translatable("item.witchery_expansion.soul_infusion_focus.desc2").withStyle(ChatFormatting.GRAY));
+        } else if (WitcheryCompat.isEnchantedBroom(stack)) {
+            EnchantedBroomItem.BroomWood w = EnchantedBroomItem.getBroomWood(stack);
+            event.getToolTip().add(Component.literal(w.title).withStyle(w.color));
+            event.getToolTip().add(Component.translatable("item.witchery_expansion.enchanted_broom.desc").withStyle(ChatFormatting.GRAY));
         } else if (WitcheryCompat.isExactVoodooPoppet(stack) && stack.hasTag() && stack.getTag().contains("PoppetMode")) {
             event.getToolTip().add(Component.literal("Modo del Aquelarre: " + VoodooPoppetItem.modeLabel(VoodooPoppetItem.getMode(stack))).withStyle(ChatFormatting.GOLD));
             String bound = TaglockKitItem.getBoundName(stack);

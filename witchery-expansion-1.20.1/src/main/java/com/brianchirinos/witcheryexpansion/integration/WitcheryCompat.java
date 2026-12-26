@@ -57,14 +57,17 @@ public final class WitcheryCompat {
 
     public static boolean isWitchHand(ItemStack stack) {
         if (stack.isEmpty()) return false;
-        if (stack.getItem() instanceof com.brianchirinos.witcheryexpansion.infusion.SoulInfusionFocusItem) {
-            return true;
-        }
         ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());
         if (id == null) return false;
         String p = id.getPath();
         return WITCHERY_MOD_ID.equals(id.getNamespace())
                 && (p.equals("witch_hand") || p.equals("witches_hand") || p.contains("witch_hand"));
+    }
+
+    public static boolean isEnchantedBroom(ItemStack stack) {
+        if (stack.isEmpty()) return false;
+        ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());
+        return id != null && WITCHERY_MOD_ID.equals(id.getNamespace()) && id.getPath().contains("broom_enchanted");
     }
 
     public static boolean isMysticBranch(ItemStack stack) {

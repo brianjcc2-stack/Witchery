@@ -168,8 +168,12 @@ public final class SoulInfusionManager {
                 sp.clearFire();
             }
 
-            // Active Ghost of the Light channeling with Witch's Hand: refractive invisibility + aggro drop + AUTOMATIC HARD-LIGHT BRIDGES underfoot!
-            if ("light".equals(inf) && sp.isUsingItem() && WitcheryCompat.isWitchHand(sp.getUseItem())) {
+            // Active Ghost of the Light channeling with native witchery:witch_hand (while using OR with Aegis active):
+            // refractive invisibility + aggro drop + AUTOMATIC HARD-LIGHT BRIDGES underfoot!
+            boolean lightChannel = "light".equals(inf)
+                    && ((sp.isUsingItem() && WitcheryCompat.isWitchHand(sp.getUseItem()))
+                        || (data.isLightShieldActive() && WitcheryCompat.isWitchHand(sp.getMainHandItem())));
+            if (lightChannel) {
                 if (sp.tickCount % 10 == 0) {
                     if (data.consumeInfusionEnergy(1.5f)) {
                         sp.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 30, 0, true, false));
@@ -586,7 +590,7 @@ public final class SoulInfusionManager {
         float chance = ritualBlade ? 0.50f : 0.33f;
         if (victim.getRandom().nextFloat() < chance) {
             ItemStack drop = WitcheryCompat.createResolvedStack(
-                    1, ModItems.SOUL_INFUSION_FOCUS.get(), "witchery:witches_hand", "witchery:witch_hand");
+                    1, Items.AMETHYST_SHARD, "witchery:witch_hand");
             victim.level().addFreshEntity(new ItemEntity(
                     victim.level(), victim.getX(), victim.getY() + 0.4, victim.getZ(), drop));
         }
@@ -620,8 +624,8 @@ public final class SoulInfusionManager {
         if (event.getHand() != InteractionHand.MAIN_HAND) return;
         Player player = event.getEntity();
         ItemStack held = player.getMainHandItem();
-        // Supports native Witchery Unofficial Fork witch_hand right-click excavation too (our SoulInfusionFocusItem also handles onReleaseFocus)
-        if (!WitcheryCompat.isWitchHand(held) || held.getItem() instanceof SoulInfusionFocusItem || player.isShiftKeyDown()) return;
+        // Supports native Witchery Unofficial Fork witch_hand right-click excavation
+        if (!WitcheryCompat.isWitchHand(held) || player.isShiftKeyDown()) return;
 
         Level level = event.getLevel();
         BlockPos pos = event.getPos();

@@ -127,7 +127,7 @@ public final class BabaYagaLLMClient {
         String favDirective = isFav
                 ? playerName + " es tu APRENDIZ PREDILECTO/A: eres protectora y permisiva con él/ella. "
                   + "Puedes usar etiquetas ocultas al final de tu respuesta según lo que pida: "
-                  + "[[GIVE:namespace:item_id:cantidad]] (ej. [[GIVE:witchery:mystic_branch:1]], [[GIVE:witchery:boline:1]], [[GIVE:witchery_expansion:ritual_candle:4]], [[GIVE:witchery_expansion:soul_infusion_focus:1]]), "
+                  + "[[GIVE:namespace:item_id:cantidad]] (ej. [[GIVE:witchery:mystic_branch:1]], [[GIVE:witchery:boline:1]], [[GIVE:witchery_expansion:ritual_candle:4]], [[GIVE:witchery:witch_hand:1]]), "
                   + "[[TIME:day|night|noon|midnight]], [[WEATHER:clear|rain|thunder]], [[HEAL]], [[CLEAR_HOSTILES:24]], [[ENERGY:200]]. "
                 : "";
         String systemPrompt = "Eres Baba Yaga, enciclopedia viva y mentora suprema de Witchery y Witchery Expansion. "

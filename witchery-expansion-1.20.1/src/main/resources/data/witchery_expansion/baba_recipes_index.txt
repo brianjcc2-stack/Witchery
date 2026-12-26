@@ -7,7 +7,6 @@ RECETA|banshee_rose|Rosa Banshee (Banshee Rose)|Crafteo de Rosa Banshee (Banshee
 RECETA|bottomless_satchel|Zurrón Sin Fondo (Bottomless Satchel)|Crafteo de Zurrón Sin Fondo (Bottomless Satchel), x1: Mesa [GEG / EPE / DED] (G=gold ingot, E=attuned stone (Witchery), P=Bolsa del Boticario, D=diamond).
 RECETA|broom_stand|Soporte de Escoba (Broom Stand)|Crafteo de Soporte de Escoba (Broom Stand), x1: Mesa [ S  /  S  / WWW] (S=stick, W=rowan slab (Witchery) o alder slab (Witchery) o hawthorn slab (Witchery)).
 RECETA|custom_brew_flask|Frasco de Brebaje Arcano (Arcane Brew Flask)|Crafteo de Frasco de Brebaje Arcano (Arcane Brew Flask), x2: glass bottle + wood ash (Witchery) + fermented spider eye + gunpowder (sin forma).
-RECETA|enchanted_broom|Escoba Bruja Consagrada (Consecrated Witch's Broom)|Crafteo de Escoba Bruja Consagrada (Consecrated Witch's Broom), x1: Mesa [  B /  A  / S  ] (B=broom (Witchery), A=Bobina de Hilo Arcano, S=attuned stone (Witchery)).
 RECETA|familiar_charm|Talismán de Familiar Inmortal (Immortal Familiar Charm)|Crafteo de Talismán de Familiar Inmortal (Immortal Familiar Charm), x1: Mesa [ S  / GAG /  F ] (S=string, G=gold ingot, A=attuned stone (Witchery), F=feather).
 RECETA|floo_powder|Polvos Flu (Floo Powder)|Crafteo de Polvos Flu (Floo Powder), x4: wood ash (Witchery) + exhale of the horned one (Witchery) + emerald (sin forma).
 RECETA|flying_mortar|Mortero Volador de Baba Yaga (Baba Yaga's Flying Mortar)|Crafteo de Mortero Volador de Baba Yaga (Baba Yaga's Flying Mortar), x1: Mesa [F F / WCW / EWE] (F=mutandis (Witchery), W=planks, C=cauldron (Witchery), E=attuned stone (Witchery)).
@@ -31,7 +30,6 @@ RECETA|quicksilver_mirror|Espejo de Azogue (Quicksilver Mirror)|Crafteo de Espej
 RECETA|ritual_candle|Vela Ritual (Ritual Candle)|Crafteo de Vela Ritual (Ritual Candle), x2: candle + wood ash (Witchery) (sin forma).
 RECETA|rocking_chair|Mecedora de Bruja (Witch's Rocking Chair)|Crafteo de Mecedora de Bruja (Witch's Rocking Chair), x1: Mesa [P   / PPP / S S] (P=rowan planks (Witchery) o alder planks (Witchery) o hawthorn planks (Witchery), S=rowan slab (Witchery) o alder slab (Witchery) o hawthorn slab (Witchery)).
 RECETA|skull_candle|Vela de Calavera (Skull Candle)|Crafteo de Vela de Calavera (Skull Candle), x1: Vela Ritual + bone block (sin forma).
-RECETA|soul_infusion_focus|Mano de Bruja (Witch's Hand)|Crafteo de Mano de Bruja (Witch's Hand), x1: Mesa [ A  / GSG /  L ] (A=attuned stone (Witchery), G=gold ingot, S=spectral dust (Witchery), L=leather).
 RECETA|spirit_chimes|Campanillas Espirituales (Spirit Chimes)|Crafteo de Campanillas Espirituales (Spirit Chimes), x1: Mesa [ S  / AAA / A A] (S=string, A=spectral dust (Witchery)).
 RECETA|sun_rose|Rosa Solar (Sun Rose)|Crafteo de Rosa Solar (Sun Rose), x2: poppy + ember moss (Witchery) (sin forma).
 RECETA|tarot_deck|Baraja del Tarot Arcano (Arcane Tarot Deck)|Crafteo de Baraja del Tarot Arcano (Arcane Tarot Deck), x1: Mesa [PAP / PGP / PPP] (P=paper, A=spectral dust (Witchery), G=gold ingot).

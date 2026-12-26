@@ -136,7 +136,7 @@ public final class BabaYagaKnowledgeBase {
         add("caldero brebaje brew pocion custom receta frasco",
                 "En el Caldero caliente (con agua sobre fuego, fogata o Vela Ritual), los brebajes custom se preparan sosteniendo un Frasco de Cristal en la mano principal y el catalizador simbólico en la secundaria (ej. Nenúfar=Caminar sobre el Agua, Manzana Dorada=Tregua de Criaturas, Crema de Magma=Aliento de Lava, Pluma=Alas de Papel, Escudo=Imán de Flechas).");
         add("infusion alma luz mundo otro lado infernal mano bruja",
-                "Las Infusiones del Alma son la base de Witchery Expansion: craftea la Mano de Bruja (soul_infusion_focus) y haz Shift+Clic der. en una Vela Ritual encendida para sintonizar Luz (escudos/puentes), Alma del Mundo (cuevas 3x3/druida), Otro Lado (teletransporte) o Infernal (fuego/dominio).");
+                "Las Infusiones del Alma son la base de Witchery Expansion: usa la Mano de Bruja nativa (witchery:witch_hand, obtenida de brujas o con /give) y haz Shift+Clic der. en una Vela Ritual encendida, tiza o candelabro para sintonizar Luz (escudos/puentes), Alma del Mundo (cuevas 3x3/druida), Otro Lado (teletransporte) o Infernal (fuego/dominio).");
         add("rama mistica mystic branch varita trazos simbologia",
                 "La Rama Mística (mystic_branch) se craftea en diagonal con Fragmento de Amatista (arriba derecha) + Palo (centro) + Pluma (abajo izquierda). Mantén Clic der., traza flechas (↑ ↓ ← →) y suelta para lanzar cualquiera de los 69 hechizos.");
         add("tizas chalk circulo blanco dorado rojo morado ritual",
@@ -152,7 +152,7 @@ public final class BabaYagaKnowledgeBase {
         add("jefes boss lilith huntsman muerte death binky leonard torment mog gulg",
                 "Jefes clásicos de Witchery: Horned Huntsman (Cacería Salvaje, da cráneo/lanza), Lilith (madre de vampiros, ritual en Nether), La Muerte y su caballo Binky (armadura/guadaña), Lord of Torment (dimensión Torment), Maître Léonard (urna/infusiones) y los hermanos hobgoblin Mog y Gulg.");
         add("escoba broom volar aliso serbal espino",
-                "La Escoba Bruja Consagrada (enchanted_broom) permite volar: Clic der. para montar o impulso, Shift+Clic der. para alternar madera entre Serbal, Aliso y Espino.");
+                "La Escoba Encantada nativa (witchery:broom_enchanted) ahora incluye las mejoras del addon: Clic der. para impulso aéreo/vuelo, Shift+Clic der. para alternar madera entre Serbal, Aliso y Espino, y bloqueo por dueño.");
         add("mercader buhonero boticaria hobgoblin contrabandista comercio obolos",
                 "Mercaderes ocultos: Clic der. en Vela Ritual encendida con Libro invoca a la Boticaria; con Lingote de Oro invoca al Hobgoblin (cambia oro/esmeraldas por Óbolos). De noche, Vela de Calavera con Óbolo/Esmeralda invoca al Buhonero (Shift: Contrabandista).");
         add("floo red flu chimenea polvos polvo",

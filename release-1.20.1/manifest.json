@@ -2,9 +2,9 @@
     "mod_id": "witchery_expansion",
     "minecraft_version": "1.20.1",
     "forge_version": "47.3.0",
-    "version": "0.1.22-alpha",
-    "sha256": "f99bf56f909bf481f73a2582ad5becc045fa1d201cd48a359b8213aa4ce8ac6c",
-    "timestamp": 1798328242157,
+    "version": "0.1.23-alpha",
+    "sha256": "4ca5108165abf77fae6638f30aaeaf351b813240b0534706c9fd0e4959839f71",
+    "timestamp": 1798328426962,
     "jar_file": "witchery_expansion-1.20.1-latest.jar",
-    "notes": "feat(1.20.1): remove 9 exact witchery duplicate IDs and migrate logic onto native items"
+    "notes": "feat(1.20.1): unify soul_infusion_focus and enchanted_broom onto native witchery items"
 }
