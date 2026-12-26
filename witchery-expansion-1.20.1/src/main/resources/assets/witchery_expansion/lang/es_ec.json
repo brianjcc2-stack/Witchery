@@ -501,5 +501,13 @@
   "effect.witchery_expansion.heat_vision": "Vista de Depredador",
   "effect.witchery_expansion.bell_curse": "Eco de Ruido",
   "effect.witchery_expansion.soft_dig": "Martillo de Arena",
-  "effect.witchery_expansion.creature_truce": "Tregua de Criaturas"
+  "effect.witchery_expansion.creature_truce": "Tregua de Criaturas",
+  "effect.witchery_expansion.magnetic_arrows": "Imán de Flechas",
+  "effect.witchery_expansion.witchs_jig": "Baile Incontrolable",
+  "effect.witchery_expansion.zero_gravity": "Gravedad Cero",
+  "effect.witchery_expansion.slippery_hex": "Suelo de Mantequilla",
+  "effect.witchery_expansion.chrono_slow": "Cámara Lenta",
+  "effect.witchery_expansion.geyser_step": "Géiser",
+  "effect.witchery_expansion.home_whisper": "Brújula de Cama",
+  "effect.witchery_expansion.instant_tame": "Encanto de Corazones"
 }

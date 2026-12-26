@@ -194,6 +194,31 @@ public final class ModEffects {
     public static final RegistryObject<MobEffect> SOFT_DIG = EFFECTS.register("soft_dig",
             () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0xD7CCC8));
 
+    // --- Tanda 4: Distinct Signature Effects (PvP, Chaos, World Control, Utility) ---
+    public static final RegistryObject<MobEffect> MAGNETIC_ARROWS = EFFECTS.register("magnetic_arrows",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0x80DEEA));
+
+    public static final RegistryObject<MobEffect> WITCHS_JIG = EFFECTS.register("witchs_jig",
+            () -> new CustomMobEffect(MobEffectCategory.HARMFUL, 0xF48FB1));
+
+    public static final RegistryObject<MobEffect> ZERO_GRAVITY = EFFECTS.register("zero_gravity",
+            () -> new CustomMobEffect(MobEffectCategory.NEUTRAL, 0xB39DDB));
+
+    public static final RegistryObject<MobEffect> SLIPPERY_HEX = EFFECTS.register("slippery_hex",
+            () -> new CustomMobEffect(MobEffectCategory.HARMFUL, 0xFFE082));
+
+    public static final RegistryObject<MobEffect> CHRONO_SLOW = EFFECTS.register("chrono_slow",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0x9FA8DA));
+
+    public static final RegistryObject<MobEffect> GEYSER_STEP = EFFECTS.register("geyser_step",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0x4FC3F7));
+
+    public static final RegistryObject<MobEffect> HOME_WHISPER = EFFECTS.register("home_whisper",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0xFFAB91));
+
+    public static final RegistryObject<MobEffect> INSTANT_TAME = EFFECTS.register("instant_tame",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0xF06292));
+
     private ModEffects() {
     }
 

@@ -14,7 +14,9 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -222,6 +224,69 @@ public final class BrewEffectsHandler {
         if (sp.hasEffect(ModEffects.STICKY_HANDS.get()) && sp.tickCount % 20 == 0 && !sp.getMainHandItem().isEmpty()) {
             sp.getCooldowns().addCooldown(sp.getMainHandItem().getItem(), 25);
         }
+
+        // Witch's Jig: rhythmic uncontrollable hops + musical notes
+        if (sp.hasEffect(ModEffects.WITCHS_JIG.get()) && sp.tickCount % 12 == 0) {
+            if (sp.onGround()) {
+                sp.setDeltaMovement(sp.getDeltaMovement().x, 0.36D, sp.getDeltaMovement().z);
+                sp.hurtMarked = true;
+            }
+            sl.sendParticles(ParticleTypes.NOTE, sp.getX(), sp.getY() + 1.8D, sp.getZ(), 2, 0.3D, 0.2D, 0.3D, 0.1D);
+        }
+
+        // Zero Gravity: gentle floating bubble with zero fall damage
+        if (sp.hasEffect(ModEffects.ZERO_GRAVITY.get())) {
+            Vec3 v = sp.getDeltaMovement();
+            sp.setDeltaMovement(v.x, Math.max(-0.04D, Math.min(0.18D, v.y + 0.055D)), v.z);
+            sp.fallDistance = 0.0F;
+            sp.hurtMarked = true;
+        }
+
+        // Slippery Hex: lose traction and slide horizontally
+        if (sp.hasEffect(ModEffects.SLIPPERY_HEX.get()) && sp.onGround() && sp.tickCount % 5 == 0) {
+            Vec3 v = sp.getDeltaMovement();
+            if (v.horizontalDistanceSqr() > 0.002D) {
+                sp.setDeltaMovement(v.x * 1.45D, v.y, v.z * 1.45D);
+                sp.hurtMarked = true;
+            }
+        }
+
+        // Chrono Slow: slow nearby hostile mobs and projectiles inside 6 blocks
+        if (sp.hasEffect(ModEffects.CHRONO_SLOW.get()) && sp.tickCount % 2 == 0) {
+            AABB box = new AABB(sp.blockPosition()).inflate(6.0D);
+            for (Mob mob : sl.getEntitiesOfClass(Mob.class, box, m -> m instanceof net.minecraft.world.entity.monster.Monster)) {
+                mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 12, 2, false, false));
+            }
+            for (Projectile proj : sl.getEntitiesOfClass(Projectile.class, box, p -> p.getOwner() != sp)) {
+                proj.setDeltaMovement(proj.getDeltaMovement().scale(0.65D));
+                proj.hurtMarked = true;
+            }
+        }
+
+        // Geyser Step: crouch in water to launch high skyward in a water spout
+        if (sp.hasEffect(ModEffects.GEYSER_STEP.get()) && sp.isInWater() && sp.isShiftKeyDown()) {
+            sp.setDeltaMovement(sp.getDeltaMovement().x, 1.35D, sp.getDeltaMovement().z);
+            sp.fallDistance = 0.0F;
+            sp.hurtMarked = true;
+            sl.sendParticles(ParticleTypes.SPLASH, sp.getX(), sp.getY() + 0.4D, sp.getZ(), 20, 0.35D, 0.4D, 0.35D, 0.1D);
+            sl.playSound(null, sp.blockPosition(), SoundEvents.BUCKET_EMPTY, SoundSource.PLAYERS, 0.9F, 1.5F);
+        }
+
+        // Home Whisper: particle trail pointing toward personal respawn bed/spawn
+        if (sp.hasEffect(ModEffects.HOME_WHISPER.get()) && sp.tickCount % 10 == 0) {
+            BlockPos target = sp.getRespawnPosition() != null ? sp.getRespawnPosition() : sl.getSharedSpawnPos();
+            Vec3 dir = Vec3.atCenterOf(target).subtract(sp.getEyePosition()).normalize();
+            Vec3 tip = sp.getEyePosition().add(dir.scale(2.2D));
+            sl.sendParticles(ParticleTypes.END_ROD, tip.x, tip.y, tip.z, 2, 0.05D, 0.05D, 0.05D, 0.01D);
+        }
+
+        // Instant Tame: tame nearby untamed pets automatically with hearts
+        if (sp.hasEffect(ModEffects.INSTANT_TAME.get()) && sp.tickCount % 15 == 0) {
+            for (TamableAnimal pet : sl.getEntitiesOfClass(TamableAnimal.class, new AABB(sp.blockPosition()).inflate(4.5D), t -> !t.isTame())) {
+                pet.tame(sp);
+                sl.sendParticles(ParticleTypes.HEART, pet.getX(), pet.getY() + 0.8D, pet.getZ(), 8, 0.3D, 0.3D, 0.3D, 0.05D);
+            }
+        }
     }
 
     @SubscribeEvent
@@ -328,6 +393,16 @@ public final class BrewEffectsHandler {
     public static void onLivingHurt(LivingHurtEvent event) {
         LivingEntity victim = event.getEntity();
         if (victim.level().isClientSide) return;
+
+        // Magnetic Arrows: bounce incoming projectiles back at the shooter
+        if (victim.hasEffect(ModEffects.MAGNETIC_ARROWS.get())
+                && event.getSource().getDirectEntity() instanceof Projectile proj) {
+            proj.setDeltaMovement(proj.getDeltaMovement().scale(-1.2D));
+            proj.hurtMarked = true;
+            event.setCanceled(true);
+            victim.level().playSound(null, victim.blockPosition(), SoundEvents.SHIELD_BLOCK, SoundSource.PLAYERS, 0.9F, 1.6F);
+            return;
+        }
 
         // Stone Statue: extra damage when hit with a pickaxe
         if (victim.hasEffect(ModEffects.STONE_STATUE.get())

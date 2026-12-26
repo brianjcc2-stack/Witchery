@@ -501,5 +501,13 @@
   "effect.witchery_expansion.heat_vision": "Heat Vision",
   "effect.witchery_expansion.bell_curse": "Bell Curse",
   "effect.witchery_expansion.soft_dig": "Soft Dig",
-  "effect.witchery_expansion.creature_truce": "Creature Truce"
+  "effect.witchery_expansion.creature_truce": "Creature Truce",
+  "effect.witchery_expansion.magnetic_arrows": "Arrow Deflect",
+  "effect.witchery_expansion.witchs_jig": "Witch's Jig",
+  "effect.witchery_expansion.zero_gravity": "Zero Gravity",
+  "effect.witchery_expansion.slippery_hex": "Slippery Hex",
+  "effect.witchery_expansion.chrono_slow": "Chrono Slow",
+  "effect.witchery_expansion.geyser_step": "Geyser Launch",
+  "effect.witchery_expansion.home_whisper": "Home Whisper",
+  "effect.witchery_expansion.instant_tame": "Heart's Charm"
 }
