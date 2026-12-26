@@ -16,3 +16,23 @@ $RECYCLE.BIN/
 /zulu8.94.0.17-ca-jdk8.0.492-macosx_aarch64/
 /zulu8.94.0.17-ca-jdk8.0.492-macosx_aarch64.tar.gz
 /.arsmagica2_temp/
+
+# Server 1.20.1 runtime files & downloaded third-party mods (keep scripts/configs only)
+/server-1.20.1/libraries/
+/server-1.20.1/mods/
+/server-1.20.1/client-pack/
+/server-1.20.1/world/
+/server-1.20.1/logs/
+/server-1.20.1/crash-reports/
+/server-1.20.1/config/
+/server-1.20.1/defaultconfigs/
+/server-1.20.1/backups/
+/server-1.20.1/forge-*-installer.jar*
+/server-1.20.1/run.sh
+/server-1.20.1/run.bat
+/server-1.20.1/*.json
+!/server-1.20.1/modpack-manifest.json
+/server-1.20.1/.server.pid
+/server-1.20.1/.witchery_expansion_restart_requested
+/server-1.20.1/.env
+/.macmini-webhook.env

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "G G",
+    " R ",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "R": {
+      "item": "witchery_expansion:grave_rose"
+    }
+  },
+  "result": {
+    "item": "witchery_expansion:lilith_penumbra_chalice"
+  }
+}

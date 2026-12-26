@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "witchery_expansion:block/spirit_chimes"
+    },
+    "facing=east": {
+      "model": "witchery_expansion:block/spirit_chimes",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "witchery_expansion:block/spirit_chimes",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "witchery_expansion:block/spirit_chimes",
+      "y": 270
+    }
+  }
+}

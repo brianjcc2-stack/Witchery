@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "KK",
+    "GI"
+  ],
+  "key": {
+    "K": {
+      "item": "witchery_expansion:koboldite_dust"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "item": "witchery_expansion:koboldite_ingot"
+  }
+}

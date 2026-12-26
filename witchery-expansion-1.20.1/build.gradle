@@ -1,0 +1,166 @@
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: mapping_channel, version: mapping_version
+    copyIdeResources = true
+
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                }
+            }
+        }
+
+        client {
+            property 'forge.enabledGameTestNamespaces', mod_id
+        }
+
+        server {
+            property 'forge.enabledGameTestNamespaces', mod_id
+            args '--nogui'
+        }
+
+        gameTestServer {
+            property 'forge.enabledGameTestNamespaces', mod_id
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+    flatDir {
+        dir 'libs'
+    }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+
+    // Automatically loads jars in libs/ (uses compileOnly for witchery if architectury*.jar isn't in libs/ yet)
+    def hasArchitecturyInLibs = !fileTree(dir: 'libs', include: ['*architectury*.jar']).isEmpty()
+    fileTree(dir: 'libs', include: ['*.jar']).each { jarFile ->
+        String baseName = jarFile.name.replaceFirst(/\.jar$/, '')
+        if (hasArchitecturyInLibs || !baseName.toLowerCase().contains('witchery')) {
+            implementation fg.deobf("local:${baseName}:1.0")
+        } else {
+            compileOnly fg.deobf("local:${baseName}:1.0")
+        }
+    }
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            forge_version          : forge_version,
+            forge_version_range    : forge_version_range,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+            mod_description        : mod_description
+    ]
+    inputs.properties replaceProperties
+
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
+        filteringCharset = 'UTF-8'
+        expand replaceProperties + [project: project]
+    }
+}
+
+def buildTimestampMs = System.currentTimeMillis()
+
+tasks.named('jar', Jar).configure {
+    manifest {
+        attributes([
+                'Specification-Title'              : mod_id,
+                'Specification-Vendor'             : mod_authors,
+                'Specification-Version'            : '1',
+                'Implementation-Title'             : project.name,
+                'Implementation-Version'           : project.jar.archiveVersion,
+                'Implementation-Vendor'            : mod_authors,
+                'Implementation-Timestamp'         : new Date(buildTimestampMs).format("yyyy-MM-dd'T'HH:mm:ssZ"),
+                'WitcheryExpansion-Build-Timestamp': String.valueOf(buildTimestampMs)
+        ])
+    }
+    finalizedBy 'reobfJar'
+}
+
+tasks.register('prepareOnlineRelease') {
+    dependsOn 'reobfJar'
+    doLast {
+        File builtJar = tasks.named('jar', Jar).get().archiveFile.get().asFile
+        if (!builtJar.exists()) {
+            throw new GradleException("Built addon JAR not found: ${builtJar}")
+        }
+
+        File releaseDir = rootProject.file('../release-1.20.1')
+        releaseDir.mkdirs()
+
+        File canonicalJar = new File(releaseDir, 'witchery_expansion-1.20.1-latest.jar')
+        java.nio.file.Files.copy(
+                builtJar.toPath(),
+                canonicalJar.toPath(),
+                java.nio.file.StandardCopyOption.REPLACE_EXISTING
+        )
+
+        java.security.MessageDigest digest = java.security.MessageDigest.getInstance('SHA-256')
+        canonicalJar.withInputStream { is ->
+            byte[] buf = new byte[32 * 1024]
+            int r
+            while ((r = is.read(buf)) != -1) {
+                digest.update(buf, 0, r)
+            }
+        }
+        String shaHex = digest.digest().collect { String.format('%02x', it) }.join('')
+
+        File shaFile = new File(releaseDir, 'witchery_expansion.sha256')
+        shaFile.setText("${shaHex} ${buildTimestampMs} ${project.version}\n", 'UTF-8')
+
+        String releaseNotes = System.getenv('RELEASE_NOTES') ?: "Build ${project.version}"
+        def manifestMap = [
+                mod_id           : mod_id,
+                minecraft_version: minecraft_version,
+                forge_version    : forge_version,
+                version          : String.valueOf(project.version),
+                sha256           : shaHex,
+                timestamp        : buildTimestampMs,
+                jar_file         : 'witchery_expansion-1.20.1-latest.jar',
+                notes            : releaseNotes
+        ]
+        File manifestFile = new File(releaseDir, 'manifest.json')
+        manifestFile.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(manifestMap)) + "\n", 'UTF-8')
+
+        println "[OnlineRelease] Generated release-1.20.1/witchery_expansion-1.20.1-latest.jar (SHA-256: ${shaHex.substring(0, 12)}..., ts: ${buildTimestampMs})"
+    }
+}
+
+tasks.named('build').configure {
+    finalizedBy 'prepareOnlineRelease'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

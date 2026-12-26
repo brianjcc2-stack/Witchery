@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "witchery_expansion:block/grimoire_lectern"
+    },
+    "facing=east": {
+      "model": "witchery_expansion:block/grimoire_lectern",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "witchery_expansion:block/grimoire_lectern",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "witchery_expansion:block/grimoire_lectern",
+      "y": 270
+    }
+  }
+}

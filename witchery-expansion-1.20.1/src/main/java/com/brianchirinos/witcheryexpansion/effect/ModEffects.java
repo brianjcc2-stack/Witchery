@@ -1,0 +1,102 @@
+package com.brianchirinos.witcheryexpansion.effect;
+
+import com.brianchirinos.witcheryexpansion.WitcheryExpansion;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+/**
+ * All 20 custom Witchery Expansion potion effects ported from 1.7.10.
+ */
+public final class ModEffects {
+    public static final DeferredRegister<MobEffect> EFFECTS =
+            DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, WitcheryExpansion.MOD_ID);
+
+    public static final RegistryObject<MobEffect> ASTRAL_PROJECTION = EFFECTS.register("astral_projection",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0x88E5FF));
+
+    public static final RegistryObject<MobEffect> BANISHMENT = EFFECTS.register("banishment",
+            () -> new CustomMobEffect(MobEffectCategory.HARMFUL, 0x5B2C6F));
+
+    public static final RegistryObject<MobEffect> BERSERK = EFFECTS.register("berserk",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0xD92027)
+                    .addAttributeModifier(Attributes.ATTACK_DAMAGE, "7107DE5E-7CE8-4030-940E-514C1F160890",
+                            0.35D, AttributeModifier.Operation.MULTIPLY_TOTAL));
+
+    public static final RegistryObject<MobEffect> BRITTLE = EFFECTS.register("brittle",
+            () -> new CustomMobEffect(MobEffectCategory.HARMFUL, 0xA9CCE3)
+                    .addAttributeModifier(Attributes.ARMOR, "7107DE5E-7CE8-4030-940E-514C1F160891",
+                            -0.40D, AttributeModifier.Operation.MULTIPLY_TOTAL));
+
+    public static final RegistryObject<MobEffect> COMPREHENSION = EFFECTS.register("comprehension",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0xF4D03F));
+
+    public static final RegistryObject<MobEffect> ETHEREAL_CHAINS = EFFECTS.register("ethereal_chains",
+            () -> new CustomMobEffect(MobEffectCategory.HARMFUL, 0x5DADE2)
+                    .addAttributeModifier(Attributes.MOVEMENT_SPEED, "7107DE5E-7CE8-4030-940E-514C1F160892",
+                            -0.85D, AttributeModifier.Operation.MULTIPLY_TOTAL));
+
+    public static final RegistryObject<MobEffect> FRAILTY = EFFECTS.register("frailty",
+            () -> new CustomMobEffect(MobEffectCategory.HARMFUL, 0x7F8C8D));
+
+    public static final RegistryObject<MobEffect> FRENZY = EFFECTS.register("frenzy",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0xFF5733)
+                    .addAttributeModifier(Attributes.ATTACK_SPEED, "7107DE5E-7CE8-4030-940E-514C1F160893",
+                            0.30D, AttributeModifier.Operation.MULTIPLY_TOTAL)
+                    .addAttributeModifier(Attributes.MOVEMENT_SPEED, "7107DE5E-7CE8-4030-940E-514C1F160894",
+                            0.20D, AttributeModifier.Operation.MULTIPLY_TOTAL));
+
+    public static final RegistryObject<MobEffect> LIFESTEAL = EFFECTS.register("lifesteal",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0x922B21));
+
+    public static final RegistryObject<MobEffect> MANA_SIPHON = EFFECTS.register("mana_siphon",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0x8E44AD));
+
+    public static final RegistryObject<MobEffect> MARIONETTE = EFFECTS.register("marionette",
+            () -> new CustomMobEffect(MobEffectCategory.HARMFUL, 0x6C3483));
+
+    public static final RegistryObject<MobEffect> PACIFIED = EFFECTS.register("pacified",
+            () -> new CustomMobEffect(MobEffectCategory.HARMFUL, 0xF8C471));
+
+    public static final RegistryObject<MobEffect> PHASE_WALK = EFFECTS.register("phase_walk",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0xAED6F1)
+                    .addAttributeModifier(Attributes.MOVEMENT_SPEED, "7107DE5E-7CE8-4030-940E-514C1F160895",
+                            0.25D, AttributeModifier.Operation.MULTIPLY_TOTAL));
+
+    public static final RegistryObject<MobEffect> POLYMORPH = EFFECTS.register("polymorph",
+            () -> new CustomMobEffect(MobEffectCategory.NEUTRAL, 0x52BE80)
+                    .addAttributeModifier(Attributes.MOVEMENT_SPEED, "7107DE5E-7CE8-4030-940E-514C1F160896",
+                            0.30D, AttributeModifier.Operation.MULTIPLY_TOTAL));
+
+    public static final RegistryObject<MobEffect> PROVOKE = EFFECTS.register("provoke",
+            () -> new CustomMobEffect(MobEffectCategory.HARMFUL, 0xCB4335));
+
+    public static final RegistryObject<MobEffect> ROOTED = EFFECTS.register("rooted",
+            () -> new CustomMobEffect(MobEffectCategory.HARMFUL, 0x1E8449)
+                    .addAttributeModifier(Attributes.MOVEMENT_SPEED, "7107DE5E-7CE8-4030-940E-514C1F160897",
+                            -1.0D, AttributeModifier.Operation.MULTIPLY_TOTAL));
+
+    public static final RegistryObject<MobEffect> SILENCE = EFFECTS.register("silence",
+            () -> new CustomMobEffect(MobEffectCategory.HARMFUL, 0x4A235A));
+
+    public static final RegistryObject<MobEffect> SIREN_SONG = EFFECTS.register("siren_song",
+            () -> new CustomMobEffect(MobEffectCategory.HARMFUL, 0xFF85C0));
+
+    public static final RegistryObject<MobEffect> SPECTRAL_SIGHT = EFFECTS.register("spectral_sight",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0x76D7C4));
+
+    public static final RegistryObject<MobEffect> VOODOO_LINK = EFFECTS.register("voodoo_link",
+            () -> new CustomMobEffect(MobEffectCategory.HARMFUL, 0x641E16));
+
+    private ModEffects() {
+    }
+
+    public static void register(IEventBus modBus) {
+        EFFECTS.register(modBus);
+    }
+}

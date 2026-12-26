@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:leather_boots"
+    },
+    {
+      "item": "minecraft:ender_pearl"
+    },
+    {
+      "item": "witchery_expansion:floo_powder"
+    }
+  ],
+  "result": {
+    "item": "witchery_expansion:portkey"
+  }
+}

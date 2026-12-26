@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "SWS",
+    " S "
+  ],
+  "key": {
+    "M": {
+      "item": "witchery_expansion:spanish_moss"
+    },
+    "S": {
+      "item": "minecraft:string"
+    },
+    "W": {
+      "tag": "minecraft:wool"
+    }
+  },
+  "result": {
+    "item": "witchery_expansion:voodoo_poppet"
+  }
+}
