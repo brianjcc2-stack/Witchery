@@ -85,7 +85,7 @@ public final class ModBlocks {
     public static final RegistryObject<Block> BROOM_STAND = registerWithItem("broom_stand",
             () -> new ApothecaryStorageBlock(false, woodFurnitureProps()));
     public static final RegistryObject<Block> HERBALIST_DESK = registerWithItem("herbalist_desk",
-            () -> new ApothecaryStorageBlock(false, woodFurnitureProps()));
+            () -> new HerbalistDeskBlock(woodFurnitureProps()));
     public static final RegistryObject<Block> SPIRIT_CHIMES = registerWithItem("spirit_chimes",
             () -> new ApothecaryStorageBlock(true, woodFurnitureProps().sound(SoundType.AMETHYST)));
 
@@ -122,8 +122,7 @@ public final class ModBlocks {
                             APOTHECARY_JAR.get(),
                             POTION_SHELF.get(),
                             WITCH_RACK.get(),
-                            BROOM_STAND.get(),
-                            HERBALIST_DESK.get()).build(null));
+                            BROOM_STAND.get()).build(null));
 
     public static final RegistryObject<BlockEntityType<OwleryPerchBlockEntity>> OWLERY_PERCH_BE =
             BLOCK_ENTITIES.register("owlery_perch", () ->

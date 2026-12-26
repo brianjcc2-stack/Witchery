@@ -378,5 +378,7 @@ public final class ModEvents {
         WhiteWitchCommand.register(event.getDispatcher());
         DarkWitchCommand.register(event.getDispatcher());
         PetCommand.register(event.getDispatcher());
+        com.brianchirinos.witcheryexpansion.command.LegacyExpansionCommands.register(event.getDispatcher());
+        com.brianchirinos.witcheryexpansion.command.BabaYagaCommand.register(event.getDispatcher());
     }
 }

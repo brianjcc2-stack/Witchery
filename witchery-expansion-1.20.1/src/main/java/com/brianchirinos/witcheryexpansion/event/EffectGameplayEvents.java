@@ -114,8 +114,12 @@ public final class EffectGameplayEvents {
             long mantleExpire = victim.getPersistentData().getLong("WITCMantleExpire");
             if (mantleExpire > victim.level().getGameTime() && attacker != victim) {
                 String effId = victim.getPersistentData().getString("WITCMantleEffect");
-                MobEffect eff = ThrownCustomBrewEntity.resolveEffect(effId);
-                attacker.addEffect(new MobEffectInstance(eff, 160, 0));
+                if (effId.startsWith("action:") && victim.level() instanceof ServerLevel sl) {
+                    ThrownCustomBrewEntity.applyBrewAction(sl, effId.substring("action:".length()), attacker, victim, 160, 0);
+                } else {
+                    MobEffect eff = ThrownCustomBrewEntity.resolveEffect(effId);
+                    attacker.addEffect(new MobEffectInstance(eff, 160, 0));
+                }
             }
         }
 

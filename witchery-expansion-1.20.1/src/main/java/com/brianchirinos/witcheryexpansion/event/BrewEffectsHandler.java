@@ -9,20 +9,28 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.Bee;
+import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.entity.monster.Phantom;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingChangeTargetEvent;
 import net.minecraftforge.event.entity.living.LivingExperienceDropEvent;
+import net.minecraftforge.event.entity.living.LivingFallEvent;
+import net.minecraftforge.event.entity.living.LivingHealEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.living.MobEffectEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -120,6 +128,42 @@ public final class BrewEffectsHandler {
         if (sp.hasEffect(ModEffects.RESTFUL_MIND.get()) && sp.tickCount % 200 == 0) {
             sp.resetStat(Stats.CUSTOM.get(Stats.TIME_SINCE_REST));
         }
+
+        // Fast Swim: bubble trail
+        if (sp.hasEffect(ModEffects.FAST_SWIM.get()) && sp.isInWater() && sp.tickCount % 3 == 0) {
+            sl.sendParticles(ParticleTypes.BUBBLE, sp.getX(), sp.getY() + 0.5D, sp.getZ(), 3, 0.25D, 0.2D, 0.25D, 0.02D);
+        }
+
+        // Lead Weight: yank airborne entities downward
+        if (sp.hasEffect(ModEffects.LEAD_WEIGHT.get()) && !sp.onGround() && sp.getDeltaMovement().y > -0.6D) {
+            Vec3 v = sp.getDeltaMovement();
+            sp.setDeltaMovement(v.x * 0.85D, Math.min(v.y, -0.45D), v.z * 0.85D);
+            sp.hurtMarked = true;
+        }
+
+        // Prey Scent: attract nearby hostile mobs
+        if (sp.hasEffect(ModEffects.PREY_SCENT.get()) && sp.tickCount % 40 == 0) {
+            sl.sendParticles(ParticleTypes.NOTE, sp.getX(), sp.getY() + 1.8D, sp.getZ(), 3, 0.3D, 0.2D, 0.3D, 0.05D);
+            for (Mob mob : sl.getEntitiesOfClass(Mob.class, new AABB(sp.blockPosition()).inflate(18.0D))) {
+                if (mob.getTarget() == null && mob instanceof net.minecraft.world.entity.monster.Monster) {
+                    mob.setTarget(sp);
+                }
+            }
+        }
+
+        // Shadow Blink: crouch while looking at an entity within 12m to blink behind it
+        if (sp.hasEffect(ModEffects.SHADOW_BLINK.get()) && sp.isShiftKeyDown()
+                && sp.getPersistentData().getLong("WITCShadowBlinkCd") <= sl.getGameTime()) {
+            LivingEntity lookTarget = com.brianchirinos.witcheryexpansion.symbology.SymbologyRegistry.raycastLiving(sp, 12.0D);
+            if (lookTarget != null && lookTarget != sp) {
+                Vec3 behind = lookTarget.position().subtract(lookTarget.getLookAngle().multiply(1.5, 0, 1.5));
+                sl.sendParticles(ParticleTypes.LARGE_SMOKE, sp.getX(), sp.getY() + 1.0D, sp.getZ(), 18, 0.3D, 0.5D, 0.3D, 0.04D);
+                sp.teleportTo(behind.x, lookTarget.getY(), behind.z);
+                sl.sendParticles(ParticleTypes.LARGE_SMOKE, sp.getX(), sp.getY() + 1.0D, sp.getZ(), 18, 0.3D, 0.5D, 0.3D, 0.04D);
+                sl.playSound(null, sp.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.7F, 1.4F);
+                sp.getPersistentData().putLong("WITCShadowBlinkCd", sl.getGameTime() + 60L);
+            }
+        }
     }
 
     @SubscribeEvent
@@ -173,9 +217,48 @@ public final class BrewEffectsHandler {
 
     @SubscribeEvent
     public static void onLivingChangeTarget(LivingChangeTargetEvent event) {
-        if (event.getEntity() instanceof Phantom && event.getNewTarget() instanceof Player player) {
-            if (player.hasEffect(ModEffects.RESTFUL_MIND.get())) {
+        if (event.getNewTarget() instanceof Player player) {
+            if (event.getEntity() instanceof Phantom && player.hasEffect(ModEffects.RESTFUL_MIND.get())) {
                 event.setCanceled(true);
+            } else if (event.getEntity() instanceof EnderMan && player.hasEffect(ModEffects.ENDERMAN_TRUCE.get())) {
+                event.setCanceled(true);
+            } else if (event.getEntity() instanceof Bee && player.hasEffect(ModEffects.BEE_FRIEND.get())) {
+                event.setCanceled(true);
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onLivingFall(LivingFallEvent event) {
+        LivingEntity entity = event.getEntity();
+        if (entity.hasEffect(ModEffects.NO_FALL_CHIP.get()) && event.getDistance() < 10.0F) {
+            event.setCanceled(true);
+        }
+        if (entity.hasEffect(ModEffects.BOUNCY_WORLD.get()) && event.getDistance() > 1.5F) {
+            float bounce = Math.min(1.15F, 0.35F + event.getDistance() * 0.09F);
+            entity.setDeltaMovement(entity.getDeltaMovement().x, bounce, entity.getDeltaMovement().z);
+            entity.hurtMarked = true;
+            entity.level().playSound(null, entity.blockPosition(), SoundEvents.SLIME_JUMP, SoundSource.PLAYERS, 0.9F, 1.1F);
+            event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onLivingHeal(LivingHealEvent event) {
+        if (event.getEntity().hasEffect(ModEffects.CURSED_WOUND.get())) {
+            event.setAmount(event.getAmount() * 0.25F);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onEffectExpired(MobEffectEvent.Expired event) {
+        LivingEntity entity = event.getEntity();
+        if (entity.level().isClientSide || event.getEffectInstance() == null) return;
+        if (event.getEffectInstance().getEffect() == ModEffects.DELAYED_HEX.get()) {
+            entity.hurt(entity.level().damageSources().magic(), 9.0F);
+            entity.level().playSound(null, entity.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 0.85F, 1.3F);
+            if (entity.level() instanceof ServerLevel sl) {
+                sl.sendParticles(ParticleTypes.WITCH, entity.getX(), entity.getY() + 1.0D, entity.getZ(), 28, 0.5D, 0.6D, 0.5D, 0.1D);
             }
         }
     }
@@ -184,6 +267,18 @@ public final class BrewEffectsHandler {
     public static void onLivingHurt(LivingHurtEvent event) {
         LivingEntity victim = event.getEntity();
         if (victim.level().isClientSide) return;
+
+        // Mist Escape: when dropping low on health, turn into smoke briefly and escape
+        if (victim.hasEffect(ModEffects.MIST_ESCAPE.get()) && (victim.getHealth() - event.getAmount()) <= 8.0F) {
+            victim.removeEffect(ModEffects.MIST_ESCAPE.get());
+            victim.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 60, 0));
+            victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 1));
+            victim.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 60, 1));
+            event.setAmount(event.getAmount() * 0.25F);
+            if (victim.level() instanceof ServerLevel sl) {
+                sl.sendParticles(ParticleTypes.LARGE_SMOKE, victim.getX(), victim.getY() + 1.0D, victim.getZ(), 35, 0.5D, 0.7D, 0.5D, 0.05D);
+            }
+        }
 
         // Damage Echo: reflect the next incoming melee hit and consume effect
         if (victim.hasEffect(ModEffects.DAMAGE_ECHO.get())

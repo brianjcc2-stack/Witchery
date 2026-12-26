@@ -6,17 +6,15 @@ import com.brianchirinos.witcheryexpansion.codex.CodexEntry;
 import com.brianchirinos.witcheryexpansion.codex.CodexRegistry;
 import com.brianchirinos.witcheryexpansion.coven.CovenTask;
 import com.brianchirinos.witcheryexpansion.coven.CovenTaskManager;
-import com.brianchirinos.witcheryexpansion.coven.SevenWonder;
 import com.brianchirinos.witcheryexpansion.coven.SupremeWitchSavedData;
 import com.brianchirinos.witcheryexpansion.coven.WeeklyQuestEngine;
 import com.brianchirinos.witcheryexpansion.integration.WitcheryCompat;
+import com.brianchirinos.witcheryexpansion.network.BabaYagaAskPacket;
 import com.brianchirinos.witcheryexpansion.network.CovenActionPacket;
 import com.brianchirinos.witcheryexpansion.network.ModNetwork;
 import com.brianchirinos.witcheryexpansion.network.PathActionPacket;
 import com.brianchirinos.witcheryexpansion.network.UnlockSkillPacket;
-import com.brianchirinos.witcheryexpansion.path.AnimagusForm;
 import com.brianchirinos.witcheryexpansion.path.MajorPath;
-import com.brianchirinos.witcheryexpansion.progression.Affinity;
 import com.brianchirinos.witcheryexpansion.progression.MagicBranch;
 import com.brianchirinos.witcheryexpansion.progression.SkillNode;
 import com.brianchirinos.witcheryexpansion.progression.SkillRegistry;
@@ -25,47 +23,54 @@ import com.brianchirinos.witcheryexpansion.symbology.SymbologySpell;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 import java.util.List;
 
 /**
- * Master Coven Grimoire UI with 6 complete interactive tabs and descriptors for EVERY system:
- * 1. Resumen (Magic Level XP, Specialties, Active Path XP, Infusion, Familiar XP, Bonuses, 6 Affinities)
- * 2. Vocaciones (All 8 Witchcraft Vocations, Rank 1-10 XP bars, Specialist selection, Vocation descriptors & 32 nodes)
- * 3. Simbología (All 69 Mystic Branch spells across 4 schools with pagination & Mastery Grades I-V)
- * 4. Sendas (Full Explorer for all 6 Major Paths in 3 Axes + Levels 1-10 descriptors + Familiar/Soul sub-view)
- * 5. Códice (Paginated knowledge catalog with cultural/folklore tags)
- * 6. Aquelarre (Specialist Mastery Score, 7 Arcane Milestones, Coven Sisters 0/6, Tasks, Weekly Decree & Personal Aura)
+ * Simplified 4-tab Coven Grimoire UI:
+ * 1. Historia  — Calm overview framed as Baba Yaga's Chronicle (current chapter + next step + key stats)
+ * 2. Magia     — Sub-toggle between Vocaciones (branches & skills) and Sendas (major paths)
+ * 3. Grimorio  — Sub-toggle between Simbología (69 spells) and Códice (lore & unlocks), 6 roomy rows/page
+ * 4. Aquelarre — Clean contract, weekly decree, coven count, and actions
  */
 public class GrimoireScreen extends Screen {
     private enum Tab {
-        OVERVIEW,
-        BRANCHES,
-        SYMBOLOGY,
-        PATHS,
-        CODEX,
+        STORY,
+        MAGIC,
+        BOOK,
         COVEN
     }
 
-    private Tab activeTab = Tab.OVERVIEW;
+    private Tab activeTab = Tab.STORY;
+    private boolean showPathsSubtab = false;   // Inside MAGIC tab
+    private boolean showCodexSubtab = false;   // Inside BOOK tab
+
     private MagicBranch selectedBranch = MagicBranch.ALCHEMY;
     private SymbologySpell.School selectedSchool = SymbologySpell.School.CHARMS;
     private CodexEntry.Category selectedCategory = CodexEntry.Category.RITUAL;
 
-    // Paths explorer state: null = Familiar & Soul Subsystems view; non-null = one of the 6 Major Paths
     private MajorPath inspectedPath = null;
     private boolean pathInitializedFromPlayer = false;
-    private int pathLevelPage = 0; // 0 = Levels 1-5, 1 = Levels 6-10
+    private int pathLevelPage = 0;
 
     private int symbologyPage = 0;
     private int codexPage = 0;
 
+    private EditBox babaInput;
+    private static String lastBabaReply = "";
+
+    public static void setBabaYagaReply(String reply) {
+        lastBabaReply = reply == null ? "" : reply;
+    }
+
     private int left;
     private int top;
-    private static final int PANEL_W = 412;
-    private static final int PANEL_H = 244;
+    private static final int PANEL_W = 408;
+    private static final int PANEL_H = 236;
+    private static final int ROWS_PER_PAGE = 6;
 
     public GrimoireScreen() {
         super(Component.translatable("screen.witchery_expansion.grimoire"));
@@ -74,7 +79,7 @@ public class GrimoireScreen extends Screen {
     @Override
     protected void init() {
         this.left = (this.width - PANEL_W) / 2;
-        this.top = Math.max(24, (this.height - PANEL_H) / 2);
+        this.top = Math.max(26, (this.height - PANEL_H) / 2);
 
         if (!pathInitializedFromPlayer) {
             IPlayerMagicData d = getClientData();
@@ -98,40 +103,103 @@ public class GrimoireScreen extends Screen {
     protected void rebuildWidgets() {
         this.clearWidgets();
 
-        int tabW = 66;
-        int tabGap = 3;
-        int tabY = top - 21;
-        addTabBtn(0, tabW, tabGap, tabY, "screen.witchery_expansion.tab.overview", Tab.OVERVIEW);
-        addTabBtn(1, tabW, tabGap, tabY, "screen.witchery_expansion.tab.branches", Tab.BRANCHES);
-        addTabBtn(2, tabW, tabGap, tabY, "screen.witchery_expansion.tab.symbology", Tab.SYMBOLOGY);
-        addTabBtn(3, tabW, tabGap, tabY, "screen.witchery_expansion.tab.paths", Tab.PATHS);
-        addTabBtn(4, tabW, tabGap, tabY, "screen.witchery_expansion.tab.codex", Tab.CODEX);
-        addTabBtn(5, tabW, tabGap, tabY, "screen.witchery_expansion.tab.coven", Tab.COVEN);
+        int tabW = 99;
+        int tabGap = 4;
+        int tabY = top - 22;
+        addTabBtn(0, tabW, tabGap, tabY, Component.literal("Historia"), Tab.STORY);
+        addTabBtn(1, tabW, tabGap, tabY, Component.literal("Magia"), Tab.MAGIC);
+        addTabBtn(2, tabW, tabGap, tabY, Component.literal("Grimorio"), Tab.BOOK);
+        addTabBtn(3, tabW, tabGap, tabY, Component.literal("Aquelarre"), Tab.COVEN);
 
         IPlayerMagicData data = getClientData();
         if (data == null) return;
 
         switch (activeTab) {
-            case BRANCHES -> initBranchesWidgets(data);
-            case SYMBOLOGY -> initSymbologyWidgets();
-            case PATHS -> initPathsWidgets(data);
-            case CODEX -> initCodexWidgets(data);
-            case COVEN -> initCovenWidgets(data);
-            case OVERVIEW -> {
+            case STORY -> {
+                int inputW = PANEL_W - 118;
+                int inputY = top + PANEL_H - 42;
+                this.babaInput = new EditBox(this.font, left + 18, inputY, inputW, 18,
+                        Component.literal("Pregunta a Baba Yaga"));
+                this.babaInput.setMaxLength(160);
+                this.babaInput.setHint(Component.literal("Pregunta: vampiro, expelliarmus, que hago..."));
+                this.addRenderableWidget(this.babaInput);
+
+                this.addRenderableWidget(Button.builder(Component.literal("Consultar"), b -> submitBabaQuestion())
+                        .bounds(left + 18 + inputW + 6, inputY, 76, 18).build());
             }
+            case MAGIC -> {
+                Button vBtn = Button.builder(Component.literal("Vocaciones"), b -> {
+                    this.showPathsSubtab = false;
+                    this.rebuildWidgets();
+                }).bounds(left + 10, top + 8, 92, 17).build();
+                vBtn.active = showPathsSubtab;
+                addRenderableWidget(vBtn);
+
+                Button pBtn = Button.builder(Component.literal("Sendas del Alma"), b -> {
+                    this.showPathsSubtab = true;
+                    this.rebuildWidgets();
+                }).bounds(left + 106, top + 8, 100, 17).build();
+                pBtn.active = !showPathsSubtab;
+                addRenderableWidget(pBtn);
+
+                if (showPathsSubtab) {
+                    initPathsWidgets(data);
+                } else {
+                    initBranchesWidgets(data);
+                }
+            }
+            case BOOK -> {
+                Button sBtn = Button.builder(Component.literal("Simbología"), b -> {
+                    this.showCodexSubtab = false;
+                    this.rebuildWidgets();
+                }).bounds(left + 10, top + 8, 86, 17).build();
+                sBtn.active = showCodexSubtab;
+                addRenderableWidget(sBtn);
+
+                Button cBtn = Button.builder(Component.literal("Códice"), b -> {
+                    this.showCodexSubtab = true;
+                    this.rebuildWidgets();
+                }).bounds(left + 100, top + 8, 70, 17).build();
+                cBtn.active = !showCodexSubtab;
+                addRenderableWidget(cBtn);
+
+                if (showCodexSubtab) {
+                    initCodexWidgets();
+                } else {
+                    initSymbologyWidgets();
+                }
+            }
+            case COVEN -> initCovenWidgets(data);
         }
     }
 
-    private void addTabBtn(int idx, int tabW, int tabGap, int tabY, String key, Tab target) {
-        Button b = Button.builder(Component.translatable(key), btn -> switchTab(target))
-                .bounds(left + idx * (tabW + tabGap), tabY, tabW, 19).build();
+    private void submitBabaQuestion() {
+        String q = babaInput != null ? babaInput.getValue().trim() : "";
+        ModNetwork.CHANNEL.sendToServer(new BabaYagaAskPacket(q));
+        if (babaInput != null) {
+            babaInput.setValue("");
+        }
+    }
+
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (activeTab == Tab.STORY && babaInput != null && babaInput.isFocused() && (keyCode == 257 || keyCode == 335)) {
+            submitBabaQuestion();
+            return true;
+        }
+        return super.keyPressed(keyCode, scanCode, modifiers);
+    }
+
+    private void addTabBtn(int idx, int tabW, int tabGap, int tabY, Component label, Tab target) {
+        Button b = Button.builder(label, btn -> switchTab(target))
+                .bounds(left + idx * (tabW + tabGap), tabY, tabW, 20).build();
         b.active = (activeTab != target);
         addRenderableWidget(b);
     }
 
     private void initBranchesWidgets(IPlayerMagicData data) {
-        int bx = left + 8;
-        int by = top + 10;
+        int bx = left + 10;
+        int by = top + 34;
         for (MagicBranch branch : MagicBranch.values()) {
             MagicBranch current = branch;
             String prefix = branch == data.getPrimarySpecialty() ? "★ "
@@ -140,50 +208,48 @@ public class GrimoireScreen extends Screen {
             Button btn = Button.builder(label, b -> {
                 this.selectedBranch = current;
                 this.rebuildWidgets();
-            }).bounds(bx, by, 106, 18).build();
+            }).bounds(bx, by, 108, 18).build();
             btn.active = (branch != selectedBranch);
             addRenderableWidget(btn);
-            by += 20;
+            by += 21;
         }
 
-        // Specialist assignment buttons for the selected Vocation
-        Button primBtn = Button.builder(Component.translatable("screen.witchery_expansion.btn.set_primary"), b ->
+        Button primBtn = Button.builder(Component.literal("★ Principal"), b ->
                 ModNetwork.CHANNEL.sendToServer(new PathActionPacket(
                         PathActionPacket.ACTION_SET_PRIMARY_SPECIALTY, selectedBranch.ordinal())))
-                .bounds(left + PANEL_W - 148, top + 8, 74, 16).build();
+                .bounds(left + PANEL_W - 146, top + 8, 72, 17).build();
         primBtn.active = data.getPrimarySpecialty() != selectedBranch;
         addRenderableWidget(primBtn);
 
-        Button secBtn = Button.builder(Component.translatable("screen.witchery_expansion.btn.set_secondary"), b ->
+        Button secBtn = Button.builder(Component.literal("✦ Secund."), b ->
                 ModNetwork.CHANNEL.sendToServer(new PathActionPacket(
                         PathActionPacket.ACTION_SET_SECONDARY_SPECIALTY, selectedBranch.ordinal())))
-                .bounds(left + PANEL_W - 70, top + 8, 62, 16).build();
+                .bounds(left + PANEL_W - 70, top + 8, 60, 17).build();
         secBtn.active = data.getSecondarySpecialty() != selectedBranch && data.getPrimarySpecialty() != selectedBranch;
         addRenderableWidget(secBtn);
 
         List<SkillNode> nodes = SkillRegistry.byBranch(selectedBranch);
-        int nx = left + 122;
-        int ny = top + 72;
+        int nx = left + 128;
+        int ny = top + 84;
         for (SkillNode node : nodes) {
             boolean unlocked = data.hasSkill(node.id());
             boolean canUnlock = data.canUnlockSkill(node.id());
-            String tierBadge = "[T" + node.tier() + "] ";
             String icon = unlocked ? "✔ " : (canUnlock ? "+ " : "🔒 ");
-            Component btnText = Component.literal(icon + tierBadge)
+            Component btnText = Component.literal(icon + "[T" + node.tier() + "] ")
                     .append(Component.translatable(node.getTranslationKey()))
                     .append(Component.literal(" (" + node.cost() + "p)"));
             Button nodeBtn = Button.builder(btnText, b ->
                     ModNetwork.CHANNEL.sendToServer(new UnlockSkillPacket(node.id())))
-                    .bounds(nx, ny, 280, 18).build();
+                    .bounds(nx, ny, 270, 18).build();
             nodeBtn.active = canUnlock;
             addRenderableWidget(nodeBtn);
-            ny += 41;
+            ny += 36;
         }
     }
 
     private void initSymbologyWidgets() {
-        int x = left + 8;
-        int y = top + 8;
+        int x = left + 10;
+        int y = top + 32;
         int btnW = 84;
         for (SymbologySpell.School school : SymbologySpell.School.values()) {
             SymbologySpell.School cur = school;
@@ -199,116 +265,18 @@ public class GrimoireScreen extends Screen {
 
         List<SymbologySpell> spells = SymbologyRegistry.all().stream()
                 .filter(s -> s.school() == selectedSchool).toList();
-        int maxPage = Math.max(0, (spells.size() - 1) / 8);
-
-        Button prev = Button.builder(Component.literal("◀"), b -> {
-            if (symbologyPage > 0) {
-                symbologyPage--;
-                rebuildWidgets();
-            }
-        }).bounds(left + PANEL_W - 50, y, 20, 17).build();
-        prev.active = symbologyPage > 0;
-        addRenderableWidget(prev);
-
-        Button next = Button.builder(Component.literal("▶"), b -> {
-            if (symbologyPage < maxPage) {
-                symbologyPage++;
-                rebuildWidgets();
-            }
-        }).bounds(left + PANEL_W - 27, y, 20, 17).build();
-        next.active = symbologyPage < maxPage;
-        addRenderableWidget(next);
+        int maxPage = Math.max(0, (spells.size() - 1) / ROWS_PER_PAGE);
+        addPagerButtons(y, maxPage, symbologyPage, () -> {
+            if (symbologyPage > 0) symbologyPage--;
+        }, () -> {
+            if (symbologyPage < maxPage) symbologyPage++;
+        });
     }
 
-    private void initPathsWidgets(IPlayerMagicData data) {
-        // Top selector: 6 Major Paths + Familiar/Soul view
-        int sx = left + 6;
-        int sy = top + 7;
-        int sw = 55;
-        for (MajorPath mp : MajorPath.selectablePaths()) {
-            MajorPath cur = mp;
-            String mark = data.getMajorPath() == mp ? "●" : "";
-            Component lbl = Component.literal(mark).append(Component.translatable("path.witchery_expansion.short." + mp.getId()));
-            Button b = Button.builder(lbl, btn -> {
-                this.inspectedPath = cur;
-                this.rebuildWidgets();
-            }).bounds(sx, sy, sw, 16).build();
-            b.active = (this.inspectedPath != cur);
-            addRenderableWidget(b);
-            sx += sw + 2;
-        }
-
-        Button subBtn = Button.builder(Component.translatable("screen.witchery_expansion.btn.subsystems"), btn -> {
-            this.inspectedPath = null;
-            this.rebuildWidgets();
-        }).bounds(sx, sy, 56, 16).build();
-        subBtn.active = (this.inspectedPath != null);
-        addRenderableWidget(subBtn);
-
-        if (inspectedPath != null) {
-            // Level page toggle (Nvl 1-5 vs Nvl 6-10)
-            Button p1 = Button.builder(Component.literal("Nvl 1-5"), b -> {
-                this.pathLevelPage = 0;
-                this.rebuildWidgets();
-            }).bounds(left + PANEL_W - 110, top + 92, 48, 15).build();
-            p1.active = (pathLevelPage != 0);
-            addRenderableWidget(p1);
-
-            Button p2 = Button.builder(Component.literal("Nvl 6-10"), b -> {
-                this.pathLevelPage = 1;
-                this.rebuildWidgets();
-            }).bounds(left + PANEL_W - 58, top + 92, 50, 15).build();
-            p2.active = (pathLevelPage != 1);
-            addRenderableWidget(p2);
-
-            if (inspectedPath == MajorPath.ANIMAGUS
-                    && ((data.getMajorPath() == MajorPath.ANIMAGUS && data.getMajorPathLevel() >= 9)
-                    || (Minecraft.getInstance().player != null && Minecraft.getInstance().player.isCreative()))) {
-                addRenderableWidget(Button.builder(Component.translatable("screen.witchery_expansion.btn.cycle_animal"), b ->
-                        ModNetwork.CHANNEL.sendToServer(new PathActionPacket(PathActionPacket.ACTION_CYCLE_ANIMAGUS_FORM)))
-                        .bounds(left + PANEL_W - 196, top + 92, 82, 15).build());
-            }
-        }
-
-        // Bottom action bar
-        int btnY = top + PANEL_H - 25;
-        addRenderableWidget(Button.builder(Component.translatable("screen.witchery_expansion.btn.morph"), b -> {
-            ModNetwork.CHANNEL.sendToServer(new PathActionPacket(PathActionPacket.ACTION_TOGGLE_MORPH));
-            this.onClose();
-        }).bounds(left + 8, btnY, 78, 18).build());
-
-        Button actBtn = Button.builder(Component.translatable("screen.witchery_expansion.btn.path_ability"), b -> {
-            ModNetwork.CHANNEL.sendToServer(new PathActionPacket(PathActionPacket.ACTION_PATH_ACTIVE_ABILITY));
-            this.onClose();
-        }).bounds(left + 90, btnY, 78, 18).build();
-        actBtn.active = data.getMajorPath() != MajorPath.NONE;
-        addRenderableWidget(actBtn);
-
-        Button packBtn = Button.builder(Component.translatable("screen.witchery_expansion.btn.path_pack"), b -> {
-            ModNetwork.CHANNEL.sendToServer(new PathActionPacket(PathActionPacket.ACTION_PATH_SUMMON_ALLIES));
-            this.onClose();
-        }).bounds(left + 172, btnY, 82, 18).build();
-        packBtn.active = data.getMajorPath() != MajorPath.NONE;
-        addRenderableWidget(packBtn);
-
-        Button vaultBtn = Button.builder(Component.translatable("screen.witchery_expansion.btn.void_vault"), b ->
-                ModNetwork.CHANNEL.sendToServer(new PathActionPacket(PathActionPacket.ACTION_OPEN_VOID_VAULT)))
-                .bounds(left + 258, btnY, 72, 18).build();
-        vaultBtn.active = data.getEffectiveSpiritLevel() >= 8
-                || (Minecraft.getInstance().player != null && Minecraft.getInstance().player.isCreative());
-        addRenderableWidget(vaultBtn);
-
-        Button petBtn = Button.builder(Component.translatable("screen.witchery_expansion.btn.familiar_pocket"), b ->
-                ModNetwork.CHANNEL.sendToServer(new PathActionPacket(PathActionPacket.ACTION_TOGGLE_FAMILIAR_POCKET)))
-                .bounds(left + 334, btnY, 70, 18).build();
-        petBtn.active = !data.getFamiliarType().isEmpty();
-        addRenderableWidget(petBtn);
-    }
-
-    private void initCodexWidgets(IPlayerMagicData data) {
-        int x = left + 8;
-        int y = top + 8;
-        int btnW = 66;
+    private void initCodexWidgets() {
+        int x = left + 10;
+        int y = top + 32;
+        int btnW = 55;
         for (CodexEntry.Category cat : CodexEntry.Category.values()) {
             CodexEntry.Category current = cat;
             Component label = Component.translatable("codex_cat.witchery_expansion." + cat.name().toLowerCase());
@@ -319,53 +287,123 @@ public class GrimoireScreen extends Screen {
             }).bounds(x, y, btnW, 17).build();
             btn.active = (cat != selectedCategory);
             addRenderableWidget(btn);
-            x += btnW + 3;
+            x += btnW + 2;
         }
 
         List<CodexEntry> list = CodexRegistry.all().stream()
                 .filter(e -> e.category() == selectedCategory).toList();
-        int maxPage = Math.max(0, (list.size() - 1) / 8);
+        int maxPage = Math.max(0, (list.size() - 1) / ROWS_PER_PAGE);
+        addPagerButtons(y, maxPage, codexPage, () -> {
+            if (codexPage > 0) codexPage--;
+        }, () -> {
+            if (codexPage < maxPage) codexPage++;
+        });
+    }
 
+    private void addPagerButtons(int y, int maxPage, int currentPage, Runnable onPrev, Runnable onNext) {
         Button prev = Button.builder(Component.literal("◀"), b -> {
-            if (codexPage > 0) {
-                codexPage--;
-                rebuildWidgets();
-            }
-        }).bounds(left + PANEL_W - 50, y, 20, 17).build();
-        prev.active = codexPage > 0;
+            onPrev.run();
+            rebuildWidgets();
+        }).bounds(left + PANEL_W - 52, y, 20, 17).build();
+        prev.active = currentPage > 0;
         addRenderableWidget(prev);
 
         Button next = Button.builder(Component.literal("▶"), b -> {
-            if (codexPage < maxPage) {
-                codexPage++;
-                rebuildWidgets();
-            }
-        }).bounds(left + PANEL_W - 27, y, 20, 17).build();
-        next.active = codexPage < maxPage;
+            onNext.run();
+            rebuildWidgets();
+        }).bounds(left + PANEL_W - 29, y, 20, 17).build();
+        next.active = currentPage < maxPage;
         addRenderableWidget(next);
     }
 
+    private void initPathsWidgets(IPlayerMagicData data) {
+        int sx = left + 10;
+        int sy = top + 31;
+        int sw = 62;
+        for (MajorPath mp : MajorPath.selectablePaths()) {
+            MajorPath cur = mp;
+            String mark = data.getMajorPath() == mp ? "● " : "";
+            Component lbl = Component.literal(mark).append(Component.translatable("path.witchery_expansion.short." + mp.getId()));
+            Button b = Button.builder(lbl, btn -> {
+                this.inspectedPath = cur;
+                this.rebuildWidgets();
+            }).bounds(sx, sy, sw, 17).build();
+            b.active = (this.inspectedPath != cur);
+            addRenderableWidget(b);
+            sx += sw + 3;
+        }
+
+        if (inspectedPath != null) {
+            Button p1 = Button.builder(Component.literal("Nvl 1-5"), b -> {
+                this.pathLevelPage = 0;
+                this.rebuildWidgets();
+            }).bounds(left + PANEL_W - 110, top + 96, 48, 15).build();
+            p1.active = (pathLevelPage != 0);
+            addRenderableWidget(p1);
+
+            Button p2 = Button.builder(Component.literal("Nvl 6-10"), b -> {
+                this.pathLevelPage = 1;
+                this.rebuildWidgets();
+            }).bounds(left + PANEL_W - 58, top + 96, 48, 15).build();
+            p2.active = (pathLevelPage != 1);
+            addRenderableWidget(p2);
+        }
+
+        int btnY = top + PANEL_H - 27;
+        addRenderableWidget(Button.builder(Component.literal("Metamorf."), b -> {
+            ModNetwork.CHANNEL.sendToServer(new PathActionPacket(PathActionPacket.ACTION_TOGGLE_MORPH));
+            this.onClose();
+        }).bounds(left + 10, btnY, 76, 18).build());
+
+        Button actBtn = Button.builder(Component.literal("Habilidad"), b -> {
+            ModNetwork.CHANNEL.sendToServer(new PathActionPacket(PathActionPacket.ACTION_PATH_ACTIVE_ABILITY));
+            this.onClose();
+        }).bounds(left + 90, btnY, 74, 18).build();
+        actBtn.active = data.getMajorPath() != MajorPath.NONE;
+        addRenderableWidget(actBtn);
+
+        Button packBtn = Button.builder(Component.literal("Aliados"), b -> {
+            ModNetwork.CHANNEL.sendToServer(new PathActionPacket(PathActionPacket.ACTION_PATH_SUMMON_ALLIES));
+            this.onClose();
+        }).bounds(left + 168, btnY, 68, 18).build();
+        packBtn.active = data.getMajorPath() != MajorPath.NONE;
+        addRenderableWidget(packBtn);
+
+        Button vaultBtn = Button.builder(Component.literal("Bóveda"), b ->
+                ModNetwork.CHANNEL.sendToServer(new PathActionPacket(PathActionPacket.ACTION_OPEN_VOID_VAULT)))
+                .bounds(left + 240, btnY, 72, 18).build();
+        vaultBtn.active = data.getEffectiveSpiritLevel() >= 8
+                || (Minecraft.getInstance().player != null && Minecraft.getInstance().player.isCreative());
+        addRenderableWidget(vaultBtn);
+
+        Button petBtn = Button.builder(Component.literal("Familiar"), b ->
+                ModNetwork.CHANNEL.sendToServer(new PathActionPacket(PathActionPacket.ACTION_TOGGLE_FAMILIAR_POCKET)))
+                .bounds(left + 316, btnY, 82, 18).build();
+        petBtn.active = !data.getFamiliarType().isEmpty();
+        addRenderableWidget(petBtn);
+    }
+
     private void initCovenWidgets(IPlayerMagicData data) {
-        int btnY = top + PANEL_H - 25;
-        addRenderableWidget(Button.builder(Component.translatable("screen.witchery_expansion.btn.new_task"), b ->
+        int btnY = top + PANEL_H - 27;
+        addRenderableWidget(Button.builder(Component.literal("Pedir Tarea"), b ->
                 ModNetwork.CHANNEL.sendToServer(new CovenActionPacket(CovenActionPacket.ACTION_REQUEST_TASK)))
-                .bounds(left + 8, btnY, 76, 18).build());
+                .bounds(left + 10, btnY, 78, 18).build());
 
-        addRenderableWidget(Button.builder(Component.translatable("screen.witchery_expansion.btn.deliver_task"), b ->
+        addRenderableWidget(Button.builder(Component.literal("Entregar"), b ->
                 ModNetwork.CHANNEL.sendToServer(new CovenActionPacket(CovenActionPacket.ACTION_DELIVER_TASK)))
-                .bounds(left + 88, btnY, 88, 18).build());
+                .bounds(left + 92, btnY, 72, 18).build());
 
-        addRenderableWidget(Button.builder(Component.translatable("screen.witchery_expansion.btn.weekly"), b ->
+        addRenderableWidget(Button.builder(Component.literal("Semanal"), b ->
                 ModNetwork.CHANNEL.sendToServer(new CovenActionPacket(CovenActionPacket.ACTION_SHOW_WEEKLY)))
-                .bounds(left + 180, btnY, 76, 18).build());
+                .bounds(left + 168, btnY, 68, 18).build());
 
-        addRenderableWidget(Button.builder(Component.translatable("screen.witchery_expansion.btn.advisor"), b ->
+        addRenderableWidget(Button.builder(Component.literal("Consejero"), b ->
                 ModNetwork.CHANNEL.sendToServer(new CovenActionPacket(CovenActionPacket.ACTION_ADVISOR)))
-                .bounds(left + 260, btnY, 66, 18).build());
+                .bounds(left + 240, btnY, 76, 18).build());
 
-        Button auraBtn = Button.builder(Component.literal("Aura: " + (data.isAuraEnabled() ? "SÍ" : "NO")), b -> {
-            ModNetwork.CHANNEL.sendToServer(new PathActionPacket(PathActionPacket.ACTION_TOGGLE_AURA));
-        }).bounds(left + 330, btnY, 74, 18).build();
+        Button auraBtn = Button.builder(Component.literal("Aura: " + (data.isAuraEnabled() ? "SÍ" : "NO")), b ->
+                ModNetwork.CHANNEL.sendToServer(new PathActionPacket(PathActionPacket.ACTION_TOGGLE_AURA)))
+                .bounds(left + 320, btnY, 78, 18).build();
         auraBtn.active = data.isGrandMasterSpecialist()
                 || (Minecraft.getInstance().player != null && Minecraft.getInstance().player.isCreative());
         addRenderableWidget(auraBtn);
@@ -380,11 +418,21 @@ public class GrimoireScreen extends Screen {
         IPlayerMagicData data = getClientData();
         if (data != null) {
             switch (activeTab) {
-                case OVERVIEW -> renderOverview(graphics, data);
-                case BRANCHES -> renderBranches(graphics, data);
-                case SYMBOLOGY -> renderSymbology(graphics, data);
-                case PATHS -> renderPaths(graphics, data);
-                case CODEX -> renderCodex(graphics, data);
+                case STORY -> renderStory(graphics, data);
+                case MAGIC -> {
+                    if (showPathsSubtab) {
+                        renderPaths(graphics, data);
+                    } else {
+                        renderBranches(graphics, data);
+                    }
+                }
+                case BOOK -> {
+                    if (showCodexSubtab) {
+                        renderCodex(graphics, data);
+                    } else {
+                        renderSymbology(graphics, data);
+                    }
+                }
                 case COVEN -> renderCoven(graphics, data);
             }
         }
@@ -392,309 +440,219 @@ public class GrimoireScreen extends Screen {
         super.render(graphics, mouseX, mouseY, partialTick);
     }
 
-    private void renderOverview(GuiGraphics g, IPlayerMagicData data) {
-        int x = left + 14;
-        int y = top + 12;
+    private void renderStory(GuiGraphics g, IPlayerMagicData data) {
+        int x = left + 18;
+        int y = top + 18;
+        int cardW = PANEL_W - 36;
 
-        g.drawString(font, Component.translatable("screen.witchery_expansion.title_overview"), x, y, 0xE8D5FF);
-        y += 14;
+        // Clean Header
+        g.drawString(font, "Grimorio de la Bruja", x, y, 0xE8D5FF);
+        g.drawString(font, "Nivel " + data.getMagicLevel() + "  ·  Puntos: " + data.getSkillPoints(),
+                left + PANEL_W - 140, y, 0xFFD166);
+        y += 18;
 
-        g.drawString(font, "Nivel Brujería: " + data.getMagicLevel()
-                + "  |  Puntos Talento: " + data.getSkillPoints()
-                + "  |  Notoriedad: " + data.getNotoriety() + "/100", x, y, 0xFFD166);
-        y += 12;
-
-        int barW = PANEL_W - 28;
+        // XP bar
         float xpRatio = data.getXpForNextLevel() > 0 ? Math.min(1f, data.getXp() / data.getXpForNextLevel()) : 0f;
-        g.drawString(font, String.format("XP General: %.0f / %.0f   |   Energía Infusión: %.0f / %.0f [%s]",
+        g.fill(x, y, x + cardW, y + 6, 0xFF2D2638);
+        g.fill(x, y, x + Math.round(cardW * xpRatio), y + 6, 0xFFC77DFF);
+        y += 10;
+        g.drawString(font, String.format("XP: %.0f / %.0f   |   Infusión: %s (%.0f/%.0f)",
                 data.getXp(), data.getXpForNextLevel(),
-                data.getInfusionEnergy(), data.getMaxInfusionEnergy(),
-                localizeInfusion(data.getInfusionType())), x, y, 0xC77DFF);
-        y += 10;
-        g.fill(x, y, x + barW, y + 5, 0xFF2D2638);
-        g.fill(x, y, x + Math.round(barW * xpRatio), y + 5, 0xFFC77DFF);
-        y += 10;
+                localizeInfusion(data.getInfusionType()),
+                data.getInfusionEnergy(), data.getMaxInfusionEnergy()), x, y, 0xC8B8E0);
+        y += 22;
 
+        // Story Chapter Card — Crónicas de Baba Yaga (displays live reply when player asks her!)
+        String[] chapter = computeStoryChapter(data);
+        g.fill(x - 4, y - 4, x + cardW + 4, y + 60, 0x88241A32);
+        g.renderOutline(x - 4, y - 4, cardW + 8, 64, 0xFF6B4C93);
+        g.drawString(font, "✦ " + (lastBabaReply.isEmpty() ? chapter[0] : "Respuesta de Baba Yaga"), x + 4, y + 2, 0xFFD166);
+        String body = lastBabaReply.isEmpty() ? chapter[1] : lastBabaReply;
+        g.drawWordWrap(font, Component.literal(body), x + 4, y + 15, cardW - 8, 0xEFE6FA);
+        if (lastBabaReply.isEmpty()) {
+            g.drawString(font, "Siguiente: " + chapter[2], x + 4, y + 45, 0x80ED99);
+        }
+        y += 72;
+
+        // Clean 3-row Identity Summary
         String prim = data.getPrimarySpecialty() != null
                 ? Component.translatable(data.getPrimarySpecialty().getTranslationKey()).getString()
                 + " (R" + data.getBranchRank(data.getPrimarySpecialty()) + ")"
-                : "Sin elegir";
-        String sec = data.getSecondarySpecialty() != null
-                ? Component.translatable(data.getSecondarySpecialty().getTranslationKey()).getString()
-                + " (R" + data.getBranchRank(data.getSecondarySpecialty()) + ")"
-                : "Sin elegir";
-        g.drawString(font, "★ Especialidad: " + prim + "   |   ✦ Secundaria: " + sec, x, y, 0xFFEA00);
-        y += 12;
-
+                : "Sin elegir (pestaña Magia)";
         String pathTxt = Component.translatable(data.getMajorPath().getTranslationKey()).getString()
-                + (data.getMajorPath() != MajorPath.NONE
-                ? " Nvl " + data.getMajorPathLevel() + "/10 (" + Math.round(data.getPathXp()) + "/" + Math.round(data.getPathXpForNextLevel()) + " XP)"
-                : "");
+                + (data.getMajorPath() != MajorPath.NONE ? " Nvl " + data.getMajorPathLevel() + "/10" : "");
         String famTxt = data.getFamiliarType().isEmpty()
-                ? "Ninguno"
+                ? "Sin vincular"
                 : localizeFamiliar(data.getFamiliarType()) + " Nvl " + data.getFamiliarLevel() + "/10";
-        g.drawString(font, "Senda: " + pathTxt + "  |  Familiar: " + famTxt, x, y, 0x80ED99);
-        y += 13;
 
-        g.drawString(font, String.format("Altar: -%.0f%%  |  Brebajes: +%.0f%%  |  Rituales: +%.0f%%  |  Maldic.: +%.0f%%  |  Fam.: +%.0f%%",
-                data.getAltarCostReduction() * 100f, data.getBrewPowerBonus() * 100f,
-                data.getRitualStabilityBonus() * 100f, data.getCursePenetrationBonus() * 100f,
-                data.getFamiliarSynergyBonus() * 100f), x, y, 0x64DFDF);
-        y += 15;
+        g.drawString(font, "Especialidad:  " + prim + "   ·   Senda: " + pathTxt, x, y, 0xFFEA00);
+        y += 14;
+        g.drawString(font, "Familiar:      " + famTxt + "   ·   Horrocrux: " + (data.hasHorrocrux() ? "Activo" : "No"), x, y, 0x95D5B2);
 
-        g.drawString(font, "Afinidades Elementales (revelan tu espíritu Animago inicial):", x, y, 0xFFFFFF);
-        y += 12;
+        // Minimal Footer
+        int footY = top + PANEL_H - 17;
+        String status = WitcheryCompat.isWitcheryLoaded() ? "Witchery conectado" : "Modo independiente";
+        g.drawString(font, status + "  ·  También puedes usar /baba <pregunta> en chat", x, footY, 0x8F85A3);
+    }
 
-        int col = 0;
-        for (Affinity aff : Affinity.values()) {
-            int ax = x + (col % 3) * 130;
-            int ay = y + (col / 3) * 24;
-            float val = data.getAffinity(aff);
-            g.drawString(font, Component.translatable(aff.getTranslationKey()).getString()
-                    + String.format(" %.0f", val), ax, ay, aff.getColor());
-            g.fill(ax, ay + 10, ax + 114, ay + 14, 0xFF2D2638);
-            g.fill(ax, ay + 10, ax + Math.round(114 * Math.min(1f, val / 100f)), ay + 14, aff.getColor());
-            col++;
+    private static String[] computeStoryChapter(IPlayerMagicData data) {
+        if (data.getMagicLevel() < 3 && data.getPrimarySpecialty() == null) {
+            return new String[]{
+                    "Capítulo I — El Despertar del Caldero",
+                    "Baba Yaga percibe la chispa en ti. Antes de entrar al Aquelarre, debes elegir tu arte.",
+                    "Abre 'Magia' y elige tu Especialidad principal."
+            };
         }
-
-        int footY = top + PANEL_H - 15;
-        String witcheryStatus = WitcheryCompat.isWitcheryLoaded()
-                ? "Witchery Fork: CONECTADO"
-                : "Witchery Fork: modo independiente";
-        g.drawString(font, witcheryStatus + "  |  Horrocrux: " + (data.hasHorrocrux() ? "ANCLADO" : "No")
-                + "  |  Tecla 'V': Metamorfosis", x, footY,
-                WitcheryCompat.isWitcheryLoaded() ? 0x6BFF8E : 0xFFB703);
+        if (data.getMajorPath() == MajorPath.NONE) {
+            return new String[]{
+                    "Capítulo II — La Encrucijada del Alma",
+                    "Las tres lunas reclaman tu sangre o tu espíritu. Toda bruja debe jurar una Senda.",
+                    "Elige o despierta una Senda Mayor mediante un ritual."
+            };
+        }
+        if (data.getRecruitedCovenCount() < 2) {
+            return new String[]{
+                    "Capítulo III — El Llamado del Aquelarre",
+                    "Ninguna bruja sobrevive sola a la Inquisición. Reúne hermanas bajo tu círculo.",
+                    "Usa el Faro del Sabbat o pide una tarea en 'Aquelarre'."
+            };
+        }
+        if (data.getCompletedWonders().size() < 4) {
+            return new String[]{
+                    "Capítulo IV — Espejos, Sueños y Reliquias",
+                    "Los Santuarios de los Sueños y el Horrocrux guardan los secretos antiguos.",
+                    "Completa Hitos Arcanos y explora los rituales."
+            };
+        }
+        return new String[]{
+                "Capítulo V — Leyenda del Bosque Viejo",
+                "Tu nombre resuena en el velo entre mundos. Baba Yaga te reconoce como igual.",
+                "Domina tus hechizos de Simbología y lidera tu Aquelarre."
+        };
     }
 
     private void renderBranches(GuiGraphics g, IPlayerMagicData data) {
-        int rx = left + 122;
-        int ry = top + 10;
+        int rx = left + 128;
+        int ry = top + 34;
 
         int rank = data.getBranchRank(selectedBranch);
         int bxp = data.getBranchXp(selectedBranch);
         int nextXp = data.getBranchXpForNextRank(selectedBranch);
-        String rankTitle = Component.translatable(data.getBranchRankTitleKey(selectedBranch)).getString();
 
         g.drawString(font, Component.translatable(selectedBranch.getTranslationKey()).getString()
-                + " — " + rankTitle + " (" + rank + "/10)", rx, ry, selectedBranch.getColor());
+                + "  —  Rango " + rank + "/10", rx, ry, selectedBranch.getColor());
         ry += 13;
 
-        g.drawString(font, "XP Vocación: " + bxp + " / " + nextXp + "   |   Puntos: " + data.getSkillPoints(),
-                rx, ry, 0xFFD166);
         float ratio = nextXp > 0 ? Math.min(1f, (float) bxp / nextXp) : 1f;
-        g.fill(rx, ry + 10, rx + 278, ry + 14, 0xFF2D2638);
-        g.fill(rx, ry + 10, rx + Math.round(278 * ratio), ry + 14, selectedBranch.getColor());
-        ry += 17;
-
-        // Vocation full descriptor & passive XP scaling summary
-        g.drawString(font, Component.translatable(selectedBranch.getDescriptionKey()), rx, ry, 0xE2D9F3);
+        g.fill(rx, ry, rx + 266, ry + 5, 0xFF2D2638);
+        g.fill(rx, ry, rx + Math.round(266 * ratio), ry + 5, selectedBranch.getColor());
         ry += 10;
-        g.drawString(font, Component.translatable(selectedBranch.getPassiveBonusKey()), rx, ry, 0x80ED99);
+        g.drawString(font, Component.translatable(selectedBranch.getDescriptionKey()), rx, ry, 0xD8CCF0);
 
         List<SkillNode> nodes = SkillRegistry.byBranch(selectedBranch);
-        int ny = top + 92;
+        int ny = top + 104;
         for (SkillNode node : nodes) {
-            g.drawString(font, Component.translatable(node.getDescriptionKey()), rx + 4, ny, 0xC4B5D9);
-            ny += 41;
-        }
-    }
-
-    private void renderSymbology(GuiGraphics g, IPlayerMagicData data) {
-        int x = left + 12;
-        int y = top + 30;
-        List<SymbologySpell> spells = SymbologyRegistry.all().stream()
-                .filter(s -> s.school() == selectedSchool)
-                .toList();
-        int start = symbologyPage * 8;
-        int end = Math.min(spells.size(), start + 8);
-
-        for (int i = start; i < end; i++) {
-            SymbologySpell sp = spells.get(i);
-            int grade = data.getSpellMasteryGrade(sp.id());
-            int casts = data.getSpellCasts(sp.id());
-            boolean locked = !sp.requiredSkillId().isEmpty() && !data.hasSkill(sp.requiredSkillId());
-            int color = locked ? 0x8F859E : sp.school().rgb;
-            String head = (locked ? "🔒 " : "✦ ") + sp.displayName() + " [" + sp.prettyStrokes() + "] — Grado "
-                    + SymbologyRegistry.toRoman(grade)
-                    + " (" + casts + " usos, " + Math.round(sp.energyCost()) + "⚡)";
-            g.drawString(font, head, x, y, color);
-            g.drawString(font, sp.summary(), x + 10, y + 9, 0xB8B8C8);
-            y += 25;
+            g.drawString(font, Component.translatable(node.getDescriptionKey()), rx + 4, ny, 0xB8A9CE);
+            ny += 36;
         }
     }
 
     private void renderPaths(GuiGraphics g, IPlayerMagicData data) {
-        int x = left + 10;
-        int y = top + 27;
-
-        if (inspectedPath == null) {
-            renderSecondarySubsystemsView(g, data, x, y);
-            return;
-        }
-
-        MajorPath p = inspectedPath;
+        int x = left + 12;
+        int y = top + 54;
+        MajorPath p = inspectedPath != null ? inspectedPath : MajorPath.ANIMAGUS;
         boolean isActive = data.getMajorPath() == p;
-        MajorPath opp = p.getOpposite();
 
-        g.fill(x - 2, y - 2, left + PANEL_W - 8, y + 60, 0x88221A2E);
-        String statusBadge = isActive
-                ? " [ACTIVA — Nivel " + data.getMajorPathLevel() + "/10]"
-                : " [Vista de Senda]";
-        g.drawString(font, Component.translatable(p.getTranslationKey()).getString() + statusBadge,
-                x + 3, y + 2, p.getColor());
+        g.fill(x - 2, y - 2, left + PANEL_W - 10, y + 36, 0x88221A2E);
+        String badge = isActive ? " [ACTIVA Nvl " + data.getMajorPathLevel() + "/10]" : "";
+        g.drawString(font, Component.translatable(p.getTranslationKey()).getString() + badge,
+                x + 4, y + 3, p.getColor());
+        g.drawString(font, Component.translatable(p.getSummaryKey()), x + 4, y + 17, 0xEFE6FA);
 
-        String axisInfo = Component.translatable(p.getAxisTranslationKey()).getString()
-                + "  |  Opuesto: " + Component.translatable(opp.getTranslationKey()).getString();
-        g.drawString(font, axisInfo, x + 3, y + 13, 0xCFC2E8);
-
-        g.drawString(font, Component.translatable(p.getSummaryKey()), x + 3, y + 24, 0xFFFFFF);
-        g.drawString(font, Component.translatable(p.getInitiationKey()), x + 3, y + 35, 0x90E0EF);
-
-        if (isActive) {
-            float next = data.getPathXpForNextLevel();
-            float ratio = next > 0 ? Math.min(1f, data.getPathXp() / next) : 1f;
-            String extra = p == MajorPath.ANIMAGUS
-                    ? " | Espíritu: " + Component.translatable(data.getAnimagusForm().getTranslationKey()).getString()
-                    : (p == MajorPath.VAMPIRE ? " | Sangre: " + data.getBloodPool() + "/500" : "");
-            g.drawString(font, String.format("XP Senda: %.0f / %.0f%s", data.getPathXp(), next, extra),
-                    x + 3, y + 46, 0xFFD166);
-            g.fill(x + 210, y + 48, left + PANEL_W - 14, y + 53, 0xFF2D2638);
-            g.fill(x + 210, y + 48, x + 210 + Math.round((PANEL_W - 234) * ratio), y + 53, p.getColor());
-        } else {
-            g.drawString(font, Component.translatable(p.getXpSourceKey()), x + 3, y + 46, 0xFFD166);
-        }
-
-        // Levels 1-10 progression descriptor list (5 levels per page so every line is spacious & clear!)
-        y += 66;
-        g.drawString(font, "Progresión por Nivel (" + (pathLevelPage == 0 ? "Niveles 1–5" : "Niveles 6–10") + "):",
+        y += 44;
+        g.drawString(font, "Progresión (" + (pathLevelPage == 0 ? "Niveles 1–5" : "Niveles 6–10") + "):",
                 x + 2, y, 0xFFD166);
-        y += 14;
+        y += 15;
 
         int startLvl = pathLevelPage == 0 ? 1 : 6;
-        int endLvl = startLvl + 4;
-        for (int lvl = startLvl; lvl <= endLvl; lvl++) {
+        for (int lvl = startLvl; lvl < startLvl + 5; lvl++) {
             boolean unlocked = isActive && data.getMajorPathLevel() >= lvl;
-            String prefix = unlocked ? "✔ Nvl " + lvl + ": " : "○ Nvl " + lvl + ": ";
             int col = unlocked ? 0x6BFF8E : 0xC8C0D8;
-            g.drawWordWrap(font, Component.literal(prefix).append(Component.translatable(p.getLevelFeatureKey(lvl))),
-                    x + 4, y, PANEL_W - 24, col);
-            y += 22;
+            g.drawWordWrap(font, Component.literal((unlocked ? "✔ " : "○ ") + "Nvl " + lvl + ": ")
+                            .append(Component.translatable(p.getLevelFeatureKey(lvl))),
+                    x + 4, y, PANEL_W - 28, col);
+            y += 18;
         }
     }
 
-    private void renderSecondarySubsystemsView(GuiGraphics g, IPlayerMagicData data, int x, int y) {
-        g.drawString(font, Component.translatable("screen.witchery_expansion.subsystems_title"), x, y, 0xFFD166);
-        y += 14;
+    private void renderSymbology(GuiGraphics g, IPlayerMagicData data) {
+        int x = left + 14;
+        int y = top + 58;
+        List<SymbologySpell> spells = SymbologyRegistry.all().stream()
+                .filter(s -> s.school() == selectedSchool).toList();
+        int start = symbologyPage * ROWS_PER_PAGE;
+        int end = Math.min(spells.size(), start + ROWS_PER_PAGE);
 
-        // 1. Familiar Progression (1-10)
-        g.fill(x - 2, y - 2, left + PANEL_W - 8, y + 44, 0x881B2C24);
-        if (data.getFamiliarType().isEmpty()) {
-            g.drawString(font, "1. Familiar Inmortal: Sin vincular", x + 4, y + 2, 0x80ED99);
-            g.drawString(font, "Usa el Talismán de Familiar o /pet bind sobre Gato, Sapo, Búho o Lobo.", x + 4, y + 14, 0xC8D8CE);
-            g.drawString(font, "Sube de Nivel 1 a 10 contigo (+HP, Siete Vidas, Bolsillo Espiritual y bonos).", x + 4, y + 26, 0x95D5B2);
-        } else {
-            float fNext = data.getFamiliarXpForNextLevel();
-            g.drawString(font, "1. Familiar: " + data.getFamiliarName() + " [" + localizeFamiliar(data.getFamiliarType())
-                    + "] — Nivel " + data.getFamiliarLevel() + "/10 (" + Math.round(data.getFamiliarXp())
-                    + "/" + Math.round(fNext) + " XP)", x + 4, y + 2, 0x6BFF8E);
-            g.drawString(font, "Estado: " + (data.getPocketedFamiliarTag().isEmpty() ? "En el Mundo" : "Guardado en Bolsillo Espiritual")
-                    + "  |  Sinergia Total: +" + Math.round(data.getFamiliarSynergyBonus() * 100f) + "%", x + 4, y + 14, 0xC8D8CE);
-            g.drawString(font, "Órdenes (/pet): follow (seguir), stay (quieto), attack (atacar), goto, summon, pocket.", x + 4, y + 26, 0x95D5B2);
+        for (int i = start; i < end; i++) {
+            SymbologySpell sp = spells.get(i);
+            boolean locked = !sp.requiredSkillId().isEmpty() && !data.hasSkill(sp.requiredSkillId());
+            int color = locked ? 0x8F859E : sp.school().rgb;
+            int grade = data.getSpellMasteryGrade(sp.id());
+            g.drawString(font, (locked ? "🔒 " : "✦ ") + sp.displayName()
+                    + "  [" + sp.prettyStrokes() + "]  ·  " + SymbologyRegistry.toRoman(grade),
+                    x, y, color);
+            g.drawString(font, sp.summary(), x + 12, y + 10, 0xB8B8C8);
+            y += 28;
         }
-        y += 50;
-
-        // 2. Soul Infusions & Mystic Branch
-        g.fill(x - 2, y - 2, left + PANEL_W - 8, y + 42, 0x881C2638);
-        g.drawString(font, "2. Infusión del Alma: " + localizeInfusion(data.getInfusionType())
-                + "  |  Energía: " + Math.round(data.getInfusionEnergy()) + "/" + Math.round(data.getMaxInfusionEnergy()) + "⚡",
-                x + 4, y + 2, 0x64DFDF);
-        g.drawString(font, "Sintoniza la Mano de Foco sobre una Vela Ritual (Luz, Mundo, Otro Lado o Infernal).", x + 4, y + 14, 0xB8D8E8);
-        g.drawString(font, "Escala con tus rangos de Hechicero, Médium y Senda Espiritual.", x + 4, y + 26, 0x90E0EF);
-        y += 48;
-
-        // 3. Physical Horcrux, Mirror Mansion & Animagus 5 Forms Reference
-        g.fill(x - 2, y - 2, left + PANEL_W - 8, y + 46, 0x882A1B32);
-        g.drawString(font, "3. Relicario Horrocrux Físico: " + (data.hasHorrocrux() ? "OCULTO Y ACTIVO" : "Ninguno")
-                + "  |  Mansión del Espejo: Tier " + (data.getMirrorExpansionTier() + 1), x + 4, y + 2, 0xE0AAFF);
-        g.drawString(font, "5 Formas Animagas por Afinidad: Tormenta/Espíritu->Búho | Sombra->Gato Negro", x + 4, y + 15, 0xD8CCF0);
-        g.drawString(font, "Naturaleza->Ciervo Blanco | Escarcha->Sabueso Grim | Llama->Salamandra Ígnea.", x + 4, y + 27, 0xD8CCF0);
     }
 
     private void renderCodex(GuiGraphics g, IPlayerMagicData data) {
-        int x = left + 12;
-        int y = top + 32;
-
+        int x = left + 14;
+        int y = top + 58;
         List<CodexEntry> list = CodexRegistry.all().stream()
-                .filter(e -> e.category() == selectedCategory)
-                .toList();
-        int start = codexPage * 8;
-        int end = Math.min(list.size(), start + 8);
+                .filter(e -> e.category() == selectedCategory).toList();
+        int start = codexPage * ROWS_PER_PAGE;
+        int end = Math.min(list.size(), start + ROWS_PER_PAGE);
 
         for (int i = start; i < end; i++) {
             CodexEntry entry = list.get(i);
             boolean unlocked = data.hasCodexEntry(entry.id());
-            int titleColor = unlocked ? 0x6BFF8E : 0x8F859E;
-            String prefix = unlocked ? "✔ " : "🔒 ";
-            g.drawString(font, prefix + Component.translatable(entry.getNameKey()).getString()
-                    + "  [" + entry.loreOrigin() + "]", x, y, titleColor);
+            g.drawString(font, (unlocked ? "✔ " : "🔒 ") + Component.translatable(entry.getNameKey()).getString(),
+                    x, y, unlocked ? 0x6BFF8E : 0x8F859E);
             g.drawString(font, Component.translatable(entry.getDescriptionKey()), x + 12, y + 10, 0xB8B8C8);
-            y += 25;
+            y += 28;
         }
     }
 
     private void renderCoven(GuiGraphics g, IPlayerMagicData data) {
-        int x = left + 14;
-        int y = top + 12;
+        int x = left + 16;
+        int y = top + 16;
         Minecraft mc = Minecraft.getInstance();
         int score = mc.player != null ? SupremeWitchSavedData.calculateMasteryScore(mc.player) : 0;
 
-        g.drawString(font, Component.translatable("screen.witchery_expansion.quests_title"), x, y, 0xFFD166);
-        y += 14;
+        g.drawString(font, "Círculo del Aquelarre", x, y, 0xFFD166);
+        y += 16;
+        g.drawString(font, "Hermanas: " + data.getRecruitedCovenCount() + "/6   ·   Contratos: "
+                + data.getCovenTasksCompleted() + "   ·   Maestría: " + score, x, y, 0x80ED99);
+        y += 24;
 
-        String prim = data.getPrimarySpecialty() != null
-                ? Component.translatable(data.getPrimarySpecialty().getTranslationKey()).getString()
-                + " (" + Component.translatable(data.getBranchRankTitleKey(data.getPrimarySpecialty())).getString() + ")"
-                : "Sin consagrar (elígela en Vocaciones)";
-        g.drawString(font, "★ Especialista: " + prim + "  |  Maestría XP: " + score + " pts", x, y, 0x6BFF8E);
-        y += 12;
-
-        g.drawString(font, "Hermanas del Aquelarre: " + data.getRecruitedCovenCount() + "/6"
-                + "  |  Hitos Arcanos: " + data.getCompletedWonders().size() + "/7"
-                + "  |  Contratos: " + data.getCovenTasksCompleted(), x, y, 0x64DFDF);
-        y += 14;
-
-        // Show all 7 Specialist Mastery Milestones clearly
-        g.drawString(font, "Hitos de Maestría por Vocación (+140 XP de Especialidad cada uno):", x, y, 0xE0AAFF);
-        y += 11;
-        int wi = 0;
-        for (SevenWonder w : SevenWonder.values()) {
-            boolean done = data.hasCompletedWonder(w.getKey());
-            int wx = x + (wi % 2) * 194;
-            int wy = y + (wi / 2) * 11;
-            g.drawString(font, (done ? "✔ " : "○ ") + w.getDisplayTitle(), wx, wy, done ? 0x80ED99 : 0x9E95B0);
-            wi++;
-        }
-        y += 48;
-
-        g.fill(x - 2, y - 2, left + PANEL_W - 12, y + 42, 0x88241C30);
+        g.fill(x - 4, y - 4, left + PANEL_W - 14, y + 58, 0x88241C30);
         CovenTask task = CovenTaskManager.get(data.getActiveCovenTaskId());
         if (task == null) {
-            g.drawString(font, "Contrato Activo: Ninguno", x + 4, y + 3, 0xCFCFCF);
-            g.drawString(font, "Pulsa 'Pedir Tarea' para recibir encargos que otorgan XP de Vocación y Óbolos.",
-                    x + 4, y + 16, 0xA094B8);
+            g.drawString(font, "Sin contrato activo", x + 4, y + 4, 0xCFCFCF);
+            g.drawString(font, "Pulsa 'Pedir Tarea' para recibir un encargo del Aquelarre.",
+                    x + 4, y + 20, 0xA094B8);
         } else {
-            g.drawString(font, "Contrato: " + task.getTitle() + " [" + task.getCategory().displayName + "]",
-                    x + 4, y + 3, 0x80ED99);
-            g.drawWordWrap(font, Component.literal(task.getDescription()), x + 4, y + 15, PANEL_W - 36, 0xFFFFFF);
+            g.drawString(font, "Contrato: " + task.getTitle(), x + 4, y + 4, 0x80ED99);
+            g.drawWordWrap(font, Component.literal(task.getDescription()), x + 4, y + 19, PANEL_W - 44, 0xEFE6FA);
         }
-        y += 48;
+        y += 72;
 
         WeeklyQuestEngine.WeeklyDecree d = WeeklyQuestEngine.getWeeklyDecree();
         boolean claimed = data.getLastWeeklyClaimedWeek() == d.weekNumber();
-        g.drawString(font, "Decreto Semanal #" + d.weekNumber() + ": " + d.title()
-                + (claimed ? " [COMPLETADO]" : ""), x, y, claimed ? 0x6BFF8E : 0xFFB703);
-        g.drawString(font, d.objective() + " (+" + d.masteryBonus() + " Maestría)",
-                x, y + 11, 0xD8CCF0);
+        g.drawString(font, "Decreto Semanal: " + d.title() + (claimed ? " [HECHO]" : ""),
+                x, y, claimed ? 0x6BFF8E : 0xFFB703);
+        g.drawWordWrap(font, Component.literal(d.objective()), x, y + 14, PANEL_W - 32, 0xD8CCF0);
     }
 
     private static String localizeInfusion(String raw) {
@@ -702,7 +660,7 @@ public class GrimoireScreen extends Screen {
         return switch (raw.toLowerCase(java.util.Locale.ROOT)) {
             case "none" -> "Ninguna";
             case "light" -> "Luz";
-            case "overworld" -> "Alma del Mundo";
+            case "overworld" -> "Mundo";
             case "otherwhere" -> "Otro Lado";
             case "infernal" -> "Infernal";
             default -> raw;

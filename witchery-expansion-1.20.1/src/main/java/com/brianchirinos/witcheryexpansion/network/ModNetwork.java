@@ -57,6 +57,14 @@ public final class ModNetwork {
         CHANNEL.registerMessage(nextId++, CastSymbolSpellPacket.class,
                 CastSymbolSpellPacket::encode, CastSymbolSpellPacket::decode,
                 CastSymbolSpellPacket::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+
+        CHANNEL.registerMessage(nextId++, BabaYagaAskPacket.class,
+                BabaYagaAskPacket::encode, BabaYagaAskPacket::decode,
+                BabaYagaAskPacket::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+
+        CHANNEL.registerMessage(nextId++, BabaYagaReplyPacket.class,
+                BabaYagaReplyPacket::encode, BabaYagaReplyPacket::decode,
+                BabaYagaReplyPacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
     public static void syncToClient(ServerPlayer player) {

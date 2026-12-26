@@ -47,7 +47,34 @@ public class CustomBrewFlaskItem extends Item {
             WitcheryExpansion.MOD_ID + ":pocket_mend",
             WitcheryExpansion.MOD_ID + ":restful_mind",
             WitcheryExpansion.MOD_ID + ":damage_echo",
-            WitcheryExpansion.MOD_ID + ":shadow_glide"
+            WitcheryExpansion.MOD_ID + ":shadow_glide",
+            WitcheryExpansion.MOD_ID + ":fast_swim",
+            WitcheryExpansion.MOD_ID + ":enderman_truce",
+            WitcheryExpansion.MOD_ID + ":bee_friend",
+            WitcheryExpansion.MOD_ID + ":builder_reach",
+            WitcheryExpansion.MOD_ID + ":no_fall_chip",
+            WitcheryExpansion.MOD_ID + ":cursed_wound",
+            WitcheryExpansion.MOD_ID + ":delayed_hex",
+            WitcheryExpansion.MOD_ID + ":mist_escape",
+            WitcheryExpansion.MOD_ID + ":bouncy_world",
+            WitcheryExpansion.MOD_ID + ":lead_weight",
+            WitcheryExpansion.MOD_ID + ":prey_scent",
+            WitcheryExpansion.MOD_ID + ":shadow_blink",
+            // 14 Witchery Expansion 1.7.10 BrewAction effects
+            "action:amnesia",
+            "action:blood_boil",
+            "action:corrosion",
+            "action:coven_call",
+            "action:dimensional_lock",
+            "action:doppelganger",
+            "action:life_drain",
+            "action:regrowth",
+            "action:shadow_fade",
+            "action:soul_link",
+            "action:soul_stun",
+            "action:soul_swap",
+            "action:spectral_thief",
+            "action:spirit_flame"
     };
 
     public CustomBrewFlaskItem(Properties properties) {

@@ -52,7 +52,10 @@ public class ThrownCustomBrewEntity extends ThrowableItemProjectile {
 
         ItemStack stack = getItem();
         BrewDispersalType dispersal = CustomBrewFlaskItem.getDispersal(stack);
-        MobEffect effect = resolveEffect(CustomBrewFlaskItem.getEffectId(stack));
+        String effectId = CustomBrewFlaskItem.getEffectId(stack);
+        boolean isSpecialAction = effectId.startsWith("action:");
+        String actionName = isSpecialAction ? effectId.substring("action:".length()) : "";
+        MobEffect effect = isSpecialAction ? null : resolveEffect(effectId);
         float powerMult = 1.0f;
         if (getOwner() instanceof Player p) {
             powerMult += MagicDataProvider.get(p).map(d -> d.getBrewPowerBonus()).orElse(0f);
@@ -70,7 +73,11 @@ public class ThrownCustomBrewEntity extends ThrowableItemProjectile {
                 int count = 0;
                 for (LivingEntity t : targets) {
                     if (count++ >= 5) break;
-                    t.addEffect(new MobEffectInstance(effect, duration, amp));
+                    if (isSpecialAction) {
+                        applyBrewAction(sl, actionName, t, getOwner() instanceof LivingEntity o ? o : null, duration, amp);
+                    } else {
+                        t.addEffect(new MobEffectInstance(effect, duration, amp));
+                    }
                     for (int s = 0; s < 5; s++) {
                         double f = s / 5.0;
                         sl.sendParticles(ParticleTypes.ENCHANTED_HIT,
@@ -81,17 +88,25 @@ public class ThrownCustomBrewEntity extends ThrowableItemProjectile {
                     py = t.getY() + 0.8;
                     pz = t.getZ();
                 }
+                if (isSpecialAction && targets.isEmpty() && getOwner() instanceof LivingEntity self) {
+                    applyBrewAction(sl, actionName, self, self, duration, amp);
+                }
             }
             case MANTLE -> {
                 LivingEntity recipient = getOwner() instanceof LivingEntity l ? l : null;
                 if (recipient != null) {
-                    recipient.getPersistentData().putString("WITCMantleEffect", CustomBrewFlaskItem.getEffectId(stack));
-                    recipient.getPersistentData().putLong("WITCMantleExpire", sl.getGameTime() + 1200L);
-                    sl.sendParticles(ParticleTypes.WITCH, recipient.getX(), recipient.getY() + 1.0, recipient.getZ(),
-                            28, 0.6, 0.8, 0.6, 0.05);
-                    if (recipient instanceof Player p) {
-                        p.displayClientMessage(Component.literal("¡Un Manto Alquímico de represalia envuelve tu cuerpo (60s)!")
-                                .withStyle(ChatFormatting.DARK_PURPLE), true);
+                    if (isSpecialAction && ("coven_call".equals(actionName) || "regrowth".equals(actionName)
+                            || "shadow_fade".equals(actionName) || "doppelganger".equals(actionName))) {
+                        applyBrewAction(sl, actionName, recipient, recipient, duration, amp);
+                    } else {
+                        recipient.getPersistentData().putString("WITCMantleEffect", effectId);
+                        recipient.getPersistentData().putLong("WITCMantleExpire", sl.getGameTime() + 1200L);
+                        sl.sendParticles(ParticleTypes.WITCH, recipient.getX(), recipient.getY() + 1.0, recipient.getZ(),
+                                28, 0.6, 0.8, 0.6, 0.05);
+                        if (recipient instanceof Player p) {
+                            p.displayClientMessage(Component.literal("¡Un Manto Alquímico de represalia envuelve tu cuerpo (60s)!")
+                                    .withStyle(ChatFormatting.DARK_PURPLE), true);
+                        }
                     }
                 }
             }
@@ -103,13 +118,148 @@ public class ThrownCustomBrewEntity extends ThrowableItemProjectile {
                     LivingEntity victim = enemies.get(i);
                     sl.sendParticles(ParticleTypes.SOUL, victim.getX(), victim.getY() + 1.0, victim.getZ(),
                             18, 0.4, 0.6, 0.4, 0.04);
-                    victim.addEffect(new MobEffectInstance(effect, Math.round(duration * 1.25f), amp));
+                    if (isSpecialAction) {
+                        applyBrewAction(sl, actionName, victim, getOwner() instanceof LivingEntity o ? o : null, Math.round(duration * 1.25f), amp);
+                    } else {
+                        victim.addEffect(new MobEffectInstance(effect, Math.round(duration * 1.25f), amp));
+                    }
+                }
+                if (isSpecialAction && enemies.isEmpty() && getOwner() instanceof LivingEntity self) {
+                    applyBrewAction(sl, actionName, self, self, duration, amp);
                 }
             }
         }
 
         sl.playSound(null, blockPosition(), SoundEvents.SPLASH_POTION_BREAK, SoundSource.PLAYERS, 1.0f, 1.0f);
         discard();
+    }
+
+    public static void applyBrewAction(ServerLevel sl, String action, LivingEntity target,
+                                       LivingEntity caster, int duration, int amp) {
+        switch (action) {
+            case "amnesia" -> {
+                if (target instanceof net.minecraft.world.entity.Mob mob) {
+                    mob.setTarget(null);
+                    mob.setLastHurtByMob(null);
+                }
+                target.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.CONFUSION, duration, amp));
+                target.addEffect(new MobEffectInstance(ModEffects.PACIFIED.get(), duration, amp));
+                sl.sendParticles(ParticleTypes.END_ROD, target.getX(), target.getY() + 1.2, target.getZ(), 14, 0.3, 0.3, 0.3, 0.03);
+            }
+            case "blood_boil" -> {
+                target.setSecondsOnFire(4 + amp * 2);
+                target.hurt(sl.damageSources().indirectMagic(caster, caster), 6.0f + amp * 3.0f);
+                sl.sendParticles(ParticleTypes.FLAME, target.getX(), target.getY() + 0.9, target.getZ(), 18, 0.3, 0.5, 0.3, 0.04);
+            }
+            case "corrosion" -> {
+                target.addEffect(new MobEffectInstance(ModEffects.BRITTLE.get(), duration, amp + 1));
+                target.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS, duration, amp));
+                target.hurt(sl.damageSources().indirectMagic(caster, caster), 4.0f + amp * 2.0f);
+                sl.sendParticles(ParticleTypes.HAPPY_VILLAGER, target.getX(), target.getY() + 1.0, target.getZ(), 16, 0.35, 0.45, 0.35, 0.02);
+            }
+            case "coven_call" -> {
+                if (caster instanceof net.minecraft.server.level.ServerPlayer sp) {
+                    int count = MagicDataProvider.get(sp).map(d -> Math.min(d.getRecruitedCovenCount(), 2 + amp)).orElse(0);
+                    if (count <= 0) count = 1;
+                    for (int i = 0; i < count; i++) {
+                        CovenSisterEntity sister = ModEntities.COVEN_SISTER.get().create(sl);
+                        if (sister != null) {
+                            sister.setSisterArchetype(i % 6);
+                            sister.bindToWitch(sp);
+                            sister.moveTo(sp.getX() + (i - 0.5) * 1.6, sp.getY(), sp.getZ() + 1.2, sp.getYRot(), 0f);
+                            sl.addFreshEntity(sister);
+                        }
+                    }
+                    sp.displayClientMessage(Component.literal("✦ ¡El Aquelarre responde a tu llamado (" + count + ")!")
+                            .withStyle(ChatFormatting.LIGHT_PURPLE), true);
+                }
+            }
+            case "dimensional_lock" -> {
+                target.addEffect(new MobEffectInstance(ModEffects.ETHEREAL_CHAINS.get(), duration, amp + 1));
+                target.addEffect(new MobEffectInstance(ModEffects.ROOTED.get(), duration / 2, amp));
+                target.addEffect(new MobEffectInstance(ModEffects.SILENCE.get(), duration, amp));
+                sl.sendParticles(ParticleTypes.PORTAL, target.getX(), target.getY() + 1.0, target.getZ(), 24, 0.5, 0.7, 0.5, 0.05);
+            }
+            case "doppelganger" -> {
+                LivingEntity owner = caster != null ? caster : target;
+                MirrorCloneEntity clone = ModEntities.MIRROR_CLONE.get().create(sl);
+                if (clone != null) {
+                    clone.moveTo(owner.getX() + 1.0, owner.getY(), owner.getZ() + 1.0, owner.getYRot(), owner.getXRot());
+                    clone.setCustomName(Component.literal("Reflejo de " + owner.getScoreboardName()));
+                    sl.addFreshEntity(clone);
+                }
+                sl.sendParticles(ParticleTypes.CLOUD, owner.getX(), owner.getY() + 1.0, owner.getZ(), 20, 0.5, 0.7, 0.5, 0.04);
+            }
+            case "life_drain" -> {
+                float dmg = 6.0f + amp * 3.0f;
+                target.hurt(sl.damageSources().indirectMagic(caster, caster), dmg);
+                if (caster != null) caster.heal(dmg * 0.75f);
+                sl.sendParticles(ParticleTypes.HEART, target.getX(), target.getY() + 1.2, target.getZ(), 6, 0.25, 0.3, 0.25, 0.02);
+            }
+            case "regrowth" -> {
+                target.heal(6.0f + amp * 4.0f);
+                target.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.REGENERATION, duration, amp));
+                target.removeEffect(net.minecraft.world.effect.MobEffects.POISON);
+                target.removeEffect(net.minecraft.world.effect.MobEffects.WITHER);
+                net.minecraft.core.BlockPos center = target.blockPosition();
+                for (net.minecraft.core.BlockPos bp : net.minecraft.core.BlockPos.betweenClosed(center.offset(-3, -1, -3), center.offset(3, 1, 3))) {
+                    net.minecraft.world.level.block.state.BlockState st = sl.getBlockState(bp);
+                    if (st.getBlock() instanceof net.minecraft.world.level.block.BonemealableBlock grow
+                            && grow.isValidBonemealTarget(sl, bp, st, false)) {
+                        grow.performBonemeal(sl, sl.random, bp, st);
+                    }
+                }
+                sl.sendParticles(ParticleTypes.HAPPY_VILLAGER, target.getX(), target.getY() + 1.0, target.getZ(), 20, 1.0, 0.5, 1.0, 0.02);
+            }
+            case "shadow_fade" -> {
+                target.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.INVISIBILITY, duration, 0));
+                target.addEffect(new MobEffectInstance(ModEffects.SHADOW_GLIDE.get(), duration, amp));
+                target.addEffect(new MobEffectInstance(ModEffects.PHASE_WALK.get(), duration / 2, 0));
+                sl.sendParticles(ParticleTypes.LARGE_SMOKE, target.getX(), target.getY() + 1.0, target.getZ(), 22, 0.5, 0.8, 0.5, 0.02);
+            }
+            case "soul_link" -> {
+                target.addEffect(new MobEffectInstance(ModEffects.VOODOO_LINK.get(), duration, amp));
+                target.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.GLOWING, duration, 0));
+                sl.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, target.getX(), target.getY() + 1.0, target.getZ(), 16, 0.3, 0.5, 0.3, 0.03);
+            }
+            case "soul_stun" -> {
+                target.addEffect(new MobEffectInstance(ModEffects.ROOTED.get(), Math.max(60, duration / 2), 1));
+                target.addEffect(new MobEffectInstance(ModEffects.SILENCE.get(), Math.max(60, duration / 2), 0));
+                target.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.BLINDNESS, 80, 0));
+                sl.sendParticles(ParticleTypes.SOUL, target.getX(), target.getY() + 1.2, target.getZ(), 18, 0.4, 0.4, 0.4, 0.04);
+            }
+            case "soul_swap" -> {
+                if (caster != null && caster != target) {
+                    double cx = caster.getX(), cy = caster.getY(), cz = caster.getZ();
+                    double tx = target.getX(), ty = target.getY(), tz = target.getZ();
+                    caster.teleportTo(tx, ty, tz);
+                    target.teleportTo(cx, cy, cz);
+                    sl.sendParticles(ParticleTypes.REVERSE_PORTAL, cx, cy + 1.0, cz, 20, 0.4, 0.6, 0.4, 0.05);
+                    sl.sendParticles(ParticleTypes.REVERSE_PORTAL, tx, ty + 1.0, tz, 20, 0.4, 0.6, 0.4, 0.05);
+                    sl.playSound(null, target.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0f, 1.1f);
+                }
+            }
+            case "spectral_thief" -> {
+                if (caster != null && target != caster) {
+                    var active = List.copyOf(target.getActiveEffects());
+                    for (MobEffectInstance eff : active) {
+                        if (eff.getEffect().isBeneficial()) {
+                            target.removeEffect(eff.getEffect());
+                            caster.addEffect(new MobEffectInstance(eff.getEffect(), Math.min(eff.getDuration(), 600), eff.getAmplifier()));
+                            break;
+                        }
+                    }
+                    sl.sendParticles(ParticleTypes.ENCHANT, target.getX(), target.getY() + 1.0, target.getZ(), 20, 0.4, 0.5, 0.4, 0.06);
+                }
+            }
+            case "spirit_flame" -> {
+                target.setSecondsOnFire(5 + amp * 2);
+                target.hurt(sl.damageSources().indirectMagic(caster, caster), 7.0f + amp * 3.0f);
+                sl.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, target.getX(), target.getY() + 1.0, target.getZ(), 24, 0.4, 0.6, 0.4, 0.05);
+                sl.playSound(null, target.blockPosition(), SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 0.8f, 1.2f);
+            }
+            default -> target.addEffect(new MobEffectInstance(ModEffects.FRAILTY.get(), duration, amp));
+        }
     }
 
     public static MobEffect resolveEffect(String id) {

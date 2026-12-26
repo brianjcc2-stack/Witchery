@@ -134,6 +134,47 @@ public final class ModEffects {
                     .addAttributeModifier(Attributes.MOVEMENT_SPEED, "7107DE5E-7CE8-4030-940E-514C1F160901",
                             0.35D, AttributeModifier.Operation.MULTIPLY_TOTAL));
 
+    // --- Tanda 2: New Brew Effects (Travel, Nether/End, PvP, Stealth, Fun) ---
+    public static final RegistryObject<MobEffect> FAST_SWIM = EFFECTS.register("fast_swim",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0x26C6DA)
+                    .addAttributeModifier(net.minecraftforge.common.ForgeMod.SWIM_SPEED.get(),
+                            "7107DE5E-7CE8-4030-940E-514C1F160903", 0.8D, AttributeModifier.Operation.MULTIPLY_TOTAL));
+
+    public static final RegistryObject<MobEffect> ENDERMAN_TRUCE = EFFECTS.register("enderman_truce",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0x7E57C2));
+
+    public static final RegistryObject<MobEffect> BEE_FRIEND = EFFECTS.register("bee_friend",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0xFFCA28));
+
+    public static final RegistryObject<MobEffect> BUILDER_REACH = EFFECTS.register("builder_reach",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0x4DB6AC)
+                    .addAttributeModifier(net.minecraftforge.common.ForgeMod.BLOCK_REACH.get(),
+                            "7107DE5E-7CE8-4030-940E-514C1F160904", 2.0D, AttributeModifier.Operation.ADDITION));
+
+    public static final RegistryObject<MobEffect> NO_FALL_CHIP = EFFECTS.register("no_fall_chip",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0xBCAAA4));
+
+    public static final RegistryObject<MobEffect> CURSED_WOUND = EFFECTS.register("cursed_wound",
+            () -> new CustomMobEffect(MobEffectCategory.HARMFUL, 0xB71C1C));
+
+    public static final RegistryObject<MobEffect> DELAYED_HEX = EFFECTS.register("delayed_hex",
+            () -> new CustomMobEffect(MobEffectCategory.HARMFUL, 0xF50057));
+
+    public static final RegistryObject<MobEffect> MIST_ESCAPE = EFFECTS.register("mist_escape",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0xCFD8DC));
+
+    public static final RegistryObject<MobEffect> BOUNCY_WORLD = EFFECTS.register("bouncy_world",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0x76FF03));
+
+    public static final RegistryObject<MobEffect> LEAD_WEIGHT = EFFECTS.register("lead_weight",
+            () -> new CustomMobEffect(MobEffectCategory.HARMFUL, 0x455A64));
+
+    public static final RegistryObject<MobEffect> PREY_SCENT = EFFECTS.register("prey_scent",
+            () -> new CustomMobEffect(MobEffectCategory.HARMFUL, 0xFF8A65));
+
+    public static final RegistryObject<MobEffect> SHADOW_BLINK = EFFECTS.register("shadow_blink",
+            () -> new CustomMobEffect(MobEffectCategory.BENEFICIAL, 0x37474F));
+
     private ModEffects() {
     }
 
