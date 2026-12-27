@@ -2,9 +2,9 @@
     "mod_id": "witchery_expansion",
     "minecraft_version": "1.20.1",
     "forge_version": "47.4.10",
-    "version": "0.1.28-alpha",
-    "sha256": "8b8074e34538122a9907f3205bf1e01fd22f99ee955bd71c14ef224261c7b3c5",
-    "timestamp": 1798386310426,
+    "version": "0.1.29-alpha",
+    "sha256": "96debad9c99f43f421d8c8b6112e74b5e4a3475352a01cd8a226e23da6f2ed64",
+    "timestamp": 1798394958639,
     "jar_file": "witchery_expansion-1.20.1-latest.jar",
-    "notes": "Deploy directo a Mac mini"
+    "notes": "v0.1.29-alpha: Econom\u00eda libre Esmeraldas <-> Diamantes/Witchery + pack roleplay QoL"
 }

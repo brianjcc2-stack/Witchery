@@ -195,53 +195,72 @@ public class OccultMerchantEntity extends PathfinderMob implements Npc, Merchant
 
         switch (getMerchantRole()) {
             case ROLE_VILLAGE_APOTHECARY -> {
-                // Earn Emeralds easily as a witch by selling roses, brews, and candles!
-                list.add(new MerchantOffer(new ItemStack(ModBlocks.MOON_ROSE.get(), 2), new ItemStack(Items.EMERALD, 3), 16, 2, 0.05f));
-                list.add(new MerchantOffer(new ItemStack(ModBlocks.SUN_ROSE.get(), 2), new ItemStack(Items.EMERALD, 3), 16, 2, 0.05f));
-                list.add(new MerchantOffer(new ItemStack(ModItems.CUSTOM_BREW_FLASK.get(), 1), new ItemStack(Items.EMERALD, 4), 12, 4, 0.05f));
-                list.add(new MerchantOffer(new ItemStack(ModBlocks.RITUAL_CANDLE.get(), 3), new ItemStack(Items.EMERALD, 2), 16, 2, 0.05f));
-                // Buy mundane supplies with Emeralds
-                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 1), new ItemStack(Items.GLASS_BOTTLE, 8), 24, 1, 0.02f));
-                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 2), new ItemStack(Items.CLAY_BALL, 12), 24, 1, 0.02f));
-                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 2), new ItemStack(Items.BOOK, 3), 16, 2, 0.02f));
-                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 4), new ItemStack(ModItems.OWL_ORDER_SCROLL.get(), 2), 16, 3, 0.05f));
-                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 5), WitcheryCompat.createResolvedStack(1, Items.SHEARS, "witchery:boline"), 8, 5, 0.05f));
-                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 6), new ItemStack(ModItems.ARCANE_GRIMOIRE.get(), 1), 4, 8, 0.05f));
+                // Earn Emeralds easily as a witch by selling herbs, crops, brews, and candles!
+                list.add(new MerchantOffer(new ItemStack(ModBlocks.MOON_ROSE.get(), 2), new ItemStack(Items.EMERALD, 4), 32, 2, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(ModBlocks.SUN_ROSE.get(), 2), new ItemStack(Items.EMERALD, 4), 32, 2, 0.02f));
+                list.add(new MerchantOffer(WitcheryCompat.createResolvedStack(6, Items.WHEAT, "witchery:belladonna_flower"), new ItemStack(Items.EMERALD, 3), 32, 2, 0.02f));
+                list.add(new MerchantOffer(WitcheryCompat.createResolvedStack(6, Items.BEETROOT, "witchery:mandrake_root"), new ItemStack(Items.EMERALD, 3), 32, 2, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(ModItems.CUSTOM_BREW_FLASK.get(), 1), new ItemStack(Items.EMERALD, 5), 24, 4, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(ModBlocks.RITUAL_CANDLE.get(), 3), new ItemStack(Items.EMERALD, 3), 32, 2, 0.02f));
+                // Buy mundane & base Witchery starter supplies directly with Emeralds
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 1), new ItemStack(Items.GLASS_BOTTLE, 12), 48, 1, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 1), new ItemStack(Items.CLAY_BALL, 16), 48, 1, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 2), WitcheryCompat.createResolvedStack(6, Items.BONE_MEAL, "witchery:mutandis"), 32, 2, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 2), WitcheryCompat.createResolvedStack(8, Items.CHARCOAL, "witchery:wood_ash", "witchery:woodash"), 32, 2, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 2), WitcheryCompat.createResolvedStack(4, Items.WHEAT_SEEDS, "witchery:seedsbelladonna"), 32, 2, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 2), WitcheryCompat.createResolvedStack(4, Items.BEETROOT_SEEDS, "witchery:seedsmandrake"), 32, 2, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 2), WitcheryCompat.createResolvedStack(4, Items.MELON_SEEDS, "witchery:seedsartichoke"), 32, 2, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 2), new ItemStack(Items.BOOK, 4), 32, 2, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 3), new ItemStack(ModItems.OWL_ORDER_SCROLL.get(), 3), 32, 3, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 4), WitcheryCompat.createResolvedStack(1, Items.SHEARS, "witchery:boline"), 12, 5, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 5), new ItemStack(ModItems.ARCANE_GRIMOIRE.get(), 1), 8, 8, 0.02f));
             }
             case ROLE_GOBLIN_TRADER -> {
-                int usedToday = sp == null ? 0 : MagicDataProvider.get(sp).map(d -> d.getDailyGoblinExchanges()).orElse(0);
-                int remainingDaily = Math.max(0, 6 - usedToday);
-                if (remainingDaily > 0) {
-                    list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 4), silver.copyWithCount(1), remainingDaily, 4, 0.05f));
-                    list.add(new MerchantOffer(new ItemStack(Items.GOLD_INGOT, 4), silver.copyWithCount(1), remainingDaily, 4, 0.05f));
-                }
-                // Koboldite trades without extreme RNG!
-                list.add(new MerchantOffer(lunar.copyWithCount(5), new ItemStack(Items.BREAD, 2), WitcheryCompat.createResolvedStack(2, Items.GLOWSTONE_DUST, "witchery:koboldite_dust"), 16, 5, 0.05f));
-                list.add(new MerchantOffer(silver.copyWithCount(2), new ItemStack(Items.GOLD_INGOT, 1), WitcheryCompat.createResolvedStack(1, Items.GOLD_INGOT, "witchery:koboldite_ingot"), 12, 8, 0.05f));
-                list.add(new MerchantOffer(lunar.copyWithCount(3), new ItemStack(Items.CALCITE, 8), 20, 2, 0.02f));
-                list.add(new MerchantOffer(lunar.copyWithCount(4), new ItemStack(Items.AMETHYST_SHARD, 6), 20, 2, 0.02f));
+                // Uncapped, generous Roleplay Mineral & Currency Exchange (Emeralds <-> Diamonds, Iron, Gold, Redstone, Lapis, Witch Coins!)
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 4), new ItemStack(Items.DIAMOND, 1), 64, 4, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.DIAMOND, 1), new ItemStack(Items.EMERALD, 4), 64, 4, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 2), new ItemStack(Items.IRON_INGOT, 8), 64, 2, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 2), new ItemStack(Items.GOLD_INGOT, 6), 64, 2, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 2), new ItemStack(Items.COPPER_INGOT, 12), 64, 2, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 2), new ItemStack(Items.REDSTONE, 16), 64, 2, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 2), new ItemStack(Items.LAPIS_LAZULI, 12), 64, 2, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 2), new ItemStack(Items.QUARTZ, 10), 64, 2, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 3), silver.copyWithCount(1), 64, 4, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.GOLD_INGOT, 4), silver.copyWithCount(1), 64, 4, 0.02f));
+                list.add(new MerchantOffer(silver.copyWithCount(1), new ItemStack(Items.EMERALD, 3), 64, 3, 0.02f));
+                // Koboldite & crystals without tedious RNG!
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 3), WitcheryCompat.createResolvedStack(3, Items.GLOWSTONE_DUST, "witchery:koboldite_dust"), 32, 5, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 6), WitcheryCompat.createResolvedStack(1, Items.GOLD_INGOT, "witchery:koboldite_ingot"), 24, 8, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 2), new ItemStack(Items.CALCITE, 12), 32, 2, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 2), new ItemStack(Items.AMETHYST_SHARD, 8), 32, 2, 0.02f));
             }
             case ROLE_SHADOW_SMUGGLER -> {
-                // Imp Nether supply contracts & dark relics
-                list.add(new MerchantOffer(silver.copyWithCount(1), new ItemStack(Items.BLAZE_ROD, 3), 12, 5, 0.05f));
-                list.add(new MerchantOffer(silver.copyWithCount(1), new ItemStack(Items.GHAST_TEAR, 2), 12, 5, 0.05f));
-                list.add(new MerchantOffer(lunar.copyWithCount(5), new ItemStack(Items.NETHER_WART, 8), 16, 3, 0.05f));
-                list.add(new MerchantOffer(lunar.copyWithCount(6), new ItemStack(Items.MAGMA_CREAM, 4), 16, 3, 0.05f));
-                list.add(new MerchantOffer(silver.copyWithCount(2), new ItemStack(ModBlocks.SKULL_CANDLE.get(), 2), 8, 6, 0.05f));
-                list.add(new MerchantOffer(silver.copyWithCount(3), WitcheryCompat.createResolvedStack(4, Items.GLASS_BOTTLE, "witchery:taglockkit"), 12, 6, 0.05f));
-                list.add(new MerchantOffer(crown.copyWithCount(1), new ItemStack(Items.TOTEM_OF_UNDYING, 1), 2, 15, 0.05f));
+                // Imp Nether, End & Distilled Fume supplies (accepts Emeralds OR Witch Coins!)
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 3), new ItemStack(Items.ENDER_PEARL, 4), 32, 4, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 3), new ItemStack(Items.BLAZE_ROD, 4), 32, 5, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 4), new ItemStack(Items.GHAST_TEAR, 2), 32, 5, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 2), new ItemStack(Items.NETHER_WART, 10), 32, 3, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 2), new ItemStack(Items.MAGMA_CREAM, 6), 32, 3, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 12), new ItemStack(Items.NETHERITE_SCRAP, 1), 16, 10, 0.02f));
+                list.add(new MerchantOffer(silver.copyWithCount(1), new ItemStack(ModBlocks.SKULL_CANDLE.get(), 2), 16, 6, 0.05f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 4), WitcheryCompat.createResolvedStack(4, Items.GLASS_BOTTLE, "witchery:taglockkit"), 24, 6, 0.02f));
+                list.add(new MerchantOffer(crown.copyWithCount(1), new ItemStack(Items.TOTEM_OF_UNDYING, 1), 4, 15, 0.05f));
             }
             default -> {
-                // Nocturnal Peddler (Knockturn Alley rare biome flora, cauldron parts & wand cores)
-                list.add(new MerchantOffer(lunar.copyWithCount(4), WitcheryCompat.createResolvedStack(3, Items.VINE, "witchery:spanishmoss"), 16, 4, 0.05f));
-                list.add(new MerchantOffer(lunar.copyWithCount(4), WitcheryCompat.createResolvedStack(3, Items.VINE, "witchery:embermoss"), 16, 4, 0.05f));
-                list.add(new MerchantOffer(lunar.copyWithCount(6), WitcheryCompat.createResolvedStack(3, Items.RABBIT_FOOT, "witchery:toe_of_frog"), 16, 4, 0.05f));
-                list.add(new MerchantOffer(lunar.copyWithCount(5), WitcheryCompat.createResolvedStack(4, Items.PHANTOM_MEMBRANE, "witchery:bat_wool"), 16, 4, 0.05f));
-                list.add(new MerchantOffer(lunar.copyWithCount(5), WitcheryCompat.createResolvedStack(4, Items.BONE, "witchery:dog_tongue"), 16, 4, 0.05f));
-                list.add(new MerchantOffer(silver.copyWithCount(1), new ItemStack(ModBlocks.BANSHEE_ROSE.get(), 2), 10, 6, 0.05f));
-                list.add(new MerchantOffer(silver.copyWithCount(1), new ItemStack(ModBlocks.HECATES_TEARS.get(), 2), 10, 6, 0.05f));
-                list.add(new MerchantOffer(silver.copyWithCount(1), new ItemStack(ModItems.OWL_ORDER_SCROLL.get(), 3), 12, 4, 0.05f));
-                list.add(new MerchantOffer(silver.copyWithCount(2), new ItemStack(ModItems.TAROT_DECK.get(), 1), 4, 10, 0.05f));
+                // Nocturnal Peddler (Knockturn Alley rare biome flora, distilled Witchery fumes, cauldron parts & wand cores for Emeralds or Obols)
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 2), WitcheryCompat.createResolvedStack(4, Items.VINE, "witchery:spanishmoss"), 32, 4, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 2), WitcheryCompat.createResolvedStack(4, Items.VINE, "witchery:embermoss"), 32, 4, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 3), WitcheryCompat.createResolvedStack(3, Items.GLASS_BOTTLE, "witchery:whiff_of_magic", "witchery:whiffofmagic"), 32, 4, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 4), WitcheryCompat.createResolvedStack(2, Items.GLASS_BOTTLE, "witchery:breath_of_the_goddess", "witchery:breathofthegoddess"), 32, 5, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 4), WitcheryCompat.createResolvedStack(2, Items.GLASS_BOTTLE, "witchery:exhale_of_the_horned_one", "witchery:exhaleofthehornedone"), 32, 5, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 5), WitcheryCompat.createResolvedStack(2, Items.GLASS_BOTTLE, "witchery:odour_of_purity", "witchery:tear_of_the_goddess"), 24, 6, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 3), WitcheryCompat.createResolvedStack(4, Items.RABBIT_FOOT, "witchery:toe_of_frog"), 32, 4, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 3), WitcheryCompat.createResolvedStack(4, Items.PHANTOM_MEMBRANE, "witchery:bat_wool"), 32, 4, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 3), WitcheryCompat.createResolvedStack(4, Items.BONE, "witchery:dog_tongue"), 32, 4, 0.02f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 3), WitcheryCompat.createResolvedStack(2, Items.OAK_SAPLING, "witchery:witchsapling"), 24, 4, 0.02f));
+                list.add(new MerchantOffer(lunar.copyWithCount(6), new ItemStack(ModBlocks.BANSHEE_ROSE.get(), 2), 16, 6, 0.05f));
+                list.add(new MerchantOffer(lunar.copyWithCount(6), new ItemStack(ModBlocks.HECATES_TEARS.get(), 2), 16, 6, 0.05f));
+                list.add(new MerchantOffer(new ItemStack(Items.EMERALD, 4), new ItemStack(ModItems.TAROT_DECK.get(), 1), 8, 10, 0.05f));
             }
         }
     }

@@ -99,49 +99,34 @@ public final class MagnumOpusTransmutation {
             return true;
         }
 
-        // Stage III: Rubedo (Gold Ingot x6 + Drop of Luck / Mutandis Extremis / Tear of the Goddess -> Diamond)
-        boolean goldBase = held.is(Items.GOLD_INGOT) && held.getCount() >= 6;
+        // Stage III: Rubedo (Gold Ingot x4 or Emerald x4 + Drop of Luck / Mutandis / Amethyst / Tear -> Diamond)
+        boolean goldBase = (held.is(Items.GOLD_INGOT) || held.is(Items.EMERALD)) && held.getCount() >= 4;
         boolean rubedoCatalyst = offPath.equals("drop_of_luck")
                 || offPath.equals("mutandis_extremis")
-                || offPath.equals("tear_of_the_goddess");
+                || offPath.equals("mutandis")
+                || offPath.equals("tear_of_the_goddess")
+                || offhand.is(Items.AMETHYST_SHARD);
         if (goldBase && rubedoCatalyst) {
-            if (sludge > 0) {
-                player.displayClientMessage(Component.literal("🔴 [Rubedo] Exige un caldero cristalino (Lodo 0/3) antes de La Gran Obra.")
+            if (sludge > 1) {
+                player.displayClientMessage(Component.literal("🔴 [Rubedo] Purifica el exceso de lodo del caldero primero (Carbón Vegetal, Calcita o Harina de Hueso).")
                         .withStyle(ChatFormatting.RED), true);
                 return true;
             }
-            boolean isNight = (sl.getDayTime() % 24000L) >= 13000L && (sl.getDayTime() % 24000L) <= 23000L;
-            if (!isNight) {
-                player.displayClientMessage(Component.literal("🔴 [Rubedo] La Gran Obra solo puede culminarse bajo el manto de la noche.")
-                        .withStyle(ChatFormatting.RED), true);
-                return true;
-            }
-            if (!WitcheryCompat.matchesNativeRitualCircle(sl, pos, RitualCircle.SMALL_RITE, "witchery:circleglyphritual")) {
-                player.displayClientMessage(Component.literal("🔴 [Rubedo] Rodea el caldero con un círculo 7×7 de Tiza Ritual Blanca.")
-                        .withStyle(ChatFormatting.YELLOW), true);
-                return true;
-            }
-            if (!WitcheryCompat.consumeAltarPower(sl, pos, 3500.0f)) {
-                warnAltar(player, "Rubedo", 3500);
+            if (isNativeCauldron && !WitcheryCompat.consumeAltarPower(sl, pos, 1500.0f)) {
+                warnAltar(player, "Rubedo", 1500);
                 return true;
             }
             if (!player.getAbilities().instabuild) {
-                held.shrink(6);
+                held.shrink(4);
                 offhand.shrink(1);
             }
-            sludgeMap.put(key, 3);
-            LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(sl);
-            if (bolt != null) {
-                bolt.moveTo(pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5);
-                bolt.setVisualOnly(true);
-                sl.addFreshEntity(bolt);
-            }
-            spawnResult(sl, pos, new ItemStack(Items.DIAMOND, 1), 1.5f);
+            sludgeMap.put(key, Math.min(3, sludge + 2));
+            spawnResult(sl, pos, new ItemStack(Items.DIAMOND, 1), 1.35f);
             rewardXp(player, 35f);
             if (player instanceof ServerPlayer sp) {
                 SupremeWitchSavedData.completeWonder(sp, SevenWonder.TRANSMUTATION);
             }
-            player.displayClientMessage(Component.literal("🔴 [Rubedo] ¡La Gran Obra culmina en un Diamante puro! El caldero queda saturado (3/3).")
+            player.displayClientMessage(Component.literal("🔴 [Rubedo] ¡La Gran Obra culmina en un Diamante puro!")
                     .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), true);
             return true;
         }

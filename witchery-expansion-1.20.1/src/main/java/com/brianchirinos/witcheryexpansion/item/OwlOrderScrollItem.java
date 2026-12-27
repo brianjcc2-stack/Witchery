@@ -23,11 +23,13 @@ import java.util.List;
  */
 public class OwlOrderScrollItem extends Item {
     public enum OrderCatalog {
-        BIOME_FLORA("biome_flora", "Lote Botánico de Biomas Lejanos", 10, false),
-        MACBETH_REAGENTS("macbeth_reagents", "Saca de Ingredientes de Caldero (Macbeth)", 12, false),
-        APOTHECARY_GLASS("apothecary_glass", "Cajón de Frascos, Velas y Polvos Flu", 8, false),
-        IMP_NETHER_PACT("imp_nether_pact", "Valija Infernal del Diablillo (Nether)", 16, false),
-        EXPORT_SURPLUS("export_surplus", "Exportar 8 Flores/Hierbas por 10 Óbolos", 0, true);
+        BIOME_FLORA("biome_flora", "Lote Botánico de Biomas Lejanos", 8, false),
+        MACBETH_REAGENTS("macbeth_reagents", "Saca de Ingredientes de Caldero (Macbeth)", 10, false),
+        DISTILLED_FUMES("distilled_fumes", "Estuche de Humos Destilados de Witchery", 10, false),
+        MINERAL_CHEST("mineral_chest", "Cofre de Minerales (Diamantes, Hierro, Oro, Perlas)", 14, false),
+        APOTHECARY_GLASS("apothecary_glass", "Cajón de Frascos, Velas y Polvos Flu", 6, false),
+        IMP_NETHER_PACT("imp_nether_pact", "Valija Infernal del Diablillo (Nether)", 12, false),
+        EXPORT_SURPLUS("export_surplus", "Exportar 8 Flores/Hierbas por Esmeraldas y Óbolos", 0, true);
 
         public final String id;
         public final String displayName;
@@ -45,30 +47,43 @@ public class OwlOrderScrollItem extends Item {
             List<ItemStack> items = new ArrayList<>();
             switch (this) {
                 case BIOME_FLORA -> {
-                    items.add(WitcheryCompat.createResolvedStack(4, Items.VINE, "witchery:spanishmoss"));
-                    items.add(WitcheryCompat.createResolvedStack(4, Items.VINE, "witchery:embermoss"));
-                    items.add(WitcheryCompat.createResolvedStack(4, Items.BLUE_ORCHID, "witchery:seedsbelladonna", "witchery:belladonna_flower"));
-                    items.add(WitcheryCompat.createResolvedStack(3, Items.LILY_PAD, "witchery:seedsartichoke", "witchery:artichoke"));
+                    items.add(WitcheryCompat.createResolvedStack(6, Items.VINE, "witchery:spanishmoss"));
+                    items.add(WitcheryCompat.createResolvedStack(6, Items.VINE, "witchery:embermoss"));
+                    items.add(WitcheryCompat.createResolvedStack(6, Items.BLUE_ORCHID, "witchery:seedsbelladonna", "witchery:belladonna_flower"));
+                    items.add(WitcheryCompat.createResolvedStack(6, Items.LILY_PAD, "witchery:seedsartichoke", "witchery:artichoke"));
                 }
                 case MACBETH_REAGENTS -> {
-                    items.add(WitcheryCompat.createResolvedStack(4, Items.RABBIT_FOOT, "witchery:toe_of_frog"));
-                    items.add(WitcheryCompat.createResolvedStack(4, Items.PHANTOM_MEMBRANE, "witchery:bat_wool"));
-                    items.add(WitcheryCompat.createResolvedStack(4, Items.BONE, "witchery:dog_tongue"));
-                    items.add(WitcheryCompat.createResolvedStack(2, Items.GUNPOWDER, "witchery:creeper_heart"));
+                    items.add(WitcheryCompat.createResolvedStack(6, Items.RABBIT_FOOT, "witchery:toe_of_frog"));
+                    items.add(WitcheryCompat.createResolvedStack(6, Items.PHANTOM_MEMBRANE, "witchery:bat_wool"));
+                    items.add(WitcheryCompat.createResolvedStack(6, Items.BONE, "witchery:dog_tongue"));
+                    items.add(WitcheryCompat.createResolvedStack(3, Items.GUNPOWDER, "witchery:creeper_heart"));
+                }
+                case DISTILLED_FUMES -> {
+                    items.add(WitcheryCompat.createResolvedStack(4, Items.GLASS_BOTTLE, "witchery:whiff_of_magic", "witchery:whiffofmagic"));
+                    items.add(WitcheryCompat.createResolvedStack(3, Items.GLASS_BOTTLE, "witchery:breath_of_the_goddess", "witchery:breathofthegoddess"));
+                    items.add(WitcheryCompat.createResolvedStack(3, Items.GLASS_BOTTLE, "witchery:exhale_of_the_horned_one", "witchery:exhaleofthehornedone"));
+                    items.add(WitcheryCompat.createResolvedStack(8, Items.BONE_MEAL, "witchery:mutandis"));
+                }
+                case MINERAL_CHEST -> {
+                    items.add(new ItemStack(Items.DIAMOND, 3));
+                    items.add(new ItemStack(Items.IRON_INGOT, 16));
+                    items.add(new ItemStack(Items.GOLD_INGOT, 12));
+                    items.add(new ItemStack(Items.ENDER_PEARL, 4));
                 }
                 case APOTHECARY_GLASS -> {
-                    items.add(new ItemStack(Items.GLASS_BOTTLE, 16));
-                    items.add(new ItemStack(ModBlocksItemsBridge.ritualCandleItem(), 4));
-                    items.add(new ItemStack(ModItems.FLOO_POWDER.get(), 8));
-                    items.add(new ItemStack(Items.CLAY_BALL, 12));
+                    items.add(new ItemStack(Items.GLASS_BOTTLE, 24));
+                    items.add(new ItemStack(ModBlocksItemsBridge.ritualCandleItem(), 6));
+                    items.add(new ItemStack(ModItems.FLOO_POWDER.get(), 12));
+                    items.add(new ItemStack(Items.CLAY_BALL, 16));
                 }
                 case IMP_NETHER_PACT -> {
-                    items.add(new ItemStack(Items.BLAZE_ROD, 3));
-                    items.add(new ItemStack(Items.GHAST_TEAR, 2));
-                    items.add(new ItemStack(Items.NETHER_WART, 8));
-                    items.add(new ItemStack(Items.MAGMA_CREAM, 4));
+                    items.add(new ItemStack(Items.BLAZE_ROD, 4));
+                    items.add(new ItemStack(Items.GHAST_TEAR, 3));
+                    items.add(new ItemStack(Items.NETHER_WART, 12));
+                    items.add(new ItemStack(Items.MAGMA_CREAM, 6));
                 }
                 case EXPORT_SURPLUS -> {
+                    items.add(new ItemStack(Items.EMERALD, 4));
                     items.add(new ItemStack(ModItems.SILVER_WITCH_COIN.get(), 1));
                     items.add(new ItemStack(ModItems.LUNAR_OBOL.get(), 2));
                 }
