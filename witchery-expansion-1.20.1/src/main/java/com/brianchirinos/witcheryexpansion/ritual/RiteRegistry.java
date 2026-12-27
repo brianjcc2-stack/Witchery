@@ -795,6 +795,7 @@ public final class RiteRegistry {
             if (!hasAllReagents(dropped, rite.sacrificeItems())) continue;
 
             if (rite.requiresNight() && !isNight) {
+                triggerFolkloreBackfire(level, center, caster, rite, true);
                 caster.sendSystemMessage(Component.literal("El " + rite.displayName() + " solo puede realizarse bajo la noche.")
                         .withStyle(ChatFormatting.RED));
                 return true;
@@ -812,11 +813,13 @@ public final class RiteRegistry {
                 return true;
             }
 
-            // Apply Altar discount from Vocation/Attire + Serene Seasons / Full Moon Sabbat resonance!
-            float effectiveCost = computeEffectiveRitualCost(level, caster, rite);
+            // Apply Altar discount from Vocation/Attire + Cooperative Coven Chanting + Serene Seasons / Sabbat!
+            List<LivingEntity> chanters = findCooperativeCovenChanters(level, center, caster);
+            float effectiveCost = computeEffectiveRitualCost(level, caster, rite, chanters.size());
 
             // Require and consume Altar power from the nearest native Witchery AltarBlockEntity
             if (!WitcheryCompat.consumeAltarPower(level, center, effectiveCost)) {
+                triggerFolkloreBackfire(level, center, caster, rite, false);
                 float avail = WitcheryCompat.getAvailableAltarPower(level, center);
                 String diag = avail < 0f
                         ? "No hay ningún Altar de Witchery en rango (≤16 bloques)."
@@ -829,17 +832,27 @@ public final class RiteRegistry {
 
             if (rite.action().execute(level, center, caster)) {
                 consumeReagents(dropped, rite.sacrificeItems());
+                emitCooperativeCovenBeams(level, center, caster, chanters);
                 level.playSound(null, center, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS, 1.0f, 0.9f);
                 level.sendParticles(ParticleTypes.WITCH, center.getX() + 0.5, center.getY() + 0.8, center.getZ() + 0.5,
                         32, 1.2, 0.8, 1.2, 0.08);
 
-                float seasonalXp = computeSeasonalXpMultiplier(level, rite);
+                float seasonalXp = computeSeasonalXpMultiplier(level, rite) + Math.min(0.30f, chanters.size() * 0.10f);
                 MagicDataProvider.get(caster).ifPresent(data -> {
                     data.addXp(rite.xpReward() * seasonalXp, rite.branch());
                     data.shiftAffinity(rite.affinity(), 3.0f);
                     data.recordMagicActivity(level.getGameTime());
                     ModNetwork.syncToClient(caster);
                 });
+                // Co-chanting player witches also earn 50% cooperative ritual XP!
+                for (LivingEntity chanter : chanters) {
+                    if (chanter instanceof ServerPlayer ally) {
+                        MagicDataProvider.get(ally).ifPresent(ad -> {
+                            ad.addXp(rite.xpReward() * 0.50f, rite.branch());
+                            ModNetwork.syncToClient(ally);
+                        });
+                    }
+                }
                 notifySabbatResonanceIfActive(level, caster, rite);
                 SupremeWitchSavedData.evaluateSupremeThrone(caster.server);
                 return true;
@@ -905,12 +918,111 @@ public final class RiteRegistry {
         return missing;
     }
 
-    private static float computeEffectiveRitualCost(ServerLevel level, ServerPlayer caster, ExpansionRite rite) {
+    /**
+     * Finds up to 3 allied witches (other players OR bound CovenSisterEntities) standing within 7 blocks
+     * around the ritual circle to join in a Cooperative Coven Chant (-15% Altar cost per witch, up to -45%).
+     */
+    private static List<LivingEntity> findCooperativeCovenChanters(ServerLevel level, BlockPos center, ServerPlayer caster) {
+        List<LivingEntity> allies = new ArrayList<>();
+        AABB box = new AABB(center).inflate(7.0);
+        for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, box)) {
+            if (!p.getUUID().equals(caster.getUUID()) && !p.isSpectator() && allies.size() < 3) {
+                allies.add(p);
+            }
+        }
+        for (com.brianchirinos.witcheryexpansion.entity.CovenSisterEntity sister :
+                level.getEntitiesOfClass(com.brianchirinos.witcheryexpansion.entity.CovenSisterEntity.class, box)) {
+            if (allies.size() >= 3) break;
+            if (sister.isAlive() && (sister.getOwnerUUID() == null || caster.getUUID().equals(sister.getOwnerUUID()))) {
+                allies.add(sister);
+            }
+        }
+        return allies;
+    }
+
+    private static void emitCooperativeCovenBeams(ServerLevel level, BlockPos center, ServerPlayer caster, List<LivingEntity> chanters) {
+        if (chanters.isEmpty()) return;
+        double cx = center.getX() + 0.5;
+        double cy = center.getY() + 1.0;
+        double cz = center.getZ() + 0.5;
+        for (LivingEntity ally : chanters) {
+            for (int step = 1; step <= 10; step++) {
+                double t = step / 10.0;
+                double px = ally.getX() + (cx - ally.getX()) * t;
+                double py = (ally.getY() + 1.1) + (cy - (ally.getY() + 1.1)) * t;
+                double pz = ally.getZ() + (cz - ally.getZ()) * t;
+                level.sendParticles(ParticleTypes.ENCHANTED_HIT, px, py, pz, 2, 0.04, 0.04, 0.04, 0.0);
+                level.sendParticles(ParticleTypes.WITCH, px, py, pz, 1, 0.03, 0.03, 0.03, 0.0);
+            }
+        }
+        level.playSound(null, center, SoundEvents.WITCH_CELEBRATE, SoundSource.PLAYERS, 0.75f, 1.15f);
+        caster.sendSystemMessage(Component.translatable("message.witchery_expansion.coven_coop_chant",
+                        chanters.size(), chanters.size() * 15)
+                .withStyle(ChatFormatting.LIGHT_PURPLE));
+    }
+
+    /**
+     * Atmospheric, non-destructive classic Witchery folklore backfire when a major ritual (>= 1200 Altar cost)
+     * fails due to insufficient Altar power or solar rejection:
+     * - Snuffs lit ritual focus candles with an eerie gust, OR
+     * - Drops 2 harmless croaking frogs from purple mist, OR
+     * - Wraps the circle in a 4-second purple smoke gust!
+     */
+    private static void triggerFolkloreBackfire(ServerLevel level, BlockPos center, ServerPlayer caster,
+                                                ExpansionRite rite, boolean daytimeRejection) {
+        if (rite.altarPowerCost() < 1000f) return;
+
+        level.sendParticles(ParticleTypes.LARGE_SMOKE, center.getX() + 0.5, center.getY() + 0.7, center.getZ() + 0.5,
+                26, 1.4, 0.5, 1.4, 0.03);
+        level.sendParticles(ParticleTypes.WITCH, center.getX() + 0.5, center.getY() + 0.8, center.getZ() + 0.5,
+                20, 1.2, 0.6, 1.2, 0.05);
+        level.playSound(null, center, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.9f, 0.75f);
+
+        int roll = daytimeRejection ? 0 : level.random.nextInt(3);
+        if (roll == 0) {
+            int snuffed = 0;
+            for (BlockPos bp : BlockPos.betweenClosed(center.offset(-5, -1, -5), center.offset(5, 2, 5))) {
+                BlockState st = level.getBlockState(bp);
+                if (st.getBlock() instanceof com.brianchirinos.witcheryexpansion.block.RitualFocusCandleBlock
+                        && st.getValue(com.brianchirinos.witcheryexpansion.block.RitualFocusCandleBlock.LIT)) {
+                    level.setBlockAndUpdate(bp, st.setValue(com.brianchirinos.witcheryexpansion.block.RitualFocusCandleBlock.LIT, false));
+                    snuffed++;
+                }
+            }
+            if (snuffed > 0) {
+                caster.displayClientMessage(Component.translatable("message.witchery_expansion.backfire_candles", snuffed)
+                        .withStyle(ChatFormatting.DARK_PURPLE), true);
+            }
+        } else if (roll == 1) {
+            for (int i = 0; i < 2; i++) {
+                var frog = EntityType.FROG.create(level);
+                if (frog != null) {
+                    frog.moveTo(center.getX() + 0.5 + (i == 0 ? -0.8 : 0.8), center.getY() + 2.2, center.getZ() + 0.5,
+                            level.random.nextFloat() * 360f, 0f);
+                    level.addFreshEntity(frog);
+                }
+            }
+            level.playSound(null, center, SoundEvents.FROG_AMBIENT, SoundSource.NEUTRAL, 1.0f, 0.9f);
+            caster.displayClientMessage(Component.translatable("message.witchery_expansion.backfire_toads")
+                    .withStyle(ChatFormatting.DARK_GREEN), true);
+        } else {
+            caster.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 70, 0, false, true));
+            caster.displayClientMessage(Component.translatable("message.witchery_expansion.backfire_mist")
+                    .withStyle(ChatFormatting.DARK_PURPLE), true);
+        }
+    }
+
+    private static float computeEffectiveRitualCost(ServerLevel level, ServerPlayer caster, ExpansionRite rite, int coopChanters) {
         float cost = rite.altarPowerCost();
         float discount = MagicDataProvider.get(caster).map(d -> d.getAltarCostReduction()).orElse(0f);
         int garments = com.brianchirinos.witcheryexpansion.integration.SeasonalSabbatHelper.countWornWitchGarments(caster);
         discount = Math.min(0.65f, discount + garments * 0.03f);
         cost *= (1.0f - discount);
+
+        if (coopChanters > 0) {
+            // -15% Altar cost per co-chanting witch around the circle (up to -45% for 3 sisters/players!)
+            cost *= (1.0f - Math.min(0.45f, coopChanters * 0.15f));
+        }
 
         var season = com.brianchirinos.witcheryexpansion.integration.SeasonalSabbatHelper.getCurrentSeason(level);
         if ((season == com.brianchirinos.witcheryexpansion.integration.SeasonalSabbatHelper.Season.SPRING && rite.affinity() == Affinity.NATURE)
@@ -969,8 +1081,10 @@ public final class RiteRegistry {
                     + " (faltan " + missing + " glifos marcados con polvo luminoso). Requiere " + rite.describeCircleRequirement() + ".").withStyle(ChatFormatting.YELLOW));
             return false;
         }
-        float effectiveCost = computeEffectiveRitualCost(level, caster, rite);
+        List<LivingEntity> chanters = findCooperativeCovenChanters(level, center, caster);
+        float effectiveCost = computeEffectiveRitualCost(level, caster, rite, chanters.size());
         if (!WitcheryCompat.consumeAltarPower(level, center, effectiveCost)) {
+            triggerFolkloreBackfire(level, center, caster, rite, false);
             float avail = WitcheryCompat.getAvailableAltarPower(level, center);
             String diag = avail < 0f
                     ? "Sin Altar en rango ≤16"
@@ -979,6 +1093,7 @@ public final class RiteRegistry {
                     + " (" + diag + ").").withStyle(ChatFormatting.RED));
             return false;
         }
+        emitCooperativeCovenBeams(level, center, caster, chanters);
         notifySabbatResonanceIfActive(level, caster, rite);
         return true;
     }

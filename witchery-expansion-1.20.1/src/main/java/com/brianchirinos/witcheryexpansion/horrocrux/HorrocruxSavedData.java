@@ -118,6 +118,13 @@ public class HorrocruxSavedData extends SavedData {
         return byOwner.get(uuid);
     }
 
+    public AnchoredHorrocrux getAt(String dimId, BlockPos pos) {
+        for (AnchoredHorrocrux e : byOwner.values()) {
+            if (e.dimensionId.equals(dimId) && e.pos.equals(pos)) return e;
+        }
+        return null;
+    }
+
     public Collection<AnchoredHorrocrux> getAll() {
         return Collections.unmodifiableCollection(byOwner.values());
     }

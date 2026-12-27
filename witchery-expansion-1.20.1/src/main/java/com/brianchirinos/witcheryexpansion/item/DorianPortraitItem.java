@@ -71,13 +71,18 @@ public class DorianPortraitItem extends Item {
     }
 
     /**
-     * Called periodically from ModEvents.onPlayerTick for bound portraits in inventory.
+     * Called periodically from ModEvents.onPlayerTick for bound portraits in inventory OR Curios slots!
      */
     public static void tickInventory(ServerPlayer player) {
         ServerLevel level = player.serverLevel();
+        java.util.List<ItemStack> candidates = new java.util.ArrayList<>(
+                com.brianchirinos.witcheryexpansion.integration.CuriosCompat.findEquippedStacks(
+                        player, s -> s.getItem() instanceof DorianPortraitItem));
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
-            ItemStack stack = player.getInventory().getItem(i);
-            if (!(stack.getItem() instanceof DorianPortraitItem)) continue;
+            ItemStack st = player.getInventory().getItem(i);
+            if (st.getItem() instanceof DorianPortraitItem) candidates.add(st);
+        }
+        for (ItemStack stack : candidates) {
             CompoundTag tag = stack.getTag();
             if (tag == null || !tag.hasUUID(TAG_OWNER_UUID)) continue;
             UUID ownerId = tag.getUUID(TAG_OWNER_UUID);

@@ -136,10 +136,111 @@ public final class EcologyAndSanctuaryEvents {
             }
         }
 
-        // Every 5 seconds: subtle vanilla ecology reactions (non-OP, cozy atmosphere + real trade-offs)
+        // Every 5 seconds: subtle vanilla ecology reactions + Familiar Omens!
         if (sp.tickCount % 100 == 0) {
             applyEcologyReactions(sl, sp);
+            checkFamiliarOmens(sl, sp, dim);
         }
+    }
+
+    /**
+     * Familiar Omens: a witch with a bound Familiar (Cat, Owl, or Toad) receives subtle folklore warnings
+     * when Witch Hunters/Aurors, Rival Witches, or undiscovered Ley Nodes are nearby (rate-limited to 35s).
+     */
+    private static void checkFamiliarOmens(ServerLevel sl, ServerPlayer sp, String dim) {
+        long now = sl.getGameTime();
+        if (now - sp.getPersistentData().getLong("WITCLastFamiliarOmen") < 700L) return;
+
+        MagicDataProvider.get(sp).ifPresent(md -> {
+            String fam = md.getBoundFamiliarType();
+            if (fam.isEmpty()) return;
+            String famName = md.getFamiliarName().isBlank() ? "Familiar" : md.getFamiliarName();
+
+            // 1. Threat Omen: Witch Hunters, White Aurors, or Rival Coven Witches within 34 blocks
+            List<Mob> hunters = sl.getEntitiesOfClass(Mob.class, new AABB(sp.blockPosition()).inflate(34.0),
+                    m -> m.isAlive() && (WitcheryCompat.isWitchHunterEntity(m)
+                            || m instanceof com.brianchirinos.witcheryexpansion.entity.RivalWitchEntity));
+            if (!hunters.isEmpty()) {
+                sp.getPersistentData().putLong("WITCLastFamiliarOmen", now);
+                Mob threat = hunters.get(0);
+                var sound = switch (fam) {
+                    case "cat" -> SoundEvents.CAT_HISS;
+                    case "owl" -> SoundEvents.PARROT_IMITATE_PHANTOM;
+                    default -> SoundEvents.FROG_HURT;
+                };
+                sl.playSound(null, sp.blockPosition(), sound, SoundSource.PLAYERS, 0.85f, 1.1f);
+                sl.sendParticles(ParticleTypes.WITCH, sp.getX(), sp.getY() + 1.3, sp.getZ(), 8, 0.3, 0.3, 0.3, 0.02);
+                sp.displayClientMessage(Component.translatable("message.witchery_expansion.familiar_omen_threat",
+                                famName, threat.getName().getString(), Math.round(sp.distanceTo(threat)))
+                        .withStyle(ChatFormatting.GOLD), true);
+                return;
+            }
+
+            // 2. Ley Node Omen: Owl or Cat senses an active Ley Node within 28 blocks
+            LegacyWorldSavedData.LeyNode node = LegacyWorldSavedData.get(sl).findNearbyLeyNode(dim, sp.blockPosition(), 28.0);
+            if (node != null && sp.blockPosition().distSqr(node.pos()) > 64.0) {
+                sp.getPersistentData().putLong("WITCLastFamiliarOmen", now + 500L);
+                var sound = "cat".equals(fam) ? SoundEvents.CAT_PURR : SoundEvents.AMETHYST_BLOCK_CHIME;
+                sl.playSound(null, sp.blockPosition(), sound, SoundSource.PLAYERS, 0.7f, 1.25f);
+                sp.displayClientMessage(Component.translatable("message.witchery_expansion.familiar_omen_ley",
+                                famName, node.affinityId())
+                        .withStyle(ChatFormatting.AQUA), true);
+            }
+        });
+    }
+
+    /**
+     * Wild Swamp Witch Kinship & Barter:
+     * - Wearing >= 2 Witchery garments (when NOT a White Witch / Auror) earns professional courtesy from vanilla Witches.
+     * - Right-clicking a peaceful vanilla Witch with an Emerald or Silver Witch Coin trades for rare swamp/Witchery reagents!
+     */
+    @SubscribeEvent
+    public static void onWildWitchBarter(PlayerInteractEvent.EntityInteract event) {
+        if (event.getLevel().isClientSide || event.getHand() != InteractionHand.MAIN_HAND) return;
+        if (!(event.getEntity() instanceof ServerPlayer sp)) return;
+        if (!(event.getTarget() instanceof net.minecraft.world.entity.monster.Witch witch)) return;
+
+        int garments = com.brianchirinos.witcheryexpansion.integration.SeasonalSabbatHelper.countWornWitchGarments(sp);
+        boolean isAuror = MagicDataProvider.get(sp).map(d -> d.getMajorPath() == MajorPath.WHITE_WITCH).orElse(false);
+        if (garments < 2 || isAuror) return;
+
+        ItemStack held = sp.getMainHandItem();
+        boolean validCoin = held.is(Items.EMERALD)
+                || held.is(com.brianchirinos.witcheryexpansion.item.ModItems.SILVER_WITCH_COIN.get())
+                || held.is(Items.GOLD_INGOT);
+        if (!validCoin) {
+            sp.displayClientMessage(Component.translatable("message.witchery_expansion.wild_witch_greet")
+                    .withStyle(ChatFormatting.LIGHT_PURPLE), true);
+            event.setCanceled(true);
+            return;
+        }
+
+        ServerLevel sl = sp.serverLevel();
+        long now = sl.getGameTime();
+        if (now - witch.getPersistentData().getLong("WITCLastBarter") < 200L) return;
+        witch.getPersistentData().putLong("WITCLastBarter", now);
+
+        if (!sp.getAbilities().instabuild) held.shrink(1);
+
+        int roll = sl.random.nextInt(5);
+        ItemStack gift = switch (roll) {
+            case 0 -> WitcheryCompat.createResolvedStack(2, Items.SPIDER_EYE, "witchery:seedsbelladonna", "witchery:belladonna_flower");
+            case 1 -> WitcheryCompat.createResolvedStack(2, Items.BEETROOT_SEEDS, "witchery:seedsmandrake", "witchery:mandrake_root");
+            case 2 -> WitcheryCompat.createResolvedStack(2, Items.LILY_PAD, "witchery:seedsartichoke", "witchery:spanishmoss");
+            case 3 -> WitcheryCompat.createResolvedStack(2, Items.RABBIT_FOOT, "witchery:bat_wool", "witchery:dog_tongue");
+            default -> WitcheryCompat.createResolvedStack(2, Items.GLOWSTONE_DUST, "witchery:mutandis", "witchery:whiff_of_magic");
+        };
+
+        ItemEntity drop = new ItemEntity(sl, witch.getX(), witch.getY() + 1.1, witch.getZ(), gift);
+        net.minecraft.world.phys.Vec3 push = sp.position().subtract(witch.position()).normalize().scale(0.25);
+        drop.setDeltaMovement(push.x, 0.2, push.z);
+        sl.addFreshEntity(drop);
+        sl.playSound(null, witch.blockPosition(), SoundEvents.WITCH_CELEBRATE, SoundSource.NEUTRAL, 0.9f, 1.15f);
+        sl.sendParticles(ParticleTypes.WITCH, witch.getX(), witch.getY() + 1.3, witch.getZ(), 14, 0.35, 0.4, 0.35, 0.04);
+        sp.displayClientMessage(Component.translatable("message.witchery_expansion.wild_witch_barter",
+                        gift.getCount(), gift.getHoverName().getString())
+                .withStyle(ChatFormatting.GREEN), true);
+        event.setCanceled(true);
     }
 
     private static void tickBoundHobgoblinFarming(ServerLevel sl, ServerPlayer sp, String dim) {
@@ -383,6 +484,14 @@ public final class EcologyAndSanctuaryEvents {
 
         MagicDataProvider.get(sp).ifPresent(md -> {
             MajorPath path = md.getMajorPath();
+            if (mob instanceof net.minecraft.world.entity.monster.Witch
+                    && path != MajorPath.WHITE_WITCH
+                    && com.brianchirinos.witcheryexpansion.integration.SeasonalSabbatHelper.countWornWitchGarments(sp) >= 2
+                    && sp.getLastHurtByMob() != mob
+                    && mob.getLastHurtByMob() != sp) {
+                event.setCanceled(true);
+                return;
+            }
             if (mob instanceof Phantom && (md.getAffinity(Affinity.SPIRIT) >= AFFINITY_THRESHOLD || path == MajorPath.SPIRIT_WALKER)) {
                 if (sp.getLastHurtByMob() != mob) event.setCanceled(true);
             } else if (mob instanceof Wolf && path == MajorPath.WEREWOLF) {

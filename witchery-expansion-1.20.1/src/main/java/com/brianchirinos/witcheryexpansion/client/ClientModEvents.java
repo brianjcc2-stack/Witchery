@@ -62,6 +62,13 @@ public final class ClientModEvents {
             "key.categories.witchery_expansion"
     );
 
+    public static final KeyMapping ACTIVATE_RELIC_KEY = new KeyMapping(
+            "key.witchery_expansion.activate_curio_relic",
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_Z,
+            "key.categories.witchery_expansion"
+    );
+
     private static final Map<ActiveMorph, LivingEntity> PROXY_MORPH_ENTITIES = new EnumMap<>(ActiveMorph.class);
 
     private ClientModEvents() {
@@ -81,6 +88,7 @@ public final class ClientModEvents {
         public static void registerKeyMappings(RegisterKeyMappingsEvent event) {
             event.register(OPEN_GRIMOIRE_KEY);
             event.register(TOGGLE_MORPH_KEY);
+            event.register(ACTIVATE_RELIC_KEY);
         }
 
         @SubscribeEvent
@@ -245,6 +253,12 @@ public final class ClientModEvents {
             while (TOGGLE_MORPH_KEY.consumeClick()) {
                 if (mc.player != null && mc.screen == null) {
                     ModNetwork.CHANNEL.sendToServer(new ToggleMorphPacket());
+                }
+            }
+
+            while (ACTIVATE_RELIC_KEY.consumeClick()) {
+                if (mc.player != null && mc.screen == null) {
+                    ModNetwork.CHANNEL.sendToServer(new com.brianchirinos.witcheryexpansion.network.ActivateCurioRelicPacket());
                 }
             }
 

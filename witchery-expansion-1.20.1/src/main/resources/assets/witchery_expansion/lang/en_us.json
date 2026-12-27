@@ -927,5 +927,22 @@
   "message.witchery_expansion.level_up": "★ You reached Witchcraft Level %s! (+1 Skill Point in Grimoire)",
   "message.witchery_expansion.notoriety_villager_flee": "☠ The villager flees in terror from your dark aura (Notoriety %s/100).",
   "message.witchery_expansion.notoriety_villager_tax": "⚠ Villagers distrust your Notoriety (%s/100) and raise their prices.",
-  "message.witchery_expansion.sabbat_resonance": "☾ Astral Resonance active: %s (reduced Altar cost & bonus ritual XP)"
+  "message.witchery_expansion.sabbat_resonance": "☾ Astral Resonance active: %s (reduced Altar cost & bonus ritual XP)",
+  "key.witchery_expansion.activate_curio_relic": "Activate Equipped Talisman / Compass (Curios)",
+  "message.witchery_expansion.curio_relic_none": "No Pocket Talisman or Dowsing Compass equipped in Curios / Offhand.",
+  "jade.witchery_expansion.altar_reserve": "✦ Addon Reserve: %s / %s  (Scale +%s, Range +%s)",
+  "jade.witchery_expansion.chalice_portkey": "🌀 Portkey Chalice → (%s, %s, %s) [%s]",
+  "jade.witchery_expansion.deity_rank": "Your Devotion Rank: %s / 4 (RC: talk | Shift+RC: pray/miracle)",
+  "jade.witchery_expansion.horrocrux_aura": "☠ Anchored Horrocrux Reliquary (holds soul fragments)",
+  "jei.witchery_expansion.category.cauldron_brewing": "Witch's Cauldron: Effects & Ingredients",
+  "jei.witchery_expansion.category.circle_rituals": "Circle Magic: Coven Rites",
+  "jei.witchery_expansion.category.arcane_tailoring": "Spinning Wheel: Arcane Tailoring & Stitches",
+  "message.witchery_expansion.coven_coop_chant": "✦ Coven Chant! %s witch(es) join their voices to the circle (-%s%% Altar cost).",
+  "message.witchery_expansion.backfire_candles": "💨 Ritual Backfire! An icy gust snuffs out %s circle candle(s).",
+  "message.witchery_expansion.backfire_toads": "🐸 Ritual Backfire! Croaking frogs tumble out of the purple smoke.",
+  "message.witchery_expansion.backfire_mist": "🌫 Ritual Backfire! A shadowy mist briefly clouds your sight.",
+  "message.witchery_expansion.familiar_omen_threat": "🐾 [Omen from %s] Danger nearby! Senses %s at %s m.",
+  "message.witchery_expansion.familiar_omen_ley": "🐾 [Omen from %s] Senses the current of a Ley Node (%s) nearby.",
+  "message.witchery_expansion.wild_witch_greet": "“I recognize your attire, sister. Offer an Emerald or Silver Witch Coin if you seek rare herbs.”",
+  "message.witchery_expansion.wild_witch_barter": "🧪 The swamp witch accepts your tribute and tosses you %s× %s."
 }

@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "witchery_expansion:pocket_talisman",
+    "witchery_expansion:dowsing_compass",
+    {
+      "id": "witchery:voodoo_poppet",
+      "required": false
+    }
+  ]
+}

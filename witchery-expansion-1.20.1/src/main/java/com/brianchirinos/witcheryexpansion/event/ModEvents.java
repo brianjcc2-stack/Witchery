@@ -309,8 +309,9 @@ public final class ModEvents {
 
         if (sp.tickCount % 40 != 0) return;
 
-        // Tick summoned Animagus / Spirit / Dark Acolyte allies
+        // Tick summoned Animagus / Spirit / Dark Acolyte allies & Dorian Portrait (inventory + Curios!)
         AnimagusSubsystem.tickSummonedPack(sp);
+        com.brianchirinos.witcheryexpansion.item.DorianPortraitItem.tickInventory(sp);
 
         MagicDataProvider.get(sp).ifPresent(data -> {
             // Passive Infusion Energy regeneration

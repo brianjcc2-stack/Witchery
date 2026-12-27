@@ -927,5 +927,22 @@
   "message.witchery_expansion.level_up": "★ ¡Has ascendido al Nivel de Brujería %s! (+1 Punto en el Grimorio)",
   "message.witchery_expansion.notoriety_villager_flee": "☠ El aldeano huye aterrorizado de tu aura oscura (Notoriedad %s/100).",
   "message.witchery_expansion.notoriety_villager_tax": "⚠ Los aldeanos recelan de tu Notoriedad (%s/100) y encarecen sus tratos.",
-  "message.witchery_expansion.sabbat_resonance": "☾ Resonancia Astral activa: %s (coste de Altar reducido y +XP ritual)"
+  "message.witchery_expansion.sabbat_resonance": "☾ Resonancia Astral activa: %s (coste de Altar reducido y +XP ritual)",
+  "key.witchery_expansion.activate_curio_relic": "Activar Talismán / Brújula Equipada (Curios)",
+  "message.witchery_expansion.curio_relic_none": "No llevas ningún Talismán de Bolsillo o Brújula de Zahorí equipada en Curios / Mano Secundaria.",
+  "jade.witchery_expansion.altar_reserve": "✦ Reserva del Addon: %s / %s  (Escala +%s, Rango +%s)",
+  "jade.witchery_expansion.chalice_portkey": "🌀 Cáliz Traslador → (%s, %s, %s) [%s]",
+  "jade.witchery_expansion.deity_rank": "Tu Rango de Devoción: %s / 4 (Clic: hablar | Shift+Clic: rezar/milagro)",
+  "jade.witchery_expansion.horrocrux_aura": "☠ Filacteria de Horrocrux anclada (contiene fragmentos de alma)",
+  "jei.witchery_expansion.category.cauldron_brewing": "Caldero de Bruja: Efectos e Ingredientes",
+  "jei.witchery_expansion.category.circle_rituals": "Magia de Círculos: Ritos del Aquelarre",
+  "jei.witchery_expansion.category.arcane_tailoring": "Rueca Bruja: Sastrería y Bordados Arcanos",
+  "message.witchery_expansion.coven_coop_chant": "✦ ¡Cántico del Aquelarre! %s bruja(s) unen su voz al círculo (-%s%% coste de Altar).",
+  "message.witchery_expansion.backfire_candles": "💨 ¡Contragolpe ritual! Un soplo helado apaga %s vela(s) del círculo.",
+  "message.witchery_expansion.backfire_toads": "🐸 ¡Contragolpe ritual! Del humo púrpura caen sapos croando sobre el círculo.",
+  "message.witchery_expansion.backfire_mist": "🌫 ¡Contragolpe ritual! Una niebla sombría envuelve brevemente tu vista.",
+  "message.witchery_expansion.familiar_omen_threat": "🐾 [Presagio de %s] ¡Peligro cerca! Detecta a %s a %s m.",
+  "message.witchery_expansion.familiar_omen_ley": "🐾 [Presagio de %s] Percibe la corriente de un Nodo Ley (%s) en las cercanías.",
+  "message.witchery_expansion.wild_witch_greet": "«Reconozco tus vestiduras, hermana. Dame una Esmeralda u Óbolo de Plata si buscas hierbas raras.»",
+  "message.witchery_expansion.wild_witch_barter": "🧪 La bruja del pantano acepta tu tributo y te arroja %s× %s."
 }

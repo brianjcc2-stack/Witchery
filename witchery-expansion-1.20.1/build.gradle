@@ -54,16 +54,30 @@ repositories {
     flatDir {
         dir 'libs'
     }
+    flatDir {
+        dir '../server-1.20.1/mods'
+    }
 }
 
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     compileOnly 'org.spongepowered:mixin:0.8.5'
 
-    // Automatically loads jars in libs/ (AuramMods/Witchery 1.0.7 has no external mandatory deps)
+    // Mandatory base mod: AuramMods/Witchery 1.0.7
     fileTree(dir: 'libs', include: ['*.jar']).each { jarFile ->
         String baseName = jarFile.name.replaceFirst(/\.jar$/, '')
         implementation fg.deobf("local:${baseName}:1.0")
+    }
+
+    // Optional soft-integration APIs installed on the server (Jade, JEI, Curios) — compileOnly, never bundled!
+    if (file('../server-1.20.1/mods/Jade-1.20.1-Forge-11.13.4.jar').exists()) {
+        compileOnly fg.deobf("local:Jade-1.20.1-Forge-11.13.4:1.0")
+    }
+    if (file('../server-1.20.1/mods/jei-1.20.1-forge-15.75.0.244.jar').exists()) {
+        compileOnly fg.deobf("local:jei-1.20.1-forge-15.75.0.244:1.0")
+    }
+    if (file('../server-1.20.1/mods/curios-forge-5.14.1+1.20.1.jar').exists()) {
+        compileOnly fg.deobf("local:curios-forge-5.14.1+1.20.1:1.0")
     }
 }
 

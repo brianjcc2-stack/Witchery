@@ -65,12 +65,16 @@ public class DowsingCompassItem extends Item {
         if (level.isClientSide || !(player instanceof ServerPlayer sp)) {
             return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
         }
+        return activateStack(sp, stack) ? InteractionResultHolder.consume(stack) : InteractionResultHolder.fail(stack);
+    }
 
+    public static boolean activateStack(ServerPlayer sp, ItemStack stack) {
+        Level level = sp.level();
         CompoundTag tag = stack.getTag();
         if (tag == null || !tag.contains(TAG_TARGET_X)) {
             sp.displayClientMessage(Component.translatable("message.witchery_expansion.dowsing.unattuned")
                     .withStyle(ChatFormatting.YELLOW), true);
-            return InteractionResultHolder.fail(stack);
+            return false;
         }
 
         String targetDim = tag.getString(TAG_TARGET_DIM);
@@ -78,7 +82,7 @@ public class DowsingCompassItem extends Item {
         if (!currentDim.equals(targetDim)) {
             sp.displayClientMessage(Component.translatable("message.witchery_expansion.dowsing.wrong_dim", targetDim)
                     .withStyle(ChatFormatting.RED), true);
-            return InteractionResultHolder.fail(stack);
+            return false;
         }
 
         int tx = tag.getInt(TAG_TARGET_X);
@@ -95,7 +99,7 @@ public class DowsingCompassItem extends Item {
             sp.sendSystemMessage(Component.translatable("message.witchery_expansion.dowsing.arrived", name)
                     .withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD));
             stack.shrink(1);
-            return InteractionResultHolder.consume(stack);
+            return true;
         }
 
         Vec3 dir = new Vec3(dx, 0.0, dz).normalize();
@@ -112,7 +116,7 @@ public class DowsingCompassItem extends Item {
         int charges = tag.getInt(TAG_CHARGES) - 1;
         tag.putInt(TAG_CHARGES, charges);
         sl.playSound(null, sp.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.65f, 1.2f);
-        sp.getCooldowns().addCooldown(this, 60);
+        sp.getCooldowns().addCooldown(stack.getItem(), 60);
 
         sp.displayClientMessage(Component.translatable("message.witchery_expansion.dowsing.bearing",
                         name, bearing, Math.round(dist), Math.max(0, charges))
@@ -123,7 +127,7 @@ public class DowsingCompassItem extends Item {
                     .withStyle(ChatFormatting.GRAY));
             stack.shrink(1);
         }
-        return InteractionResultHolder.consume(stack);
+        return true;
     }
 
     private static String cardinalBearing(double dx, double dz) {

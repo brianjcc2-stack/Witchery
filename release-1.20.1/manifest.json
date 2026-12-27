@@ -2,9 +2,9 @@
     "mod_id": "witchery_expansion",
     "minecraft_version": "1.20.1",
     "forge_version": "47.4.10",
-    "version": "0.1.27-alpha",
-    "sha256": "70feebf1416f85cfecd8b6aa61bd218833f46926c4fc1e49059dba32bb357b85",
-    "timestamp": 1798384188015,
+    "version": "0.1.28-alpha",
+    "sha256": "8b8074e34538122a9907f3205bf1e01fd22f99ee955bd71c14ef224261c7b3c5",
+    "timestamp": 1798386310426,
     "jar_file": "witchery_expansion-1.20.1-latest.jar",
     "notes": "Deploy directo a Mac mini"
 }

@@ -12,7 +12,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 import java.util.Optional;
 
 public final class ModNetwork {
-    private static final String PROTOCOL = "4";
+    private static final String PROTOCOL = "5";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(WitcheryExpansion.MOD_ID, "main"),
             () -> PROTOCOL,
@@ -65,6 +65,10 @@ public final class ModNetwork {
         CHANNEL.registerMessage(nextId++, BabaYagaReplyPacket.class,
                 BabaYagaReplyPacket::encode, BabaYagaReplyPacket::decode,
                 BabaYagaReplyPacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+
+        CHANNEL.registerMessage(nextId++, ActivateCurioRelicPacket.class,
+                ActivateCurioRelicPacket::encode, ActivateCurioRelicPacket::decode,
+                ActivateCurioRelicPacket::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
     }
 
     public static void syncToClient(ServerPlayer player) {

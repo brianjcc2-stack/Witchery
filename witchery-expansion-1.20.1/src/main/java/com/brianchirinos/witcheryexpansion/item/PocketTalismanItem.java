@@ -70,12 +70,15 @@ public class PocketTalismanItem extends Item {
         if (level.isClientSide || !(player instanceof ServerPlayer sp)) {
             return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
         }
+        return activateStack(sp, stack) ? InteractionResultHolder.consume(stack) : InteractionResultHolder.fail(stack);
+    }
 
+    public static boolean activateStack(ServerPlayer sp, ItemStack stack) {
         CompoundTag tag = stack.getTag();
         if (tag == null || !tag.contains(TAG_SPELL_ID)) {
             sp.displayClientMessage(Component.translatable("message.witchery_expansion.talisman.empty")
                     .withStyle(ChatFormatting.YELLOW), true);
-            return InteractionResultHolder.fail(stack);
+            return false;
         }
 
         String spellId = tag.getString(TAG_SPELL_ID);
@@ -83,15 +86,15 @@ public class PocketTalismanItem extends Item {
         if (charges <= 0 || !isAllowedSpell(spellId)) {
             sp.displayClientMessage(Component.translatable("message.witchery_expansion.talisman.spent")
                     .withStyle(ChatFormatting.GRAY), true);
-            return InteractionResultHolder.fail(stack);
+            return false;
         }
 
         boolean ok = SymbologyRegistry.castUtilityFromTalisman(sp, spellId);
-        if (!ok) return InteractionResultHolder.fail(stack);
+        if (!ok) return false;
 
         charges--;
         tag.putInt(TAG_CHARGES, charges);
-        sp.getCooldowns().addCooldown(this, 24);
+        sp.getCooldowns().addCooldown(stack.getItem(), 24);
         sp.serverLevel().playSound(null, sp.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.7f, 1.3f);
 
         if (charges <= 0) {
@@ -100,7 +103,7 @@ public class PocketTalismanItem extends Item {
             sp.sendSystemMessage(Component.translatable("message.witchery_expansion.talisman.spent")
                     .withStyle(ChatFormatting.GRAY));
         }
-        return InteractionResultHolder.consume(stack);
+        return true;
     }
 
     @Override

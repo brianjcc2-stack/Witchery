@@ -758,8 +758,10 @@ public final class NativeWitcheryEvents {
         long lastPoppetSave = player.getPersistentData().getLong("WITCPoppetScarUntil");
         if (lastPoppetSave > player.level().getGameTime()) return;
 
-        for (int i = 0; i < player.getInventory().items.size(); i++) {
-            ItemStack s = player.getInventory().items.get(i);
+        java.util.List<ItemStack> poppetSources = new java.util.ArrayList<>(
+                CuriosCompat.findEquippedStacks(player, WitcheryCompat::isExactVoodooPoppet));
+        poppetSources.addAll(player.getInventory().items);
+        for (ItemStack s : poppetSources) {
             // Only intercept native witchery:voodoo_poppet when configured with addon Death Ward mode
             if (WitcheryCompat.isExactVoodooPoppet(s)
                     && s.hasTag() && s.getTag().contains("PoppetMode")
