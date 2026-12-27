@@ -119,6 +119,10 @@ public class PlayerMagicData implements IPlayerMagicData {
 
     @Override
     public float getXpForNextLevel() {
+        // Smoother early initiation curve (Levels 1-12) so base Witchery onboarding feels rewarding without grinding
+        if (magicLevel <= 12) {
+            return Math.round(45f + (magicLevel - 1) * 32f + (float) Math.pow(magicLevel, 1.22) * 5f);
+        }
         return Math.round(60f + (magicLevel - 1) * 45f + (float) Math.pow(magicLevel, 1.35) * 8f);
     }
 

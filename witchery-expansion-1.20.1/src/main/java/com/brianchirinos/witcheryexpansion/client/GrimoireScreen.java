@@ -4,6 +4,7 @@ import com.brianchirinos.witcheryexpansion.capability.IPlayerMagicData;
 import com.brianchirinos.witcheryexpansion.capability.MagicDataProvider;
 import com.brianchirinos.witcheryexpansion.codex.CodexEntry;
 import com.brianchirinos.witcheryexpansion.codex.CodexRegistry;
+import com.brianchirinos.witcheryexpansion.codex.WitcheryGuideData;
 import com.brianchirinos.witcheryexpansion.coven.CovenTask;
 import com.brianchirinos.witcheryexpansion.coven.CovenTaskManager;
 import com.brianchirinos.witcheryexpansion.coven.SupremeWitchSavedData;
@@ -33,7 +34,7 @@ import java.util.List;
  * Simplified 4-tab Coven Grimoire UI:
  * 1. Historia  — Calm overview framed as Baba Yaga's Chronicle (current chapter + next step + key stats)
  * 2. Magia     — Sub-toggle between Vocaciones (branches & skills) and Sendas (major paths)
- * 3. Grimorio  — Sub-toggle between Simbología (69 spells) and Códice (lore & unlocks), 6 roomy rows/page
+ * 3. Grimorio  — Sub-toggle between Simbología (81 spells) and Códice (lore & unlocks), 6 roomy rows/page
  * 4. Aquelarre — Clean contract, weekly decree, coven count, and actions
  */
 public class GrimoireScreen extends Screen {
@@ -44,9 +45,15 @@ public class GrimoireScreen extends Screen {
         COVEN
     }
 
+    private enum BookSubtab {
+        SYMBOLOGY,
+        CODEX,
+        GUIDE
+    }
+
     private Tab activeTab = Tab.STORY;
     private boolean showPathsSubtab = false;   // Inside MAGIC tab
-    private boolean showCodexSubtab = false;   // Inside BOOK tab
+    private BookSubtab bookSubtab = BookSubtab.SYMBOLOGY; // Inside BOOK tab
 
     private MagicBranch selectedBranch = MagicBranch.ALCHEMY;
     private SymbologySpell.School selectedSchool = SymbologySpell.School.CHARMS;
@@ -58,12 +65,17 @@ public class GrimoireScreen extends Screen {
 
     private int symbologyPage = 0;
     private int codexPage = 0;
+    private int guidePage = 0;
 
     private EditBox babaInput;
     private static String lastBabaReply = "";
 
     public static void setBabaYagaReply(String reply) {
         lastBabaReply = reply == null ? "" : reply;
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.screen instanceof GrimoireScreen gs && gs.activeTab == Tab.STORY) {
+            gs.rebuildWidgets();
+        }
     }
 
     private int left;
@@ -71,6 +83,7 @@ public class GrimoireScreen extends Screen {
     private static final int PANEL_W = 408;
     private static final int PANEL_H = 236;
     private static final int ROWS_PER_PAGE = 6;
+    private static final int GUIDE_PER_PAGE = 2;
 
     public GrimoireScreen() {
         super(Component.translatable("screen.witchery_expansion.grimoire"));
@@ -121,11 +134,18 @@ public class GrimoireScreen extends Screen {
                 this.babaInput = new EditBox(this.font, left + 18, inputY, inputW, 18,
                         Component.literal("Pregunta a Baba Yaga"));
                 this.babaInput.setMaxLength(160);
-                this.babaInput.setHint(Component.literal("Pregunta: vampiro, expelliarmus, que hago..."));
+                this.babaInput.setHint(Component.literal("Pregunta: varita, altar, horno, vampiro..."));
                 this.addRenderableWidget(this.babaInput);
 
                 this.addRenderableWidget(Button.builder(Component.literal("Consultar"), b -> submitBabaQuestion())
                         .bounds(left + 18 + inputW + 6, inputY, 76, 18).build());
+
+                if (!lastBabaReply.isEmpty()) {
+                    this.addRenderableWidget(Button.builder(Component.literal("✕"), b -> {
+                        lastBabaReply = "";
+                        this.rebuildWidgets();
+                    }).bounds(left + PANEL_W - 32, top + 49, 14, 13).build());
+                }
             }
             case MAGIC -> {
                 Button vBtn = Button.builder(Component.literal("Vocaciones"), b -> {
@@ -150,23 +170,30 @@ public class GrimoireScreen extends Screen {
             }
             case BOOK -> {
                 Button sBtn = Button.builder(Component.literal("Simbología"), b -> {
-                    this.showCodexSubtab = false;
+                    this.bookSubtab = BookSubtab.SYMBOLOGY;
                     this.rebuildWidgets();
-                }).bounds(left + 10, top + 8, 86, 17).build();
-                sBtn.active = showCodexSubtab;
+                }).bounds(left + 10, top + 8, 82, 17).build();
+                sBtn.active = (bookSubtab != BookSubtab.SYMBOLOGY);
                 addRenderableWidget(sBtn);
 
                 Button cBtn = Button.builder(Component.literal("Códice"), b -> {
-                    this.showCodexSubtab = true;
+                    this.bookSubtab = BookSubtab.CODEX;
                     this.rebuildWidgets();
-                }).bounds(left + 100, top + 8, 70, 17).build();
-                cBtn.active = !showCodexSubtab;
+                }).bounds(left + 96, top + 8, 66, 17).build();
+                cBtn.active = (bookSubtab != BookSubtab.CODEX);
                 addRenderableWidget(cBtn);
 
-                if (showCodexSubtab) {
-                    initCodexWidgets();
-                } else {
-                    initSymbologyWidgets();
+                Button gBtn = Button.builder(Component.literal("Guía Base"), b -> {
+                    this.bookSubtab = BookSubtab.GUIDE;
+                    this.rebuildWidgets();
+                }).bounds(left + 166, top + 8, 78, 17).build();
+                gBtn.active = (bookSubtab != BookSubtab.GUIDE);
+                addRenderableWidget(gBtn);
+
+                switch (bookSubtab) {
+                    case SYMBOLOGY -> initSymbologyWidgets();
+                    case CODEX -> initCodexWidgets();
+                    case GUIDE -> initGuideWidgets();
                 }
             }
             case COVEN -> initCovenWidgets(data);
@@ -300,6 +327,16 @@ public class GrimoireScreen extends Screen {
         });
     }
 
+    private void initGuideWidgets() {
+        List<WitcheryGuideData.GuidePage> pages = WitcheryGuideData.all();
+        int maxPage = Math.max(0, (pages.size() - 1) / GUIDE_PER_PAGE);
+        addPagerButtons(top + 32, maxPage, guidePage, () -> {
+            if (guidePage > 0) guidePage--;
+        }, () -> {
+            if (guidePage < maxPage) guidePage++;
+        });
+    }
+
     private void addPagerButtons(int y, int maxPage, int currentPage, Runnable onPrev, Runnable onNext) {
         Button prev = Button.builder(Component.literal("◀"), b -> {
             onPrev.run();
@@ -427,10 +464,10 @@ public class GrimoireScreen extends Screen {
                     }
                 }
                 case BOOK -> {
-                    if (showCodexSubtab) {
-                        renderCodex(graphics, data);
-                    } else {
-                        renderSymbology(graphics, data);
+                    switch (bookSubtab) {
+                        case SYMBOLOGY -> renderSymbology(graphics, data);
+                        case CODEX -> renderCodex(graphics, data);
+                        case GUIDE -> renderGuide(graphics);
                     }
                 }
                 case COVEN -> renderCoven(graphics, data);
@@ -442,37 +479,41 @@ public class GrimoireScreen extends Screen {
 
     private void renderStory(GuiGraphics g, IPlayerMagicData data) {
         int x = left + 18;
-        int y = top + 18;
+        int y = top + 12;
         int cardW = PANEL_W - 36;
 
         // Clean Header
         g.drawString(font, "Grimorio de la Bruja", x, y, 0xE8D5FF);
         g.drawString(font, "Nivel " + data.getMagicLevel() + "  ·  Puntos: " + data.getSkillPoints(),
                 left + PANEL_W - 140, y, 0xFFD166);
-        y += 18;
+        y += 13;
 
         // XP bar
         float xpRatio = data.getXpForNextLevel() > 0 ? Math.min(1f, data.getXp() / data.getXpForNextLevel()) : 0f;
-        g.fill(x, y, x + cardW, y + 6, 0xFF2D2638);
-        g.fill(x, y, x + Math.round(cardW * xpRatio), y + 6, 0xFFC77DFF);
-        y += 10;
+        g.fill(x, y, x + cardW, y + 5, 0xFF2D2638);
+        g.fill(x, y, x + Math.round(cardW * xpRatio), y + 5, 0xFFC77DFF);
+        y += 9;
         g.drawString(font, String.format("XP: %.0f / %.0f   |   Infusión: %s (%.0f/%.0f)",
                 data.getXp(), data.getXpForNextLevel(),
                 localizeInfusion(data.getInfusionType()),
                 data.getInfusionEnergy(), data.getMaxInfusionEnergy()), x, y, 0xC8B8E0);
-        y += 22;
+        y += 14;
 
-        // Story Chapter Card — Crónicas de Baba Yaga (displays live reply when player asks her!)
+        // Story Chapter Card — Crónicas de Baba Yaga (roomy 100px box with scissor clipping!)
         String[] chapter = computeStoryChapter(data);
-        g.fill(x - 4, y - 4, x + cardW + 4, y + 60, 0x88241A32);
-        g.renderOutline(x - 4, y - 4, cardW + 8, 64, 0xFF6B4C93);
-        g.drawString(font, "✦ " + (lastBabaReply.isEmpty() ? chapter[0] : "Respuesta de Baba Yaga"), x + 4, y + 2, 0xFFD166);
+        int cardTop = y - 1;
+        int cardH = 100;
+        g.fill(x - 4, cardTop, x + cardW + 4, cardTop + cardH, 0x88241A32);
+        g.renderOutline(x - 4, cardTop, cardW + 8, cardH, 0xFF6B4C93);
+        g.drawString(font, "✦ " + (lastBabaReply.isEmpty() ? chapter[0] : "Respuesta de Baba Yaga"), x + 4, cardTop + 4, 0xFFD166);
         String body = lastBabaReply.isEmpty() ? chapter[1] : lastBabaReply;
-        g.drawWordWrap(font, Component.literal(body), x + 4, y + 15, cardW - 8, 0xEFE6FA);
+        g.enableScissor(x, cardTop + 16, x + cardW, cardTop + cardH - (lastBabaReply.isEmpty() ? 18 : 4));
+        g.drawWordWrap(font, Component.literal(body), x + 4, cardTop + 17, cardW - 8, 0xEFE6FA);
+        g.disableScissor();
         if (lastBabaReply.isEmpty()) {
-            g.drawString(font, "Siguiente: " + chapter[2], x + 4, y + 45, 0x80ED99);
+            g.drawString(font, "Siguiente: " + chapter[2], x + 4, cardTop + cardH - 14, 0x80ED99);
         }
-        y += 72;
+        y = cardTop + cardH + 9;
 
         // Clean 3-row Identity Summary
         String prim = data.getPrimarySpecialty() != null
@@ -590,6 +631,8 @@ public class GrimoireScreen extends Screen {
         int y = top + 58;
         List<SymbologySpell> spells = SymbologyRegistry.all().stream()
                 .filter(s -> s.school() == selectedSchool).toList();
+        int maxPage = Math.max(0, (spells.size() - 1) / ROWS_PER_PAGE);
+        drawPageLabel(g, symbologyPage + 1, maxPage + 1, top + 13);
         int start = symbologyPage * ROWS_PER_PAGE;
         int end = Math.min(spells.size(), start + ROWS_PER_PAGE);
 
@@ -609,19 +652,64 @@ public class GrimoireScreen extends Screen {
     private void renderCodex(GuiGraphics g, IPlayerMagicData data) {
         int x = left + 14;
         int y = top + 58;
+        int maxW = PANEL_W - 28;
         List<CodexEntry> list = CodexRegistry.all().stream()
                 .filter(e -> e.category() == selectedCategory).toList();
+        int maxPage = Math.max(0, (list.size() - 1) / ROWS_PER_PAGE);
+        drawPageLabel(g, codexPage + 1, maxPage + 1, top + 13);
         int start = codexPage * ROWS_PER_PAGE;
         int end = Math.min(list.size(), start + ROWS_PER_PAGE);
 
         for (int i = start; i < end; i++) {
             CodexEntry entry = list.get(i);
             boolean unlocked = data.hasCodexEntry(entry.id());
-            g.drawString(font, (unlocked ? "✔ " : "🔒 ") + Component.translatable(entry.getNameKey()).getString(),
-                    x, y, unlocked ? 0x6BFF8E : 0x8F859E);
-            g.drawString(font, Component.translatable(entry.getDescriptionKey()), x + 12, y + 10, 0xB8B8C8);
+            String title = (unlocked ? "✔ " : "🔒 ") + Component.translatable(entry.getNameKey()).getString();
+            g.drawString(font, title, x, y, unlocked ? 0x6BFF8E : 0x8F859E);
+
+            String origin = entry.loreOrigin();
+            if (origin != null && !origin.isBlank()) {
+                int avail = maxW - font.width(title) - 10;
+                if (avail > 35) {
+                    String clipped = font.plainSubstrByWidth(origin, avail);
+                    g.drawString(font, clipped, left + PANEL_W - 14 - font.width(clipped), y, 0xFFD166);
+                }
+            }
+            g.drawString(font, font.plainSubstrByWidth(Component.translatable(entry.getDescriptionKey()).getString(), maxW - 12),
+                    x + 12, y + 10, 0xB8B8C8);
             y += 28;
         }
+    }
+
+    private void renderGuide(GuiGraphics g) {
+        List<WitcheryGuideData.GuidePage> pages = WitcheryGuideData.all();
+        int maxPage = Math.max(0, (pages.size() - 1) / GUIDE_PER_PAGE);
+        g.drawString(font, "Referencia Rápida: Witchery Base + Expansion", left + 12, top + 36, 0xE8D5FF);
+        drawPageLabel(g, guidePage + 1, maxPage + 1, top + 13);
+
+        int x = left + 12;
+        int y = top + 51;
+        int cardW = PANEL_W - 24;
+        int cardH = 79;
+        int start = guidePage * GUIDE_PER_PAGE;
+        int end = Math.min(pages.size(), start + GUIDE_PER_PAGE);
+        for (int i = start; i < end; i++) {
+            WitcheryGuideData.GuidePage page = pages.get(i);
+            g.fill(x, y, x + cardW, y + cardH, 0x88241A32);
+            g.renderOutline(x, y, cardW, cardH, 0xFF6B4C93);
+            g.drawString(font, "✦ " + Component.translatable(page.titleKey()).getString(), x + 6, y + 5, 0xFFD166);
+            g.enableScissor(x + 4, y + 17, x + cardW - 4, y + cardH - 3);
+            g.drawWordWrap(font, Component.translatable(page.bodyKey()), x + 6, y + 18, cardW - 12, 0xEFE6FA);
+            g.disableScissor();
+            y += cardH + 5;
+        }
+
+        g.drawString(font, "Recetas clásicas de Witchery base; confirma ajustes del fork 1.20.1 en JEI.",
+                left + 12, top + PANEL_H - 14, 0x8F85A3);
+    }
+
+    private void drawPageLabel(GuiGraphics g, int current, int total, int y) {
+        String txt = "Pág. " + current + "/" + total;
+        g.drawString(font, txt, left + PANEL_W - 12 - font.width(txt), y, 0xC8B8E0);
     }
 
     private void renderCoven(GuiGraphics g, IPlayerMagicData data) {

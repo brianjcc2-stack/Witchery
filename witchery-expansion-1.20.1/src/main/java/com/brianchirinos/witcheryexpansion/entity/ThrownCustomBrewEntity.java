@@ -3,6 +3,7 @@ package com.brianchirinos.witcheryexpansion.entity;
 import com.brianchirinos.witcheryexpansion.brewing.BrewDispersalType;
 import com.brianchirinos.witcheryexpansion.capability.MagicDataProvider;
 import com.brianchirinos.witcheryexpansion.effect.ModEffects;
+import com.brianchirinos.witcheryexpansion.event.BrewEffectsHandler;
 import com.brianchirinos.witcheryexpansion.item.CustomBrewFlaskItem;
 import com.brianchirinos.witcheryexpansion.item.ModItems;
 import net.minecraft.ChatFormatting;
@@ -61,8 +62,14 @@ public class ThrownCustomBrewEntity extends ThrowableItemProjectile {
             powerMult += MagicDataProvider.get(p).map(d -> d.getBrewPowerBonus()).orElse(0f);
         }
 
-        int duration = Math.round(240 * powerMult);
-        int amp = powerMult >= 1.35f ? 1 : 0;
+        int duration = Math.min(1800, Math.round(240 * powerMult * CustomBrewFlaskItem.getDurationMultiplier(stack)));
+        int amp = Math.min(2, (powerMult >= 1.35f ? 1 : 0) + CustomBrewFlaskItem.getStrengthBonus(stack));
+
+        // Always execute instant world/utility/troll splash behavior (even without entities nearby!)
+        if (!isSpecialAction) {
+            com.brianchirinos.witcheryexpansion.event.TrollAndUtilityBrewEvents.onInstantBrewImpact(
+                    sl, blockPosition(), effectId, getOwner() instanceof LivingEntity o ? o : null, amp);
+        }
 
         switch (dispersal) {
             case CHAIN -> {
@@ -76,7 +83,7 @@ public class ThrownCustomBrewEntity extends ThrowableItemProjectile {
                     if (isSpecialAction) {
                         applyBrewAction(sl, actionName, t, getOwner() instanceof LivingEntity o ? o : null, duration, amp);
                     } else {
-                        t.addEffect(new MobEffectInstance(effect, duration, amp));
+                        applyEffectWithAttribution(t, effect, duration, amp, getOwner());
                     }
                     for (int s = 0; s < 5; s++) {
                         double f = s / 5.0;
@@ -121,7 +128,7 @@ public class ThrownCustomBrewEntity extends ThrowableItemProjectile {
                     if (isSpecialAction) {
                         applyBrewAction(sl, actionName, victim, getOwner() instanceof LivingEntity o ? o : null, Math.round(duration * 1.25f), amp);
                     } else {
-                        victim.addEffect(new MobEffectInstance(effect, Math.round(duration * 1.25f), amp));
+                        applyEffectWithAttribution(victim, effect, Math.round(duration * 1.25f), amp, getOwner());
                     }
                 }
                 if (isSpecialAction && enemies.isEmpty() && getOwner() instanceof LivingEntity self) {
@@ -260,6 +267,16 @@ public class ThrownCustomBrewEntity extends ThrowableItemProjectile {
             }
             default -> target.addEffect(new MobEffectInstance(ModEffects.FRAILTY.get(), duration, amp));
         }
+    }
+
+    public static void applyEffectWithAttribution(LivingEntity target, MobEffect effect, int duration, int amp,
+                                                  net.minecraft.world.entity.Entity caster) {
+        if (effect == ModEffects.DELAYED_HEX.get()) {
+            BrewEffectsHandler.tagHexCaster(target, caster);
+        } else if (effect == ModEffects.SIREN_SONG.get()) {
+            BrewEffectsHandler.tagSirenSource(target, caster);
+        }
+        target.addEffect(new MobEffectInstance(effect, duration, amp));
     }
 
     public static MobEffect resolveEffect(String id) {

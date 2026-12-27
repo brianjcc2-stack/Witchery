@@ -30,6 +30,7 @@ public class WitcheryExpansion {
         ModBlocks.register(modBus);
         ModItems.register(modBus);
         ModEntities.register(modBus);
+        com.brianchirinos.witcheryexpansion.world.ModFeatures.register(modBus);
 
         ModLoadingContext.get().registerConfig(Type.COMMON, ModConfig.COMMON_SPEC);
         modBus.addListener(this::commonSetup);

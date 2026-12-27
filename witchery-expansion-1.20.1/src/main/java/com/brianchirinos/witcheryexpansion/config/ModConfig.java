@@ -17,6 +17,8 @@ public final class ModConfig {
     public static final ForgeConfigSpec.ConfigValue<String> UPDATE_GITHUB_REPO;
     public static final ForgeConfigSpec.ConfigValue<String> UPDATE_GITHUB_BRANCH;
     public static final ForgeConfigSpec.ConfigValue<String> CUSTOM_UPDATE_URL;
+    public static final ForgeConfigSpec.BooleanValue ENABLE_BASE_WITCHERY_AUTO_UPDATE;
+    public static final ForgeConfigSpec.ConfigValue<String> BASE_WITCHERY_GITHUB_REPO;
 
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
@@ -61,6 +63,12 @@ public final class ModConfig {
         CUSTOM_UPDATE_URL = builder
                 .comment("Optional custom HTTP/HTTPS base URL or manifest.json URL for self-hosted online addon updates (overrides GitHub when non-empty).")
                 .define("customUpdateUrl", "");
+        ENABLE_BASE_WITCHERY_AUTO_UPDATE = builder
+                .comment("Automatically check and stage official upstream AuramMods/Witchery releases directly from GitHub Releases (no redistribution).")
+                .define("enableBaseWitcheryAutoUpdate", true);
+        BASE_WITCHERY_GITHUB_REPO = builder
+                .comment("GitHub owner/repository hosting official upstream base Witchery Forge 1.20.1 releases.")
+                .define("baseWitcheryGithubRepo", "AuramMods/Witchery");
         builder.pop();
 
         COMMON_SPEC = builder.build();

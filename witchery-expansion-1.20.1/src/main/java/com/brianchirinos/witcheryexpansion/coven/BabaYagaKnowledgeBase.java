@@ -20,13 +20,13 @@ import java.util.stream.Collectors;
  * In-memory encyclopedia / RAG grounding engine for Baba Yaga.
  * Dynamically indexes:
  *  - All 38 real addon crafting recipes (data/witchery_expansion/baba_recipes_index.txt)
- *  - All 69 Symbology spells (SymbologyRegistry)
+ *  - All 81 Symbology spells (SymbologyRegistry)
  *  - All Codex entries & 38 Cauldron brews (CodexRegistry)
  *  - All Rituals (RiteRegistry)
  *  - Core Witchery base mechanics (Witches' Oven, Distillery, Altar, Chalks, Poppets, Spirit World, Bosses)
  */
 public final class BabaYagaKnowledgeBase {
-    private record Entry(String keywords, String fact, boolean isWitcheryBase) {
+    private record Entry(Set<String> tokens, String keywordsNorm, String fact, int priority) {
     }
 
     private static final List<Entry> ENTRIES = new ArrayList<>();
@@ -36,7 +36,28 @@ public final class BabaYagaKnowledgeBase {
             "el", "la", "los", "las", "un", "una", "unos", "unas", "de", "del", "al", "en", "y", "o",
             "que", "como", "para", "por", "con", "sin", "es", "son", "se", "me", "mi", "tu", "su",
             "cual", "donde", "dame", "dime", "sobre", "hay", "mas", "muy", "este", "esta", "eso",
-            "todo", "toda", "puede", "puedo", "hacer", "hace", "sirve", "funciona", "baba", "yaga"
+            "todo", "toda", "puede", "puedo", "hacer", "hace", "sirve", "funciona", "baba", "yaga",
+            "mis", "tus", "sus", "ese", "esa", "algo", "aqui", "cuales"
+    );
+
+    private static final Map<String, List<String>> SYNONYMS = Map.ofEntries(
+            Map.entry("varita", List.of("mystic", "branch", "rama", "mistica")),
+            Map.entry("baston", List.of("mystic", "branch", "rama", "mistica")),
+            Map.entry("wand", List.of("mystic", "branch", "rama", "mistica")),
+            Map.entry("marmita", List.of("caldero", "kettle")),
+            Map.entry("pocion", List.of("brebaje", "brew")),
+            Map.entry("pociones", List.of("brebaje", "brew")),
+            Map.entry("vudu", List.of("poppet", "taglock", "muneco")),
+            Map.entry("muneco", List.of("poppet", "vudu")),
+            Map.entry("horno", List.of("witches", "oven", "humos")),
+            Map.entry("sueno", List.of("spirit", "world", "sleeping")),
+            Map.entry("daga", List.of("arthana")),
+            Map.entry("cuchillo", List.of("boline")),
+            Map.entry("empezar", List.of("primeros", "pasos", "guia")),
+            Map.entry("iniciar", List.of("primeros", "pasos", "guia")),
+            Map.entry("crear", List.of("receta", "craftear", "hacer")),
+            Map.entry("fabricar", List.of("receta", "craftear", "hacer")),
+            Map.entry("crafteo", List.of("receta", "craftear"))
     );
 
     private BabaYagaKnowledgeBase() {
@@ -63,7 +84,8 @@ public final class BabaYagaKnowledgeBase {
                 while ((line = br.readLine()) != null) {
                     String[] parts = line.split("\\|", 4);
                     if (parts.length == 4) {
-                        addBase(parts[0] + " " + parts[1] + " " + parts[2] + " " + parts[3], parts[3]);
+                        int prio = "BASE_GUIDE".equals(parts[0]) ? 2 : 1;
+                        addWithPriority(parts[0] + " " + parts[1] + " " + parts[2] + " " + parts[3], parts[3], prio);
                     }
                 }
             }
@@ -97,7 +119,7 @@ public final class BabaYagaKnowledgeBase {
             add("hechizo conjuro magia simbologia trazo " + sp.id() + " " + sp.displayName() + " " + sp.school().label + " " + sp.summary(), fact);
         }
         add("hechizo mas poderoso fuerte letal daño mejor avada kedavra",
-                "El hechizo más poderoso y letal de Simbología es Avada Kedavra (Artes Prohibidas, trazo ↓ → ↓ ← ↓, coste 65⚡, nodo curse_dementor): rayo esmeralda que mata a objetivos <=80 HP y puede desatar Priori Incantatem. En área destacan Bombarda Maxima (→ ↓ → ↑) y Fiendfyre (↑ → ↑ →).");
+                "El hechizo más poderoso y letal de Simbología es Avada Kedavra (Artes Prohibidas, trazo ↓ → → ↑ ↑ ← ← ← ← ↓ ↓ →, coste 65⚡, nodo curse_dementor): rayo esmeralda que mata a objetivos <=80 HP y puede desatar Priori Incantatem. En área destacan Bombarda Maxima (↓ ↑ ← → ↑ ↓) y Fiendfyre (↑ → ↑ →).");
     }
 
     private static void loadRitualEntries() {
@@ -127,75 +149,70 @@ public final class BabaYagaKnowledgeBase {
     }
 
     private static void loadCoreWitcheryEncyclopedia() {
-        add("horno brujas witches oven humos fume clay jar tarro arcilla",
-                "El Horno de Brujas (Witches' Oven) funde comida, troncos y brotes generando Humos mágicos si colocas Tarros de Arcilla (Clay Jars) vacíos dentro: p. ej. Aliento de la Diosa (Abedul), Hedor de la Desgracia (Roble), Soplo de Magia (Pino/Spruce) u Olor de Pureza (Hierba/Flores). Sirve para empezar en destilación y brebajes.");
-        add("destileria distillery destilacion tarro",
-                "La Destilería (Distillery) de Witchery procesa humos y reactivos (como Ceniza de Madera, Olor de Pureza, Lágrima de Ghast o Piedra Luminosa) para crear ingredientes avanzados como Piedra de Poder, Polvo de Diamante o Escencia del Otro Lado.");
-        add("altar energia poder naturaleza plantas flores arboles",
-                "El Altar de Witchery absorbe energía de plantas, flores, cultivos, árboles y hierbas cercanas. Se potencia colocando encima: Candelabro/Vela, Cáliz, Cráneo/Calavera, Huevo de Dragón o Pentáculo.");
-        add("caldero brebaje brew pocion custom receta frasco",
-                "En el Caldero caliente (con agua sobre fuego, fogata o Vela Ritual), los brebajes custom se preparan sosteniendo un Frasco de Cristal en la mano principal y el catalizador simbólico en la secundaria (ej. Nenúfar=Caminar sobre el Agua, Manzana Dorada=Tregua de Criaturas, Crema de Magma=Aliento de Lava, Pluma=Alas de Papel, Escudo=Imán de Flechas).");
         add("pocion brebaje mas poderosa fuerte mejor combate utilidad",
                 "No existe una única poción más poderosa en Witchery: depende del uso. En combate destacan Reflejar Daño, Reflejar Proyectiles, Absorber Magia y Armas Envenenadas; en control Inhibición Ender y Polimorfismo; en utilidad Caminar sobre el Agua, Tregua de Criaturas y Sueño.");
-        add("infusion alma luz mundo otro lado infernal mano bruja",
-                "Las Infusiones del Alma son la base de Witchery Expansion: usa la Mano de Bruja nativa (witchery:witch_hand, obtenida de brujas o con /give) y haz Shift+Clic der. en una Vela Ritual encendida, tiza o candelabro para sintonizar Luz (escudos/puentes), Alma del Mundo (cuevas 3x3/druida), Otro Lado (teletransporte) o Infernal (fuego/dominio).");
-        add("rama mistica mystic branch varita trazos simbologia",
-                "La Rama Mística nativa (witchery:mystic_branch) usa la receta del mod base Witchery. Mantén Clic der., traza flechas (↑ ↓ ← →) y suelta para lanzar cualquiera de los 69 hechizos; usa Shift+Clic der. en un atril, vela o tiza con reactivo en la secundaria para consagrar madera y núcleo.");
-        add("tizas chalk circulo blanco dorado rojo morado ritual infinita",
-                "Las Tizas de Witchery dibujan círculos rituales y son infinitas (sin desgaste al trazar): Tiza Ritual (blanca, básica), Tiza Dorada (núcleo central), Tiza Infernal (roja, Nether/demonios) y Tiza de Otro Lado (morada, teletransporte/dimensiones).");
-        add("poppet muñeco vudu taglock proteccion muerte",
-                "Los Muñecos Vudú (Poppets) se atan a un Taglock Kit para protegerte (contra muerte, fuego, caída, hambre) o maldecir enemigos. En Witchery Expansion, usa Shift+Clic der. en el Muñeco Vudú para vincular el Taglock secundario o cambiar modo.");
-        add("spirit world mundo espiritual sueño pesadilla brew sleeping",
-                "El Mundo Espiritual (Spirit World) se visita durmiendo bajo el Brebaje de Sueño (Brew of Sleeping). Allí puedes recoger Disturbed Cotton, Wispy Cotton y completar pruebas oníricas; cuidado con la Pesadilla (Nightmare).");
         add("senda path auror tenebroso vampiro licantropo animago espiritual",
                 "Las 6 Sendas Mayores (Niv. 1-10) van en 3 ejes exclusivos: Auror vs Brujo Tenebroso | Vampiro vs Licántropo | Animago vs Caminante Espiritual. Solo puedes tener una activa a la vez, pero puedes mezclar libremente las 8 Vocaciones en el Grimorio (G).");
         add("familiar inmortal gato sapo buho cuervo cabra pet",
                 "El Familiar Inmortal se vincula con el Talismán de Familiar Inmortal (familiar_charm) haciendo Clic der. sobre Gato, Sapo/Rana, Loro/Cuervo, Allay o Cabra. Sube de Nivel 1 a 10 contigo y da sinergias y Bolsillo Espiritual (/pet).");
-        add("jefes boss lilith huntsman muerte death binky leonard torment mog gulg",
-                "Jefes clásicos de Witchery: Horned Huntsman (Cacería Salvaje, da cráneo/lanza), Lilith (madre de vampiros, ritual en Nether), La Muerte y su caballo Binky (armadura/guadaña), Lord of Torment (dimensión Torment), Maître Léonard (urna/infusiones) y los hermanos hobgoblin Mog y Gulg.");
-        add("escoba broom volar aliso serbal espino",
-                "La Escoba Encantada nativa (witchery:broom_enchanted) ahora incluye las mejoras del addon: Clic der. para impulso aéreo/vuelo, Shift+Clic der. para alternar madera entre Serbal, Aliso y Espino, y bloqueo por dueño.");
         add("mercader buhonero boticaria hobgoblin contrabandista comercio obolos",
                 "Mercaderes ocultos: Clic der. en Vela Ritual encendida con Libro invoca a la Boticaria; con Lingote de Oro invoca al Hobgoblin (cambia oro/esmeraldas por Óbolos). De noche, Vela de Calavera con Óbolo/Esmeralda invoca al Buhonero (Shift: Contrabandista).");
         add("floo red flu chimenea polvos polvo",
                 "La Red Flu permite viajar entre chimeneas cerradas con cartel usando Polvos Flu (floo_powder) dentro de la chimenea.");
         add("bruja suprema maestria aura especialista",
                 "En Witchery Expansion no hay trono único de Bruja Suprema: cada bruja gana su propio rango de Gran Maestro Especialista al alcanzar 1000 puntos de Maestría (pestaña Aquelarre), desbloqueando su Aura personal. Baba Yaga es la Bruja Suprema eterna y mentora.");
-        add("empezar iniciar comienzo guia primeros pasos",
-                "Primeros pasos: 1) Consigue una Mano de Bruja nativa (witchery:witch_hand) y sintoniza una Infusión con Shift+Clic der. en una Vela Ritual encendida. 2) Abre el Grimorio (G) y elige Especialidad en 'Vocaciones'. 3) Consigue Boline, Rama Mística (witchery:mystic_branch) y Velas Rituales. 4) Prepara brebajes en Caldero caliente y vincula un Familiar.");
     }
 
     private static void add(String keywords, String fact) {
-        ENTRIES.add(new Entry(normalize(keywords), fact, false));
+        addWithPriority(keywords, fact, 0);
     }
 
-    private static void addBase(String keywords, String fact) {
-        ENTRIES.add(new Entry(normalize(keywords), fact, true));
+    private static void addWithPriority(String keywords, String fact, int priority) {
+        String norm = normalize(keywords);
+        Set<String> tokens = tokenize(norm);
+        ENTRIES.add(new Entry(tokens, norm, fact, priority));
     }
 
     public static String retrieveContext(String rawQuestion, int maxFacts) {
+        return retrieveContext(rawQuestion, maxFacts, 850);
+    }
+
+    public static String retrieveContext(String rawQuestion, int maxFacts, int maxChars) {
         ensureInitialized();
         if (rawQuestion == null || rawQuestion.isBlank()) return "";
 
         String normQ = normalize(rawQuestion);
-        List<String> tokens = Arrays.stream(normQ.split("[^a-z0-9]+"))
-                .filter(t -> t.length() >= 3 && !STOP_WORDS.contains(t))
-                .distinct()
-                .toList();
+        Set<String> rawTokens = tokenize(normQ);
+        if (rawTokens.isEmpty()) return "";
 
-        if (tokens.isEmpty()) return "";
+        Set<String> queryTokens = new LinkedHashSet<>(rawTokens);
+        for (String t : rawTokens) {
+            List<String> syns = SYNONYMS.get(t);
+            if (syns != null) {
+                queryTokens.addAll(syns);
+            }
+        }
 
         List<Map.Entry<Integer, String>> scored = new ArrayList<>();
         for (Entry e : ENTRIES) {
             int score = 0;
-            for (String tok : tokens) {
-                if (e.keywords.contains(tok)) {
-                    score += (tok.length() >= 6 ? 4 : 2);
+            int exactMatches = 0;
+            for (String tok : queryTokens) {
+                boolean isOriginal = rawTokens.contains(tok);
+                int weight = (tok.length() >= 6 ? 5 : 3) * (isOriginal ? 2 : 1);
+                if (e.tokens.contains(tok)) {
+                    score += weight;
+                    if (isOriginal) exactMatches++;
+                } else if (tok.length() >= 5 && e.keywordsNorm.contains(tok)) {
+                    score += Math.max(1, weight / 2);
                 }
             }
             if (score > 0) {
-                if (e.isWitcheryBase) {
-                    score += 6; // Prioritize base Witchery knowledge above addon extensions
+                if (exactMatches >= 2) score += 6;
+                if (e.priority == 2) {
+                    score += 12; // Base Witchery step-by-step guides take top priority
+                } else if (e.priority == 1) {
+                    score += 4;  // Other base Witchery facts above addon stubs
                 }
                 scored.add(Map.entry(score, e.fact));
             }
@@ -207,13 +224,24 @@ public final class BabaYagaKnowledgeBase {
         Set<String> used = new HashSet<>();
         for (var item : scored) {
             if (added >= maxFacts) break;
-            if (used.add(item.getValue())) {
-                if (added > 0) sb.append(" | ");
-                sb.append(item.getValue());
-                added++;
-            }
+            String fact = item.getValue();
+            if (!used.add(fact)) continue;
+            if (added > 0 && sb.length() + 3 + fact.length() > maxChars) break;
+            if (added > 0) sb.append(" | ");
+            sb.append(fact);
+            added++;
         }
         return sb.toString();
+    }
+
+    private static Set<String> tokenize(String norm) {
+        Set<String> out = new LinkedHashSet<>();
+        for (String tok : norm.split("[^a-z0-9]+")) {
+            if (tok.length() >= 3 && !STOP_WORDS.contains(tok)) {
+                out.add(tok);
+            }
+        }
+        return out;
     }
 
     private static String normalize(String s) {

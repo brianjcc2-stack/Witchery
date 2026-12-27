@@ -155,8 +155,50 @@ public final class ModEvents {
                         event.setAmount(event.getAmount() * 1.35f);
                     }
                 }
+                // High Notoriety risk/reward: empowers dark/indirect magic up to +18%
+                if (data.getNotoriety() >= 35 && event.getSource().is(net.minecraft.tags.DamageTypeTags.WITCH_RESISTANT_TO)) {
+                    float darkBoost = 1.0f + Math.min(0.18f, data.getNotoriety() * 0.0018f);
+                    event.setAmount(event.getAmount() * darkBoost);
+                }
             });
         }
+    }
+
+    /**
+     * Living Notoriety vs White Witch social reputation with Villagers:
+     * - High Notoriety (>= 50): Villagers recoil in fear and raise trade prices (or refuse at >= 80 unless disguised/imperio'd).
+     * - White Witch (Lvl 3+, Notoriety <= 10): Villagers trust the protector and grant a gentle Hero-like trade discount.
+     */
+    @SubscribeEvent
+    public static void onVillagerReputationInteract(net.minecraftforge.event.entity.player.PlayerInteractEvent.EntityInteract event) {
+        if (event.getLevel().isClientSide || event.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND) return;
+        if (!(event.getEntity() instanceof ServerPlayer sp)) return;
+        if (!(event.getTarget() instanceof net.minecraft.world.entity.npc.Villager villager)) return;
+
+        MagicDataProvider.get(sp).ifPresent(data -> {
+            int notoriety = data.getNotoriety();
+            if (notoriety >= 80 && !villager.hasEffect(MobEffects.GLOWING)) {
+                villager.setUnhappyCounter(40);
+                sp.serverLevel().sendParticles(ParticleTypes.ANGRY_VILLAGER,
+                        villager.getX(), villager.getY() + 1.8, villager.getZ(), 4, 0.3, 0.2, 0.3, 0.02);
+                sp.displayClientMessage(Component.translatable("message.witchery_expansion.notoriety_villager_flee", notoriety)
+                        .withStyle(ChatFormatting.DARK_RED), true);
+                double dx = villager.getX() - sp.getX();
+                double dz = villager.getZ() - sp.getZ();
+                villager.getNavigation().moveTo(villager.getX() + dx * 1.6, villager.getY(), villager.getZ() + dz * 1.6, 0.85);
+                event.setCanceled(true);
+            } else if (notoriety >= 45) {
+                for (var offer : villager.getOffers()) {
+                    offer.addToSpecialPriceDiff(Math.min(12, (notoriety - 35) / 5));
+                }
+                sp.displayClientMessage(Component.translatable("message.witchery_expansion.notoriety_villager_tax", notoriety)
+                        .withStyle(ChatFormatting.RED), true);
+            } else if (data.getMajorPath() == MajorPath.WHITE_WITCH && data.getMajorPathLevel() >= 3 && notoriety <= 10) {
+                for (var offer : villager.getOffers()) {
+                    offer.addToSpecialPriceDiff(-Math.min(6, 1 + data.getMajorPathLevel() / 3));
+                }
+            }
+        });
     }
 
     /**
@@ -212,12 +254,25 @@ public final class ModEvents {
         ServerLevel sl = sp.serverLevel();
 
         ActiveMorph morph = MorphManager.getMorph(sp);
+        int spiritStyle = sp.getPersistentData().getInt("WITCSpiritStyle");
         if (morph == ActiveMorph.SPIRIT_SMOKE_AUROR && sp.tickCount % 2 == 0) {
+            var accent = switch (spiritStyle) {
+                case 1 -> ParticleTypes.SOUL_FIRE_FLAME;
+                case 2 -> ParticleTypes.WAX_ON;
+                case 3 -> ParticleTypes.FLAME;
+                default -> ParticleTypes.END_ROD;
+            };
             sl.sendParticles(ParticleTypes.CLOUD, sp.getX(), sp.getY() + 0.5, sp.getZ(), 4, 0.2, 0.3, 0.2, 0.01);
-            sl.sendParticles(ParticleTypes.END_ROD, sp.getX(), sp.getY() + 0.5, sp.getZ(), 1, 0.2, 0.3, 0.2, 0.01);
+            sl.sendParticles(accent, sp.getX(), sp.getY() + 0.5, sp.getZ(), 2, 0.2, 0.3, 0.2, 0.01);
         } else if (morph == ActiveMorph.SPIRIT_SMOKE_DEMENTOR && sp.tickCount % 2 == 0) {
+            var accent = switch (spiritStyle) {
+                case 1 -> ParticleTypes.SOUL_FIRE_FLAME;
+                case 2 -> ParticleTypes.WAX_ON;
+                case 3 -> ParticleTypes.CRIMSON_SPORE;
+                default -> ParticleTypes.SOUL;
+            };
             sl.sendParticles(ParticleTypes.LARGE_SMOKE, sp.getX(), sp.getY() + 0.5, sp.getZ(), 4, 0.2, 0.3, 0.2, 0.01);
-            sl.sendParticles(ParticleTypes.SOUL, sp.getX(), sp.getY() + 0.3, sp.getZ(), 1, 0.2, 0.2, 0.2, 0.01);
+            sl.sendParticles(accent, sp.getX(), sp.getY() + 0.3, sp.getZ(), 2, 0.2, 0.2, 0.2, 0.01);
         }
 
         // Distinct flight resource costs for balanced 3 flight types (every 20 ticks = 1s)
@@ -311,8 +366,9 @@ public final class ModEvents {
     @SubscribeEvent
     public static void onLevelTick(TickEvent.LevelTickEvent event) {
         if (event.phase != TickEvent.Phase.END || event.level.isClientSide) return;
-        if (event.level instanceof ServerLevel sl && sl.dimension().equals(Level.OVERWORLD)) {
-            if (sl.getGameTime() % 1200L == 0L) {
+        if (event.level instanceof ServerLevel sl) {
+            com.brianchirinos.witcheryexpansion.symbology.SymbologyRegistry.tickGlaciusTasks(sl);
+            if (sl.dimension().equals(Level.OVERWORLD) && sl.getGameTime() % 1200L == 0L) {
                 CovenRaidManager.checkPeriodicRaids(sl);
                 checkFactionWarHunts(sl);
             }
@@ -380,5 +436,7 @@ public final class ModEvents {
         PetCommand.register(event.getDispatcher());
         com.brianchirinos.witcheryexpansion.command.LegacyExpansionCommands.register(event.getDispatcher());
         com.brianchirinos.witcheryexpansion.command.BabaYagaCommand.register(event.getDispatcher());
+        com.brianchirinos.witcheryexpansion.command.DemonicPactCommand.register(event.getDispatcher());
+        com.brianchirinos.witcheryexpansion.command.DevotionCommand.register(event.getDispatcher());
     }
 }

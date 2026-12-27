@@ -16,9 +16,9 @@ import com.mojang.math.Axis;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.model.SlimeModel;
 import net.minecraft.client.model.WitchModel;
 import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.*;
@@ -70,9 +70,7 @@ public final class ClientModEvents {
     @Mod.EventBusSubscriber(modid = WitcheryExpansion.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
     public static final class ModBusEvents {
         private static final ResourceLocation VANILLA_WITCH_TEX = new ResourceLocation("minecraft", "textures/entity/witch.png");
-        private static final ResourceLocation AUROR_TEX = new ResourceLocation("minecraft", "textures/entity/illager/evoker.png");
         private static final ResourceLocation CLONE_TEX = new ResourceLocation("minecraft", "textures/entity/steve.png");
-        private static final ResourceLocation FAMILIAR_TEX = new ResourceLocation("minecraft", "textures/entity/slime/slime.png");
 
         @SubscribeEvent
         public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -100,6 +98,9 @@ public final class ClientModEvents {
 
         @SubscribeEvent
         public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+            event.registerBlockEntityRenderer(
+                    com.brianchirinos.witcheryexpansion.block.ModBlocks.APOTHECARY_BE.get(),
+                    ApothecaryBlockEntityRenderer::new);
             event.registerEntityRenderer(ModEntities.CUSTOM_BREW.get(), ThrownItemRenderer::new);
             event.registerEntityRenderer(ModEntities.SEAT.get(), NoopRenderer::new);
             event.registerEntityRenderer(ModEntities.FLYING_MORTAR.get(), MortarRenderer::new);
@@ -119,14 +120,7 @@ public final class ClientModEvents {
                         }
                     });
 
-            event.registerEntityRenderer(ModEntities.WHITE_AUROR.get(), ctx ->
-                    new HumanoidMobRenderer<WhiteAurorEntity, HumanoidModel<WhiteAurorEntity>>(
-                            ctx, new HumanoidModel<>(ctx.bakeLayer(ModelLayers.PLAYER)), 0.5f) {
-                        @Override
-                        public ResourceLocation getTextureLocation(WhiteAurorEntity entity) {
-                            return CLONE_TEX;
-                        }
-                    });
+            event.registerEntityRenderer(ModEntities.WHITE_AUROR.get(), WhiteAurorProxyRenderer::new);
 
             event.registerEntityRenderer(ModEntities.OCCULT_MERCHANT.get(), ctx ->
                     new MobRenderer<OccultMerchantEntity, WitchModel<OccultMerchantEntity>>(
@@ -151,18 +145,23 @@ public final class ClientModEvents {
                             ctx, new HumanoidModel<>(ctx.bakeLayer(ModelLayers.PLAYER)), 0.5f) {
                         @Override
                         public ResourceLocation getTextureLocation(MirrorCloneEntity entity) {
+                            if (entity.hasCustomName() && entity.level() != null) {
+                                String cname = entity.getCustomName().getString();
+                                if (cname.startsWith("Reflejo de ")) {
+                                    String targetName = cname.substring("Reflejo de ".length());
+                                    for (Player p : entity.level().players()) {
+                                        if (p instanceof AbstractClientPlayer acp
+                                                && p.getScoreboardName().equalsIgnoreCase(targetName)) {
+                                            return acp.getSkinTextureLocation();
+                                        }
+                                    }
+                                }
+                            }
                             return CLONE_TEX;
                         }
                     });
 
-            event.registerEntityRenderer(ModEntities.RIVAL_FAMILIAR.get(), ctx ->
-                    new MobRenderer<RivalFamiliarEntity, SlimeModel<RivalFamiliarEntity>>(
-                            ctx, new SlimeModel<>(ctx.bakeLayer(ModelLayers.SLIME)), 0.35f) {
-                        @Override
-                        public ResourceLocation getTextureLocation(RivalFamiliarEntity entity) {
-                            return FAMILIAR_TEX;
-                        }
-                    });
+            event.registerEntityRenderer(ModEntities.RIVAL_FAMILIAR.get(), RivalFamiliarProxyRenderer::new);
         }
     }
 
@@ -279,6 +278,91 @@ public final class ClientModEvents {
         @Override
         public ResourceLocation getTextureLocation(T entity) {
             return new ResourceLocation("minecraft", "textures/misc/white.png");
+        }
+    }
+
+    private static class WhiteAurorProxyRenderer extends EntityRenderer<WhiteAurorEntity> {
+        private static final ResourceLocation FALLBACK_TEX = new ResourceLocation("minecraft", "textures/entity/illager/evoker.png");
+        private LivingEntity proxy;
+
+        protected WhiteAurorProxyRenderer(EntityRendererProvider.Context ctx) {
+            super(ctx);
+            this.shadowRadius = 0.5f;
+        }
+
+        @Override
+        public void render(WhiteAurorEntity entity, float yaw, float partialTicks, PoseStack poseStack,
+                           MultiBufferSource buffer, int packedLight) {
+            if (proxy == null || proxy.level() != entity.level()) {
+                proxy = EntityType.EVOKER.create(entity.level());
+            }
+            if (proxy != null) {
+                proxy.tickCount = entity.tickCount;
+                proxy.yBodyRot = entity.yBodyRot;
+                proxy.yBodyRotO = entity.yBodyRotO;
+                proxy.yHeadRot = entity.yHeadRot;
+                proxy.yHeadRotO = entity.yHeadRotO;
+                proxy.setYRot(entity.getYRot());
+                proxy.setXRot(entity.getXRot());
+                proxy.walkAnimation.setSpeed(entity.walkAnimation.speed());
+                poseStack.pushPose();
+                Minecraft.getInstance().getEntityRenderDispatcher().render(
+                        proxy, 0.0, 0.0, 0.0, yaw, partialTicks, poseStack, buffer, packedLight);
+                poseStack.popPose();
+            }
+            super.render(entity, yaw, partialTicks, poseStack, buffer, packedLight);
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(WhiteAurorEntity entity) {
+            return FALLBACK_TEX;
+        }
+    }
+
+    private static class RivalFamiliarProxyRenderer extends EntityRenderer<RivalFamiliarEntity> {
+        private static final ResourceLocation FALLBACK_TEX = new ResourceLocation("minecraft", "textures/entity/frog/temperate_frog.png");
+        private final Map<Integer, LivingEntity> proxies = new java.util.HashMap<>();
+
+        protected RivalFamiliarProxyRenderer(EntityRendererProvider.Context ctx) {
+            super(ctx);
+            this.shadowRadius = 0.35f;
+        }
+
+        @Override
+        public void render(RivalFamiliarEntity entity, float yaw, float partialTicks, PoseStack poseStack,
+                           MultiBufferSource buffer, int packedLight) {
+            int type = entity.getFamiliarType();
+            LivingEntity proxy = proxies.get(type);
+            if (proxy == null || proxy.level() != entity.level()) {
+                proxy = switch (type) {
+                    case RivalFamiliarEntity.TYPE_OWL -> EntityType.PARROT.create(entity.level());
+                    case RivalFamiliarEntity.TYPE_CAT -> EntityType.CAT.create(entity.level());
+                    default -> EntityType.FROG.create(entity.level());
+                };
+                if (proxy != null) proxies.put(type, proxy);
+            }
+            if (proxy != null) {
+                proxy.tickCount = entity.tickCount;
+                proxy.yBodyRot = entity.yBodyRot;
+                proxy.yBodyRotO = entity.yBodyRotO;
+                proxy.yHeadRot = entity.yHeadRot;
+                proxy.yHeadRotO = entity.yHeadRotO;
+                proxy.setYRot(entity.getYRot());
+                proxy.setXRot(entity.getXRot());
+                proxy.walkAnimation.setSpeed(entity.walkAnimation.speed());
+                poseStack.pushPose();
+                float s = type == RivalFamiliarEntity.TYPE_OWL ? 1.15f : 1.05f;
+                poseStack.scale(s, s, s);
+                Minecraft.getInstance().getEntityRenderDispatcher().render(
+                        proxy, 0.0, 0.0, 0.0, yaw, partialTicks, poseStack, buffer, packedLight);
+                poseStack.popPose();
+            }
+            super.render(entity, yaw, partialTicks, poseStack, buffer, packedLight);
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(RivalFamiliarEntity entity) {
+            return FALLBACK_TEX;
         }
     }
 

@@ -6,12 +6,7 @@ import com.brianchirinos.witcheryexpansion.block.ModBlocks;
 import com.brianchirinos.witcheryexpansion.block.MysticRoseBlock;
 import com.brianchirinos.witcheryexpansion.capability.MagicDataProvider;
 import com.brianchirinos.witcheryexpansion.effect.ModEffects;
-import com.brianchirinos.witcheryexpansion.infusion.SoulInfusionFocusItem;
 import com.brianchirinos.witcheryexpansion.infusion.SoulInfusionManager;
-import com.brianchirinos.witcheryexpansion.item.EnchantedBroomItem;
-import com.brianchirinos.witcheryexpansion.item.MysticBranchItem;
-import com.brianchirinos.witcheryexpansion.item.TaglockKitItem;
-import com.brianchirinos.witcheryexpansion.item.VoodooPoppetItem;
 import com.brianchirinos.witcheryexpansion.network.ModNetwork;
 import com.brianchirinos.witcheryexpansion.progression.MagicBranch;
 import com.brianchirinos.witcheryexpansion.tailoring.ArcaneThreadItem;
@@ -57,10 +52,11 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Attaches Witchery Expansion mechanics directly onto native base Witchery items and blocks
- * (witchery:mystic_branch, witchery:witch_hand, witchery:boline, witchery:taglock_kit,
- * witchery:voodoo_poppet, witchery:broom_enchanted, and witchery:spinning_wheel)
- * so zero duplicate or overlapping registries exist.
+ * Attaches Witchery Expansion mechanics directly onto native AuramMods/Witchery items and blocks
+ * (witchery:mysticbranch, witchery:witchhand, witchery:boline, witchery:taglockkit,
+ * witchery:voodoo_poppet, witchery:enchanted_broom, and witchery:spinningwheel)
+ * so addon mechanics and base Witchery operate seamlessly as one single mod without breaking
+ * native Witchery right-click, channeling, or stroke-casting behaviors.
  */
 @Mod.EventBusSubscriber(modid = WitcheryExpansion.MOD_ID)
 public final class NativeWitcheryEvents {
@@ -105,6 +101,134 @@ public final class NativeWitcheryEvents {
         BlockState state = level.getBlockState(pos);
         ItemStack off = player.getOffhandItem();
 
+        // 0b. Native witchery:circle golden heart glyph -> intercept Expansion Rites if matching offerings are dropped
+        if (WitcheryCompat.isGoldenCircleHeart(state)) {
+            if (!level.isClientSide && level instanceof ServerLevel sl && player instanceof ServerPlayer sp) {
+                if (com.brianchirinos.witcheryexpansion.ritual.RiteRegistry.tryPerformRitual(sl, pos, sp)) {
+                    event.setCanceled(true);
+                    event.setCancellationResult(InteractionResult.CONSUME);
+                    return;
+                }
+                // #1 QoL: Shift+Right-Click golden glyph with empty hand or chalk projects missing circle positions
+                if (sp.isShiftKeyDown() && (held.isEmpty() || WitcheryCompat.isWitchChalkItem(held))) {
+                    int cycle = Math.floorMod(sp.getPersistentData().getInt("WITCCirclePreview"), 3);
+                    sp.getPersistentData().putInt("WITCCirclePreview", cycle + 1);
+                    art.arcane.witchery.ritual.RitualCircle circle = switch (cycle) {
+                        case 1 -> art.arcane.witchery.ritual.RitualCircle.MEDIUM_RITE;
+                        case 2 -> art.arcane.witchery.ritual.RitualCircle.LARGE_RITE;
+                        default -> art.arcane.witchery.ritual.RitualCircle.SMALL_RITE;
+                    };
+                    String label = switch (cycle) {
+                        case 1 -> "11×11 (Mediano)";
+                        case 2 -> "15×15 (Grande)";
+                        default -> "7×7 (Pequeño)";
+                    };
+                    int missing = com.brianchirinos.witcheryexpansion.ritual.RiteRegistry.projectCircleGuide(
+                            sl, pos, circle, "witchery:circleglyphritual");
+                    sp.displayClientMessage(Component.translatable("message.witchery_expansion.circle_guide", label, missing)
+                            .withStyle(ChatFormatting.AQUA), true);
+                    sl.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.7f, 1.15f);
+                    event.setCanceled(true);
+                    event.setCancellationResult(InteractionResult.SUCCESS);
+                    return;
+                }
+            }
+        }
+
+        // 0c. Native witchery:chalice Portkey (1.7.10 BlockChalice): Shift+RC with linked Portkey binds it; RC teleports!
+        if (WitcheryCompat.isChaliceBlock(state)) {
+            if (!level.isClientSide && level instanceof ServerLevel sl && player instanceof ServerPlayer sp) {
+                var saved = com.brianchirinos.witcheryexpansion.world.LegacyWorldSavedData.get(sl);
+                String dimId = sl.dimension().location().toString();
+                if (sp.isShiftKeyDown()
+                        && held.getItem() instanceof com.brianchirinos.witcheryexpansion.item.PortkeyItem
+                        && held.hasTag() && held.getTag().contains("TargetDim")) {
+                    var t = held.getTag();
+                    saved.setChalicePortkey(dimId, pos, t.getString("TargetDim"),
+                            t.getDouble("TX"), t.getDouble("TY"), t.getDouble("TZ"));
+                    if (!sp.getAbilities().instabuild) held.shrink(1);
+                    sl.playSound(null, pos, SoundEvents.LODESTONE_COMPASS_LOCK, SoundSource.BLOCKS, 1.0f, 1.25f);
+                    sl.sendParticles(ParticleTypes.PORTAL, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, 22, 0.25, 0.35, 0.25, 0.2);
+                    sp.displayClientMessage(Component.literal("✦ Cáliz consagrado como Traslador (Portkey)!")
+                            .withStyle(ChatFormatting.GOLD), true);
+                    event.setCanceled(true);
+                    event.setCancellationResult(InteractionResult.CONSUME);
+                    return;
+                }
+                var cp = saved.getChalicePortkey(dimId, pos);
+                if (cp != null) {
+                    var dimRl = net.minecraft.resources.ResourceLocation.tryParse(cp.destDim());
+                    ServerLevel destLevel = dimRl != null
+                            ? sp.server.getLevel(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, dimRl))
+                            : null;
+                    if (destLevel != null) {
+                        sl.sendParticles(ParticleTypes.PORTAL, sp.getX(), sp.getY() + 1.0, sp.getZ(), 32, 0.6, 0.8, 0.6, 0.25);
+                        sp.teleportTo(destLevel, cp.destX(), cp.destY(), cp.destZ(), sp.getYRot(), sp.getXRot());
+                        destLevel.playSound(null, BlockPos.containing(cp.destX(), cp.destY(), cp.destZ()),
+                                SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0f, 1.15f);
+                        sp.displayClientMessage(Component.literal("🌀 ¡El Cáliz Traslador te transporta a su destino!")
+                                .withStyle(ChatFormatting.GOLD), true);
+                    }
+                    event.setCanceled(true);
+                    event.setCancellationResult(InteractionResult.CONSUME);
+                    return;
+                }
+            }
+        }
+
+        // 0d. Native witchery:mirrorblock (1.7.10 BlockMirror fix): Shift+RC with empty hand uses 100 Altar power
+        //     from local Altar OR the counterpart's outside Altar!
+        if (WitcheryCompat.isNativeMirrorBlock(state) && player.isShiftKeyDown() && held.isEmpty()) {
+            if (!level.isClientSide && level instanceof ServerLevel sl && player instanceof ServerPlayer sp) {
+                BlockPos upperPos = state.hasProperty(art.arcane.witchery.block.MirrorBlock.HALF)
+                        && state.getValue(art.arcane.witchery.block.MirrorBlock.HALF) == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER
+                        ? pos.above() : pos;
+                if (sl.getBlockEntity(upperPos) instanceof art.arcane.witchery.block.entity.MirrorBlockEntity mbe
+                        && mbe.counterpart() != null) {
+                    var target = mbe.counterpart();
+                    ServerLevel destLevel = sp.server.getLevel(target.dimension());
+                    if (destLevel != null) {
+                        boolean hasPower = WitcheryCompat.consumeAltarPower(sl, upperPos, 100.0f)
+                                || WitcheryCompat.consumeAltarPower(destLevel, target.pos(), 100.0f);
+                        if (hasPower) {
+                            BlockPos dp = target.pos();
+                            float yaw = sp.getYRot() + 180.0f;
+                            sp.teleportTo(destLevel, dp.getX() + 0.5, dp.getY() - 0.9, dp.getZ() + 0.5, yaw, sp.getXRot());
+                            destLevel.playSound(null, dp, SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.9f, 1.15f);
+                            sp.displayClientMessage(Component.literal("✦ Travesía por el Espejo (100 poder del Altar).")
+                                    .withStyle(ChatFormatting.AQUA), true);
+                        } else {
+                            sp.displayClientMessage(Component.literal("⚡ Ningún Altar vinculado (interior ni exterior) tiene 100 de poder.")
+                                    .withStyle(ChatFormatting.RED), true);
+                        }
+                        event.setCanceled(true);
+                        event.setCancellationResult(InteractionResult.CONSUME);
+                        return;
+                    }
+                }
+            }
+        }
+
+        // 0e. Native witchery:altar -> inspect live combined power from Witchery Altar + 12 addon blocks
+        if (WitcheryCompat.isAltar(state) && player.isShiftKeyDown() && held.isEmpty()) {
+            if (!level.isClientSide && level instanceof ServerLevel sl && player instanceof ServerPlayer sp
+                    && sl.getBlockEntity(pos) instanceof art.arcane.witchery.block.entity.AltarBlockEntity be) {
+                var core = be.resolveCore(sl);
+                if (core != null) {
+                    var bonus = AddonAltarPowerBridge.getBonusForCore(sl, core.getBlockPos());
+                    float reserve = AddonAltarPowerBridge.getReservePower(sl, core.getBlockPos());
+                    sp.sendSystemMessage(Component.literal(String.format(
+                            "✦ Altar Nativo: %.0f / %d  |  Reserva del Addon (12 bloques): %.0f / %d  (Escala +%d, Rango +%d)",
+                            core.power(), core.capacity(), reserve, bonus.extraCapacity(),
+                            bonus.powerScaleBonus(), bonus.rangeBonus()))
+                            .withStyle(ChatFormatting.AQUA));
+                    event.setCanceled(true);
+                    event.setCancellationResult(InteractionResult.CONSUME);
+                    return;
+                }
+            }
+        }
+
         // 1. Native witchery:spinning_wheel -> Occult Garment Weaving when holding Arcane Thread + garment
         if (WitcheryCompat.isSpinningWheel(state)
                 && held.getItem() instanceof ArcaneThreadItem
@@ -135,32 +259,33 @@ public final class NativeWitcheryEvents {
             return;
         }
 
-        // 2. Native witchery:mystic_branch -> Wandlore consecration (Shift + Right-click lectern/candle/chalk)
+        // 2. Native witchery:mysticbranch -> Wandlore consecration (Shift + Right-click lectern/candle/chalk)
         if (WitcheryCompat.isMysticBranch(held) && player.isShiftKeyDown()
                 && (state.is(ModBlocks.GRIMOIRE_LECTERN.get()) || WitcheryCompat.isWitchChalkOrCandle(state))
                 && !off.isEmpty()) {
             String wp = WitcheryCompat.getItemPath(off);
+            String woodType = WitcheryCompat.getWitchWoodType(off);
             boolean changed = false;
-            if (off.is(Items.OAK_SAPLING) || off.is(ModBlocks.MOON_ROSE.get().asItem()) || wp.equals("rowan_sapling")) {
-                held.getOrCreateTag().putString("WandWood", MysticBranchItem.WandWood.ROWAN.id);
+            if (off.is(Items.OAK_SAPLING) || off.is(ModBlocks.MOON_ROSE.get().asItem()) || "rowan".equals(woodType)) {
+                held.getOrCreateTag().putString("WandWood", NativeToolData.WandWood.ROWAN.id);
                 changed = true;
-            } else if (off.is(Items.BIRCH_SAPLING) || wp.equals("alder_sapling") || wp.equals("spanish_moss")) {
-                held.getOrCreateTag().putString("WandWood", MysticBranchItem.WandWood.ALDER.id);
+            } else if (off.is(Items.BIRCH_SAPLING) || "alder".equals(woodType) || wp.equals("spanishmoss") || wp.equals("spanish_moss")) {
+                held.getOrCreateTag().putString("WandWood", NativeToolData.WandWood.ALDER.id);
                 changed = true;
-            } else if (off.is(Items.DARK_OAK_SAPLING) || off.is(ModBlocks.GRAVE_ROSE.get().asItem()) || wp.equals("hawthorn_sapling")) {
-                held.getOrCreateTag().putString("WandWood", MysticBranchItem.WandWood.HAWTHORN.id);
+            } else if (off.is(Items.DARK_OAK_SAPLING) || off.is(ModBlocks.GRAVE_ROSE.get().asItem()) || "hawthorn".equals(woodType)) {
+                held.getOrCreateTag().putString("WandWood", NativeToolData.WandWood.HAWTHORN.id);
                 changed = true;
             } else if (off.is(Items.FEATHER)) {
-                held.getOrCreateTag().putString("WandCore", MysticBranchItem.WandCore.OWL_FEATHER.id);
+                held.getOrCreateTag().putString("WandCore", NativeToolData.WandCore.OWL_FEATHER.id);
                 changed = true;
-            } else if (off.is(Items.BLAZE_ROD) || off.is(Items.MAGMA_CREAM)) {
-                held.getOrCreateTag().putString("WandCore", MysticBranchItem.WandCore.DEMON_HEARTSTRING.id);
+            } else if (off.is(Items.BLAZE_ROD) || off.is(Items.MAGMA_CREAM) || wp.equals("demonheart") || wp.equals("demon_heart")) {
+                held.getOrCreateTag().putString("WandCore", NativeToolData.WandCore.DEMON_HEARTSTRING.id);
                 changed = true;
             } else if (off.is(ModBlocks.BANSHEE_ROSE.get().asItem()) || off.is(Items.PHANTOM_MEMBRANE)) {
-                held.getOrCreateTag().putString("WandCore", MysticBranchItem.WandCore.BANSHEE_HAIR.id);
+                held.getOrCreateTag().putString("WandCore", NativeToolData.WandCore.BANSHEE_HAIR.id);
                 changed = true;
-            } else if (off.is(Items.MOSS_BLOCK) || wp.equals("ember_moss")) {
-                held.getOrCreateTag().putString("WandCore", MysticBranchItem.WandCore.ENT_SPLINTER.id);
+            } else if (off.is(Items.MOSS_BLOCK) || wp.equals("embermoss") || wp.equals("ember_moss")) {
+                held.getOrCreateTag().putString("WandCore", NativeToolData.WandCore.ENT_SPLINTER.id);
                 changed = true;
             }
 
@@ -169,7 +294,7 @@ public final class NativeWitcheryEvents {
                     if (!player.getAbilities().instabuild) off.shrink(1);
                     level.playSound(null, pos, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 1.0f, 1.2f);
                     player.displayClientMessage(Component.literal("✦ Rama Mística consagrada: "
-                                    + MysticBranchItem.getWood(held).label + " | Núcleo: " + MysticBranchItem.getCore(held).label)
+                                    + NativeToolData.getWandWood(held).label + " | Núcleo: " + NativeToolData.getWandCore(held).label)
                             .withStyle(ChatFormatting.GOLD), true);
                 }
                 event.setCanceled(true);
@@ -248,14 +373,13 @@ public final class NativeWitcheryEvents {
                                 }
                             }
                             String next = INFUSION_CYCLE[nextIdx];
-                            data.setInfusionType(next);
-                            data.setInfusionEnergy(data.getMaxInfusionEnergy());
+                            WitcheryCompat.grantBothInfusions(sp, data, next);
                             level.playSound(null, pos, SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 0.9f, 1.25f);
                             sp.sendSystemMessage(Component.literal("✦ Infusión del Alma consagrada: "
-                                            + SoulInfusionFocusItem.prettyInfusionName(next))
+                                            + NativeToolData.prettyInfusionName(next))
                                     .withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD));
                         } else {
-                            data.setInfusionEnergy(data.getMaxInfusionEnergy());
+                            WitcheryCompat.rechargeBothInfusions(sp, data);
                             level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0f, 1.4f);
                             sp.displayClientMessage(Component.literal("⚡ Energía de Infusión restaurada al máximo ("
                                             + Math.round(data.getMaxInfusionEnergy()) + ").")
@@ -319,7 +443,7 @@ public final class NativeWitcheryEvents {
         // Shift + Right-click binds addon Voodoo link without interfering with native Witchery right-click taglocking
         if (!player.level().isClientSide) {
             ItemStack single = held.copyWithCount(1);
-            TaglockKitItem.bindEntityToStack(single, target);
+            NativeToolData.bindEntityToTaglock(single, target);
             if (!player.getAbilities().instabuild) held.shrink(1);
             if (held.isEmpty()) {
                 player.setItemInHand(event.getHand(), single);
@@ -340,16 +464,34 @@ public final class NativeWitcheryEvents {
         if (player.level().isClientSide || !(player instanceof ServerPlayer sp)) return;
         if (!(event.getTarget() instanceof LivingEntity target)) return;
         if (WitcheryCompat.isWitchHand(player.getMainHandItem())) {
-            SoulInfusionManager.onLeftClickEntityWithFocus(sp, target);
+            // Only invoke addon fallback melee infusion if base Witchery infusion is not already active
+            if (art.arcane.witchery.infusion.InfusionEnergy.type(sp) <= 0) {
+                SoulInfusionManager.onLeftClickEntityWithFocus(sp, target);
+            }
         }
     }
 
     @SubscribeEvent
     public static void onUseItemStop(LivingEntityUseItemEvent.Stop event) {
         if (event.getEntity().level().isClientSide || !(event.getEntity() instanceof ServerPlayer sp)) return;
+        if (WitcheryCompat.isMysticBranch(event.getItem())) {
+            // Suppress AuramMods/Witchery "Unknown symbol" rejection when player traces an addon/1.7.10 spell
+            var pdata = sp.getPersistentData();
+            if (pdata.contains("WITCMysticBranchDrawing")) {
+                var drawing = pdata.getCompound("WITCMysticBranchDrawing");
+                if (drawing.getInt("Prepared") == 0) {
+                    pdata.remove("WITCMysticBranchDrawing");
+                }
+            }
+            return;
+        }
         if (WitcheryCompat.isWitchHand(event.getItem())) {
-            int elapsed = event.getItem().getUseDuration() - event.getDuration();
-            SoulInfusionManager.onReleaseFocus(sp, elapsed);
+            // Native WitchHandItem already handles releaseUsing() for Witchery infusions;
+            // keep addon extra effects (Light Shield / Overworld Guardian / Bridges) when not handled by base
+            if (art.arcane.witchery.infusion.InfusionEnergy.type(sp) <= 0) {
+                int elapsed = event.getItem().getUseDuration() - event.getDuration();
+                SoulInfusionManager.onReleaseFocus(sp, elapsed);
+            }
         }
     }
 
@@ -359,14 +501,122 @@ public final class NativeWitcheryEvents {
         Player player = event.getEntity();
         Level level = event.getLevel();
 
+        // ItemDiviner (1.7.10): 3-mode Witchery Diviner (0=Elements native, 1=Coven witches, 2=Structures)
+        if (WitcheryCompat.isDiviner(stack)) {
+            if (player.isShiftKeyDown()) {
+                if (!level.isClientSide) {
+                    int nextMode = (stack.getOrCreateTag().getInt("DivinerMode") + 1) % 3;
+                    stack.getOrCreateTag().putInt("DivinerMode", nextMode);
+                    String label = switch (nextMode) {
+                        case 1 -> "Aquelarre (Brujas cercanas)";
+                        case 2 -> "Estructuras (Choza / Aldea / Fortaleza)";
+                        default -> "Elementos (Nativo de Witchery)";
+                    };
+                    level.playSound(null, player.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.8f, 1.35f);
+                    player.displayClientMessage(Component.literal("🔮 Modo del Zahorí: " + label)
+                            .withStyle(ChatFormatting.LIGHT_PURPLE), true);
+                }
+                event.setCanceled(true);
+                event.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide));
+                return;
+            }
+            int mode = stack.getOrCreateTag().getInt("DivinerMode");
+            if (mode == 1 || mode == 2) {
+                if (!level.isClientSide && level instanceof ServerLevel sl && player instanceof ServerPlayer sp) {
+                    if (mode == 1) {
+                        LivingEntity nearest = null;
+                        double bestDistSq = Double.MAX_VALUE;
+                        for (Entity e : sl.getAllEntities()) {
+                            var key = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(e.getType());
+                            boolean isCoven = e instanceof com.brianchirinos.witcheryexpansion.entity.CovenSisterEntity
+                                    || (key != null && "witchery".equals(key.getNamespace()) && key.getPath().contains("coven"))
+                                    || e instanceof net.minecraft.world.entity.monster.Witch;
+                            if (isCoven && e instanceof LivingEntity le) {
+                                double d2 = le.distanceToSqr(sp);
+                                if (d2 < bestDistSq) {
+                                    bestDistSq = d2;
+                                    nearest = le;
+                                }
+                            }
+                        }
+                        if (nearest != null) {
+                            Vec3 dir = nearest.position().subtract(sp.position()).normalize();
+                            for (int i = 1; i <= 5; i++) {
+                                Vec3 pt = sp.getEyePosition().add(dir.scale(i * 1.1));
+                                sl.sendParticles(ParticleTypes.WITCH, pt.x, pt.y, pt.z, 2, 0.05, 0.05, 0.05, 0.0);
+                            }
+                            sp.displayClientMessage(Component.literal(String.format("🔮 [Aquelarre] %s a %.0f m (%s)",
+                                    nearest.getName().getString(), Math.sqrt(bestDistSq), compassDir(dir.x, dir.z)))
+                                    .withStyle(ChatFormatting.LIGHT_PURPLE), true);
+                        } else {
+                            sp.displayClientMessage(Component.literal("🔮 [Aquelarre] Ninguna bruja cargada en la zona.")
+                                    .withStyle(ChatFormatting.GRAY), true);
+                        }
+                    } else {
+                        BlockPos found = sl.findNearestMapStructure(net.minecraft.tags.StructureTags.VILLAGE, sp.blockPosition(), 64, false);
+                        if (found == null) {
+                            found = sl.findNearestMapStructure(net.minecraft.tags.StructureTags.EYE_OF_ENDER_LOCATED, sp.blockPosition(), 64, false);
+                        }
+                        if (found != null) {
+                            double dx = found.getX() - sp.getX();
+                            double dz = found.getZ() - sp.getZ();
+                            double dist = Math.hypot(dx, dz);
+                            Vec3 dir = new Vec3(dx, 0, dz).normalize();
+                            for (int i = 1; i <= 5; i++) {
+                                Vec3 pt = sp.getEyePosition().add(dir.scale(i * 1.1));
+                                sl.sendParticles(ParticleTypes.END_ROD, pt.x, pt.y, pt.z, 1, 0.04, 0.04, 0.04, 0.0);
+                            }
+                            sp.displayClientMessage(Component.literal(String.format("🔮 [Estructuras] Asentamiento a %.0f m (%s, X=%d Z=%d)",
+                                    dist, compassDir(dx, dz), found.getX(), found.getZ()))
+                                    .withStyle(ChatFormatting.AQUA), true);
+                        } else {
+                            sp.displayClientMessage(Component.literal("🔮 [Estructuras] No se detectaron estructuras cercanas.")
+                                    .withStyle(ChatFormatting.GRAY), true);
+                        }
+                    }
+                    if (stack.isDamageableItem()) {
+                        stack.hurtAndBreak(1, sp, p -> p.broadcastBreakEvent(event.getHand()));
+                    }
+                    sp.getCooldowns().addCooldown(stack.getItem(), 25);
+                }
+                event.setCanceled(true);
+                event.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide));
+                return;
+            }
+        }
+
+        // ItemHecatesTears (1.7.10): place Hecate's Tears directly on top of still water source blocks
+        if (stack.is(ModBlocks.HECATES_TEARS.get().asItem())) {
+            Vec3 eye = player.getEyePosition();
+            Vec3 end = eye.add(player.getViewVector(1.0F).scale(player.getBlockReach()));
+            var hit = level.clip(new net.minecraft.world.level.ClipContext(
+                    eye, end, net.minecraft.world.level.ClipContext.Block.OUTLINE,
+                    net.minecraft.world.level.ClipContext.Fluid.SOURCE_ONLY, player));
+            if (hit.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK) {
+                BlockPos hitPos = hit.getBlockPos();
+                BlockPos placePos = hitPos.above();
+                BlockState hitState = level.getBlockState(hitPos);
+                if (hitState.is(Blocks.WATER) && hitState.getFluidState().isSource() && level.isEmptyBlock(placePos)) {
+                    if (!level.isClientSide) {
+                        level.setBlockAndUpdate(placePos, ModBlocks.HECATES_TEARS.get().defaultBlockState());
+                        level.playSound(null, placePos, SoundEvents.LILY_PAD_PLACE, SoundSource.BLOCKS, 0.9f, 1.15f);
+                        if (!player.getAbilities().instabuild) stack.shrink(1);
+                    }
+                    event.setCanceled(true);
+                    event.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide));
+                    return;
+                }
+            }
+        }
+
         // Native witchery:broom_enchanted -> Wood specialization cycle (Shift+RC) & Agile Aerial Soar (RC in air)
         if (WitcheryCompat.isEnchantedBroom(stack)) {
             if (event.isCanceled()) return;
             if (player.isShiftKeyDown()) {
                 if (!level.isClientSide) {
-                    int next = (EnchantedBroomItem.getBroomWood(stack).ordinal() + 1) % EnchantedBroomItem.BroomWood.values().length;
+                    int next = (NativeToolData.getBroomWood(stack).ordinal() + 1) % NativeToolData.BroomWood.values().length;
                     stack.getOrCreateTag().putInt("BroomWoodIdx", next);
-                    EnchantedBroomItem.BroomWood w = EnchantedBroomItem.BroomWood.values()[next];
+                    NativeToolData.BroomWood w = NativeToolData.BroomWood.values()[next];
                     player.displayClientMessage(Component.literal("🧹 Madera de Escoba: " + w.title).withStyle(w.color), true);
                 }
                 event.setCanceled(true);
@@ -374,18 +624,18 @@ public final class NativeWitcheryEvents {
                 return;
             }
             if (!player.getCooldowns().isOnCooldown(stack.getItem())) {
-                EnchantedBroomItem.BroomWood wood = EnchantedBroomItem.getBroomWood(stack);
+                NativeToolData.BroomWood wood = NativeToolData.getBroomWood(stack);
                 Vec3 look = player.getLookAngle();
                 player.setDeltaMovement(look.x * wood.thrust, Math.max(0.45, look.y * wood.thrust), look.z * wood.thrust);
                 player.hurtMarked = true;
                 player.resetFallDistance();
                 if (!level.isClientSide) {
                     player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 160, 0, true, false));
-                    if (wood == EnchantedBroomItem.BroomWood.ROWAN) {
+                    if (wood == NativeToolData.BroomWood.ROWAN) {
                         player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 120, 1, true, false));
                     }
                     level.playSound(null, player.blockPosition(), SoundEvents.ELYTRA_FLYING, SoundSource.PLAYERS, 0.6f, 1.35f);
-                    player.getCooldowns().addCooldown(stack.getItem(), wood == EnchantedBroomItem.BroomWood.ALDER ? 14 : 20);
+                    player.getCooldowns().addCooldown(stack.getItem(), wood == NativeToolData.BroomWood.ALDER ? 14 : 20);
                 }
                 event.setCanceled(true);
                 event.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide));
@@ -393,14 +643,18 @@ public final class NativeWitcheryEvents {
             return;
         }
 
-        // Native witchery:witch_hand -> Trigger Soul Infusion active power (instant fallback if native item has no use duration)
+        // Native witchery:witchhand -> Let native WitchHandItem channel & release normally!
+        // Only intervene when player has an addon infusion without a native Witchery infusion ID set.
         if (WitcheryCompat.isWitchHand(stack)) {
-            if (!level.isClientSide && player instanceof ServerPlayer sp && !player.getCooldowns().isOnCooldown(stack.getItem())) {
-                SoulInfusionManager.onReleaseFocus(sp, 25);
-                player.getCooldowns().addCooldown(stack.getItem(), 15);
+            if (!level.isClientSide && player instanceof ServerPlayer sp
+                    && art.arcane.witchery.infusion.InfusionEnergy.type(sp) <= 0) {
+                MagicDataProvider.get(sp).ifPresent(data -> {
+                    int nativeId = WitcheryCompat.toNativeInfusionId(data.getInfusionType());
+                    if (nativeId > 0) {
+                        WitcheryCompat.grantBothInfusions(sp, data, data.getInfusionType());
+                    }
+                });
             }
-            event.setCanceled(true);
-            event.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide));
             return;
         }
 
@@ -411,23 +665,24 @@ public final class NativeWitcheryEvents {
         // 1. Bind Taglock from offhand (Shift + Right-click)
         if (player.isShiftKeyDown()
                 && WitcheryCompat.isTaglockKit(off)
-                && !TaglockKitItem.getBoundName(off).isEmpty()) {
+                && !NativeToolData.getBoundName(off).isEmpty()) {
             if (!level.isClientSide && level instanceof ServerLevel sl) {
                 var tag = stack.getOrCreateTag();
                 if (!tag.contains("PoppetMode")) {
-                    tag.putInt("PoppetMode", VoodooPoppetItem.MODE_DEATH_WARD);
+                    tag.putInt("PoppetMode", NativeToolData.POPPET_MODE_DEATH_WARD);
                 }
                 if (off.hasTag() && off.getTag().getBoolean("IsDecoy")) {
                     tag.putBoolean("IsDecoy", true);
-                    tag.putString("BoundName", TaglockKitItem.getBoundName(off));
+                    tag.putString("BoundName", NativeToolData.getBoundName(off));
                 } else {
-                    UUID id = TaglockKitItem.getBoundUUID(off);
+                    UUID id = NativeToolData.getBoundUUID(off);
                     if (id != null) tag.putUUID("BoundUUID", id);
-                    tag.putString("BoundName", TaglockKitItem.getBoundName(off));
+                    tag.putString("BoundName", NativeToolData.getBoundName(off));
                     tag.putBoolean("IsDecoy", false);
+                    WitcheryCompat.copyNativeTaglockBinding(off, stack);
                 }
                 sl.playSound(null, player.blockPosition(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 0.9f, 1.1f);
-                player.displayClientMessage(Component.literal("🪆 Muñeco Vudú atado a: " + TaglockKitItem.getBoundName(off))
+                player.displayClientMessage(Component.literal("🪆 Muñeco Vudú atado a: " + NativeToolData.getBoundName(off))
                         .withStyle(ChatFormatting.LIGHT_PURPLE), true);
             }
             event.setCanceled(true);
@@ -438,9 +693,9 @@ public final class NativeWitcheryEvents {
         // 2. Cycle Coven Mode (Shift + Right-click without filled Taglock)
         if (player.isShiftKeyDown()) {
             if (!level.isClientSide) {
-                int next = (VoodooPoppetItem.getMode(stack) + 1) % 3;
+                int next = (NativeToolData.getPoppetMode(stack) + 1) % 3;
                 stack.getOrCreateTag().putInt("PoppetMode", next);
-                player.displayClientMessage(Component.literal("🪆 Modo del Muñeco: " + VoodooPoppetItem.modeLabel(next))
+                player.displayClientMessage(Component.literal("🪆 Modo del Muñeco: " + NativeToolData.poppetModeLabel(next))
                         .withStyle(ChatFormatting.GOLD), true);
             }
             event.setCanceled(true);
@@ -449,9 +704,9 @@ public final class NativeWitcheryEvents {
         }
 
         // 3. Active Voodoo invocation when mode is Yank or Silence
-        int mode = VoodooPoppetItem.getMode(stack);
+        int mode = NativeToolData.getPoppetMode(stack);
         if (stack.hasTag() && stack.getTag().contains("PoppetMode")
-                && (mode == VoodooPoppetItem.MODE_VOODOO_YANK || mode == VoodooPoppetItem.MODE_SILENCE_PIN)) {
+                && (mode == NativeToolData.POPPET_MODE_VOODOO_YANK || mode == NativeToolData.POPPET_MODE_SILENCE_PIN)) {
             if (!level.isClientSide && level instanceof ServerLevel sl) {
                 if (player.getCooldowns().isOnCooldown(stack.getItem())) return;
 
@@ -466,12 +721,12 @@ public final class NativeWitcheryEvents {
                     }
                     player.getCooldowns().addCooldown(stack.getItem(), 40);
                 } else {
-                    Entity found = TaglockKitItem.findBoundEntity(sl, stack);
+                    Entity found = NativeToolData.findBoundEntity(sl, stack);
                     if (!(found instanceof LivingEntity victim) || victim.level() != sl) {
                         player.displayClientMessage(Component.literal("Ata primero un Taglock válido en la mano secundaria (Shift+Clic der.).")
                                 .withStyle(ChatFormatting.RED), true);
                     } else {
-                        if (mode == VoodooPoppetItem.MODE_VOODOO_YANK) {
+                        if (mode == NativeToolData.POPPET_MODE_VOODOO_YANK) {
                             Vec3 pull = player.position().subtract(victim.position()).normalize().scale(1.55);
                             victim.setDeltaMovement(pull.x, 0.45, pull.z);
                             victim.hurtMarked = true;
@@ -508,8 +763,8 @@ public final class NativeWitcheryEvents {
             // Only intercept native witchery:voodoo_poppet when configured with addon Death Ward mode
             if (WitcheryCompat.isExactVoodooPoppet(s)
                     && s.hasTag() && s.getTag().contains("PoppetMode")
-                    && VoodooPoppetItem.getMode(s) == VoodooPoppetItem.MODE_DEATH_WARD) {
-                UUID bound = TaglockKitItem.getBoundUUID(s);
+                    && NativeToolData.getPoppetMode(s) == NativeToolData.POPPET_MODE_DEATH_WARD) {
+                UUID bound = NativeToolData.getBoundUUID(s);
                 if (bound == null || bound.equals(player.getUUID())) {
                     event.setCanceled(true);
                     s.shrink(1);
@@ -540,12 +795,30 @@ public final class NativeWitcheryEvents {
     @SubscribeEvent
     public static void onBlockBreak(BlockEvent.BreakEvent event) {
         Player player = event.getPlayer();
-        if (player == null || player.level().isClientSide || player.getAbilities().instabuild) return;
-        ItemStack held = player.getMainHandItem();
-        if (!WitcheryCompat.isBoline(held)) return;
-
+        if (player == null || player.level().isClientSide) return;
         BlockState state = event.getState();
         BlockPos pos = event.getPos();
+
+        // Cleanup & drop linked Portkey when breaking a Portkey Chalice (1.7.10 BlockChalice)
+        if (WitcheryCompat.isChaliceBlock(state) && event.getLevel() instanceof ServerLevel sl) {
+            var saved = com.brianchirinos.witcheryexpansion.world.LegacyWorldSavedData.get(sl);
+            String dimId = sl.dimension().location().toString();
+            var cp = saved.getChalicePortkey(dimId, pos);
+            if (cp != null) {
+                saved.removeChalicePortkey(dimId, pos);
+                ItemStack portkey = new ItemStack(com.brianchirinos.witcheryexpansion.item.ModItems.PORTKEY.get());
+                var t = portkey.getOrCreateTag();
+                t.putString("TargetDim", cp.destDim());
+                t.putDouble("TX", cp.destX());
+                t.putDouble("TY", cp.destY());
+                t.putDouble("TZ", cp.destZ());
+                sl.addFreshEntity(new ItemEntity(sl, pos.getX() + 0.5, pos.getY() + 0.4, pos.getZ() + 0.5, portkey));
+            }
+        }
+
+        if (player.getAbilities().instabuild) return;
+        ItemStack held = player.getMainHandItem();
+        if (!WitcheryCompat.isBoline(held)) return;
         if (state.is(Blocks.COBWEB)) {
             event.getLevel().addFreshEntity(new ItemEntity((Level) event.getLevel(), pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, new ItemStack(Items.COBWEB)));
         } else if (state.is(Blocks.VINE)) {
@@ -561,13 +834,14 @@ public final class NativeWitcheryEvents {
         if (snap == null) return;
         ItemStack cur = player.getItemInHand(snap.hand());
         if (cur.isEmpty()) {
-            player.setItemInHand(snap.hand(), snap.original());
+            // Only restore when a single chalk broke on its last durability point
+            if (snap.original().getCount() == 1) {
+                player.setItemInHand(snap.hand(), snap.original());
+            }
         } else if (cur.is(snap.original().getItem())) {
+            // Repair durability without inflating split stack counts (AuramMods splits stacks > 1 on use)
             if (cur.isDamageableItem() && cur.getDamageValue() > 0) {
                 cur.setDamageValue(0);
-            }
-            if (cur.getCount() < snap.original().getCount()) {
-                cur.setCount(snap.original().getCount());
             }
         }
     }
@@ -577,25 +851,104 @@ public final class NativeWitcheryEvents {
         PENDING_CHALK_RESTORES.remove(event.getEntity().getUUID());
     }
 
+    /**
+     * Awards a one-time First-Time Initiation XP milestone when a witch crafts, distills, harvests,
+     * or binds iconic base Witchery tools/ingredients for the very first time.
+     */
+    public static void tryGrantFirstTimeMilestone(ServerPlayer sp, String key, String label, float xp, MagicBranch branch) {
+        var persisted = sp.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
+        var milestones = persisted.getCompound("WITCFirstMilestones");
+        if (milestones.getBoolean(key)) return;
+        milestones.putBoolean(key, true);
+        persisted.put("WITCFirstMilestones", milestones);
+        sp.getPersistentData().put(Player.PERSISTED_NBT_TAG, persisted);
+
+        MagicDataProvider.get(sp).ifPresent(data -> {
+            boolean lvlUp = data.addXp(xp, branch);
+            ModNetwork.syncToClient(sp);
+            sp.serverLevel().playSound(null, sp.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.75f, 1.25f);
+            sp.sendSystemMessage(Component.translatable("message.witchery_expansion.milestone_unlocked", label, Math.round(xp))
+                    .withStyle(ChatFormatting.GOLD));
+            if (lvlUp) {
+                sp.sendSystemMessage(Component.translatable("message.witchery_expansion.level_up", data.getMagicLevel())
+                        .withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD));
+            }
+        });
+    }
+
+    @SubscribeEvent
+    public static void onBaseWitcheryInventoryMilestone(TickEvent.PlayerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || event.player.level().isClientSide) return;
+        if (!(event.player instanceof ServerPlayer sp) || sp.tickCount % 60 != 0) return;
+
+        for (int i = 0; i < sp.getInventory().items.size(); i++) {
+            ItemStack st = sp.getInventory().items.get(i);
+            if (st.isEmpty()) continue;
+            var id = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(st.getItem());
+            if (id == null || !WitcheryCompat.WITCHERY_MOD_ID.equals(id.getNamespace())) continue;
+            String p = id.getPath();
+            if (p.equals("whiff_of_magic") || p.equals("whiffofmagic") || p.equals("foul_fume") || p.equals("foulfume")) {
+                tryGrantFirstTimeMilestone(sp, "first_fume", "Primer Humo Destilado de Witchery", 45f, MagicBranch.ALCHEMY);
+            } else if (p.contains("belladonna") || p.contains("mandrake") || p.contains("water_artichoke") || p.contains("artichoke")) {
+                tryGrantFirstTimeMilestone(sp, "first_herb", "Primera Cosecha Botánica de Witchery", 35f, MagicBranch.HERBOLOGY);
+            } else if (p.equals("altar")) {
+                tryGrantFirstTimeMilestone(sp, "first_altar", "Consagración del Primer Altar", 55f, MagicBranch.RITUALS);
+            } else if (p.contains("poppet")) {
+                tryGrantFirstTimeMilestone(sp, "first_poppet", "Primer Muñeco Vudú (Poppet)", 45f, MagicBranch.BLOOD);
+            } else if (p.startsWith("chalk")) {
+                tryGrantFirstTimeMilestone(sp, "first_chalk", "Primera Tiza de Círculo", 40f, MagicBranch.RITUALS);
+            } else if (p.equals("chalice") || p.equals("arthana")) {
+                tryGrantFirstTimeMilestone(sp, "first_relic", "Reliquia de Altar (Cáliz / Arthana)", 50f, MagicBranch.BLOOD);
+            } else if (p.equals("cauldronbook") || p.startsWith("book_")) {
+                tryGrantFirstTimeMilestone(sp, "first_grimoire", "Primer Tratado Clásico de Witchery", 30f, MagicBranch.SORCERY);
+            } else if (p.equals("mysticbranch") || p.equals("witchhand")) {
+                tryGrantFirstTimeMilestone(sp, "first_focus", "Foco Canalizador (Mano de Bruja / Rama Mística)", 55f, MagicBranch.SORCERY);
+            }
+        }
+    }
+
+    private static String compassDir(double dx, double dz) {
+        double angle = Math.toDegrees(Math.atan2(dz, dx));
+        if (angle >= -22.5 && angle < 22.5) return "E";
+        if (angle >= 22.5 && angle < 67.5) return "SE";
+        if (angle >= 67.5 && angle < 112.5) return "S";
+        if (angle >= 112.5 && angle < 157.5) return "SO";
+        if (angle >= -67.5 && angle < -22.5) return "NE";
+        if (angle >= -112.5 && angle < -67.5) return "N";
+        if (angle >= -157.5 && angle < -112.5) return "NO";
+        return "O";
+    }
+
     @SubscribeEvent
     public static void onTooltip(ItemTooltipEvent event) {
         ItemStack stack = event.getItemStack();
+        if (WitcheryCompat.isDiviner(stack)) {
+            int mode = stack.getOrCreateTag().getInt("DivinerMode");
+            String label = switch (mode) {
+                case 1 -> "Aquelarre";
+                case 2 -> "Estructuras";
+                default -> "Elementos (Nativo)";
+            };
+            event.getToolTip().add(Component.literal("Modo: " + label + " (Shift+Clic der. para cambiar)").withStyle(ChatFormatting.AQUA));
+            return;
+        }
         if (WitcheryCompat.isWitchChalkItem(stack)) {
             event.getToolTip().add(Component.literal("✦ Tiza Infinita (no se consume al trazar círculos)").withStyle(ChatFormatting.GOLD));
             return;
         }
         if (WitcheryCompat.isMysticBranch(stack)) {
-            MysticBranchItem.WandWood wood = MysticBranchItem.getWood(stack);
-            MysticBranchItem.WandCore core = MysticBranchItem.getCore(stack);
+            NativeToolData.WandWood wood = NativeToolData.getWandWood(stack);
+            NativeToolData.WandCore core = NativeToolData.getWandCore(stack);
             event.getToolTip().add(Component.literal("Madera: " + wood.label + " (" + wood.bonus + ")").withStyle(wood.color));
             event.getToolTip().add(Component.literal("Núcleo: " + core.label + " (" + core.bonus + ")").withStyle(core.color));
             event.getToolTip().add(Component.translatable("item.witchery_expansion.mystic_branch.desc").withStyle(ChatFormatting.GRAY));
             event.getToolTip().add(Component.translatable("item.witchery_expansion.mystic_branch.desc2").withStyle(ChatFormatting.DARK_PURPLE));
+            event.getToolTip().add(Component.translatable("tooltip.witchery_expansion.open_guide_hint").withStyle(ChatFormatting.DARK_GRAY));
         } else if (WitcheryCompat.isBoline(stack)) {
             event.getToolTip().add(Component.translatable("item.witchery_expansion.boline.desc").withStyle(ChatFormatting.GRAY));
             event.getToolTip().add(Component.translatable("item.witchery_expansion.boline.desc2").withStyle(ChatFormatting.DARK_GREEN));
         } else if (WitcheryCompat.isTaglockKit(stack)) {
-            String bound = TaglockKitItem.getBoundName(stack);
+            String bound = NativeToolData.getBoundName(stack);
             if (!bound.isEmpty()) {
                 event.getToolTip().add(Component.literal("Vínculo Vudú: " + bound).withStyle(ChatFormatting.RED));
             } else {
@@ -604,13 +957,14 @@ public final class NativeWitcheryEvents {
         } else if (WitcheryCompat.isWitchHand(stack)) {
             event.getToolTip().add(Component.translatable("item.witchery_expansion.soul_infusion_focus.desc").withStyle(ChatFormatting.AQUA));
             event.getToolTip().add(Component.translatable("item.witchery_expansion.soul_infusion_focus.desc2").withStyle(ChatFormatting.GRAY));
+            event.getToolTip().add(Component.translatable("tooltip.witchery_expansion.open_guide_hint").withStyle(ChatFormatting.DARK_GRAY));
         } else if (WitcheryCompat.isEnchantedBroom(stack)) {
-            EnchantedBroomItem.BroomWood w = EnchantedBroomItem.getBroomWood(stack);
+            NativeToolData.BroomWood w = NativeToolData.getBroomWood(stack);
             event.getToolTip().add(Component.literal(w.title).withStyle(w.color));
             event.getToolTip().add(Component.translatable("item.witchery_expansion.enchanted_broom.desc").withStyle(ChatFormatting.GRAY));
         } else if (WitcheryCompat.isExactVoodooPoppet(stack) && stack.hasTag() && stack.getTag().contains("PoppetMode")) {
-            event.getToolTip().add(Component.literal("Modo del Aquelarre: " + VoodooPoppetItem.modeLabel(VoodooPoppetItem.getMode(stack))).withStyle(ChatFormatting.GOLD));
-            String bound = TaglockKitItem.getBoundName(stack);
+            event.getToolTip().add(Component.literal("Modo del Aquelarre: " + NativeToolData.poppetModeLabel(NativeToolData.getPoppetMode(stack))).withStyle(ChatFormatting.GOLD));
+            String bound = NativeToolData.getBoundName(stack);
             event.getToolTip().add(Component.literal("Atado a: " + (bound.isEmpty() ? "Portadora (Auto)" : bound)).withStyle(ChatFormatting.LIGHT_PURPLE));
             event.getToolTip().add(Component.translatable("item.witchery_expansion.voodoo_poppet.desc").withStyle(ChatFormatting.GRAY));
         }

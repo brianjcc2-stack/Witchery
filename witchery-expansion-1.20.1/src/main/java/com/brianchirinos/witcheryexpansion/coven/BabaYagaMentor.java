@@ -117,11 +117,11 @@ public final class BabaYagaMentor {
             int last = sp.getPersistentData().getInt(NBT_LAST_CHAPTER);
             if (cur > last) {
                 sp.getPersistentData().putInt(NBT_LAST_CHAPTER, cur);
-                String msg = switch (cur) {
-                    case 1 -> "Todo empieza con tu Infusión del Alma: craftea la Mano de Bruja y haz Shift+Clic der. en una Vela Ritual encendida.";
-                    case 2 -> "Ya canalizas una Infusión. Ahora abre tu Grimorio (G) y elige tu Especialidad en 'Vocaciones'.";
-                    case 3 -> "Dominas tu base. Cuando estés listo, consagra una Senda Mayor en la pestaña 'Sendas'.";
-                    case 4 -> "Una bruja sola es presa fácil. Reúne 2 hermanas con el Faro del Sabbat o pide contratos en 'Aquelarre'.";
+                    String msg = switch (cur) {
+                    case 1 -> "Todo empieza en Witchery clásico: planta Semillas de Belladona/Mandrágora, levanta tu Altar y Horno de Bruja, consigue una Mano de Bruja y haz Shift+Clic der. en una Vela o Tiza.";
+                    case 2 -> "Ya canalizas una Infusión y conoces el Caldero (`witchery:cauldronbook`). Abre tu Grimorio (G) y elige tu Especialidad en 'Vocaciones'.";
+                    case 3 -> "Dominas tu Altar, Tizas y Destilería. Cuando estés listo, consagra una Senda Mayor en la pestaña 'Sendas'.";
+                    case 4 -> "Una bruja sola es presa fácil. Reúne 2 hermanas con el Faro del Sabbat o pide contratos del mod base en '/aquelarre newtask'.";
                     default -> "Has cruzado el umbral, igual que yo. Ya puedes consultarme cualquier secreto del velo o de Witchery.";
                 };
                 sp.sendSystemMessage(Component.literal("✦ [Baba Yaga · Cap. " + toRoman(cur) + "] ")
@@ -192,7 +192,7 @@ public final class BabaYagaMentor {
             case "vela" -> new ItemStack(ModBlocks.RITUAL_CANDLE.get(), 4);
             case "rosa" -> new ItemStack(ModBlocks.MOON_ROSE.get(), 2);
             case "flu" -> new ItemStack(ModItems.FLOO_POWDER.get(), 4);
-            case "taglock" -> com.brianchirinos.witcheryexpansion.integration.WitcheryCompat.createResolvedStack(2, Items.GLASS_BOTTLE, "witchery:taglock_kit");
+            case "taglock" -> com.brianchirinos.witcheryexpansion.integration.WitcheryCompat.createResolvedStack(2, Items.GLASS_BOTTLE, "witchery:taglockkit");
             case "hilo" -> new ItemStack(ModItems.ARCANE_THREAD.get(), 2);
             case "koboldite" -> com.brianchirinos.witcheryexpansion.integration.WitcheryCompat.createResolvedStack(2, Items.GLOWSTONE_DUST, "witchery:koboldite_dust");
             case "frasco" -> new ItemStack(ModItems.CUSTOM_BREW_FLASK.get(), 2);
@@ -285,7 +285,7 @@ public final class BabaYagaMentor {
             return adviseNextStep(player, data, isNight) + toneNote;
         }
 
-        // 1. Dynamic lookup: all 69 Symbology spells (NO moral block — questions dark ones!)
+        // 1. Dynamic lookup: all 81 Symbology spells (NO moral block — questions dark ones!)
         for (SymbologySpell spell : SymbologyRegistry.all()) {
             String sName = normalize(spell.displayName());
             String sId = normalize(spell.id().replace('_', ' '));
@@ -465,8 +465,23 @@ public final class BabaYagaMentor {
                     .orElse("Ninguna");
             return "Tu afinidad más fuerte es " + top + ". Moldea tu forma Animaga y desbloquea poderes como Escarcha (≥45)." + toneNote;
         }
-        if (containsAny(q, "hechizo", "simbologia", "rama mistica", "trazo", "varita", "spells")) {
-            return "Hay " + SymbologyRegistry.all().size() + " hechizos. Usa /spells o dime el nombre exacto (ej: 'expelliarmus', 'glacius', 'lumos')." + toneNote;
+        if (containsAny(q, "varita", "rama mistica", "mystic branch", "baston", "consagrar")) {
+            return "Rama Mística / Varita (witchery:mysticbranch): Rito de Infusión (Altar >=3000 poder; confirma en JEI): Rama de Ent + Ungüento Místico (Caldero: Sopa de Redstone + Fuerza 8:00 + Diamante + Retoño Serbal + Corazón Creeper + Sangre Demoníaca) en glifo Dorado + círculos 7x7 y 11x11 blancos de noche. Luego Shift+Clic der. en Atril/Vela con reactivo secundario para consagrar madera/núcleo." + toneNote;
+        }
+        if (containsAny(q, "unguento mistico", "mystic unguent")) {
+            return "Ungüento Místico (Caldero >=3000 poder Altar): Sopa de Redstone + Poción Fuerza 8:00 + Diamante + Retoño de Serbal + Corazón de Creeper + Sangre Demoníaca. No lo bebas; úsalo con Rama de Ent para crear la Rama Mística." + toneNote;
+        }
+        if (containsAny(q, "sopa de redstone", "redstone soup")) {
+            return "Sopa de Redstone (Caldero >=1000 poder Altar): Redstone + Lengua de Perro + Gota de Suerte + Belladona + Lana de Murciélago + Mandrágora." + toneNote;
+        }
+        if (containsAny(q, "mutandis")) {
+            return "Mutandis (Caldero lleno sobre fuego): Mandrágora + Exhalación del Cornudo (Roble en Horno de Brujas con Tarro de Arcilla) + Huevo. Sirve para mutar hierbas/brotes en Serbal, Aliso, Espino, Belladona, Mandrágora y Acónito." + toneNote;
+        }
+        if (containsAny(q, "mano de bruja", "witch hand")) {
+            return "Mano de Bruja (witchery:witchhand): cae de Brujas / Coven Witches (~33%, sube con Arthana). Haz Shift+Clic der. con ella sobre una Vela Ritual encendida para sintonizar tu Infusión." + toneNote;
+        }
+        if (containsAny(q, "hechizo", "simbologia", "trazo", "spells")) {
+            return "Hay " + SymbologyRegistry.all().size() + " hechizos. Usa /spells o dime el nombre exacto (ej: 'expelliarmus', 'glacius', 'lumos'). Consulta la receta de la varita en Grimorio (G) → Guía Base." + toneNote;
         }
         if (containsAny(q, "ritual", "circulo", "vela")) {
             return "Hay " + RiteRegistry.all().size() + " rituales en el addon (más los clásicos de Witchery con tizas). Ahora es "

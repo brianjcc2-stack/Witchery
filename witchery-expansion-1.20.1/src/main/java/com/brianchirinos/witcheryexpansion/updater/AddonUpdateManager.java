@@ -61,6 +61,9 @@ public final class AddonUpdateManager {
     public static final String CANONICAL_JAR_NAME = "witchery_expansion-1.20.1-latest.jar";
     public static final String SHA_FILENAME = "witchery_expansion.sha256";
     public static final String MANIFEST_FILENAME = "manifest.json";
+    public static final String BASE_WITCHERY_STAGED_JAR = "base_witchery.jar";
+    public static final String BASE_WITCHERY_STAGED_META = "base_witchery.meta";
+    public static final String DEFAULT_BASE_WITCHERY_REPO = "AuramMods/Witchery";
     public static final String STAGED_DIR_NAME = ".witchery_expansion_staged";
     public static final String RESTART_MARKER_FILE = ".witchery_expansion_restart_requested";
 
@@ -80,6 +83,8 @@ public final class AddonUpdateManager {
     private static volatile RemoteReleaseInfo latestKnownRemote = null;
     private static volatile String stagedSha256 = null;
     private static volatile String stagedVersion = null;
+    private static volatile String stagedBaseAssetName = null;
+    private static volatile String stagedBaseVersion = null;
     private static volatile ScheduledFuture<?> countdownTask = null;
 
     public record RemoteReleaseInfo(
@@ -133,6 +138,7 @@ public final class AddonUpdateManager {
                         }
                     }
                 }
+                checkAndStageBaseWitcherySync();
             } catch (Throwable t) {
                 WitcheryExpansion.LOGGER.debug("[AutoUpdater] Startup check skipped: {}", t.getMessage());
             }
@@ -153,6 +159,7 @@ public final class AddonUpdateManager {
                 final boolean stagedNow = justStaged || isUpdateStaged();
                 server.execute(() -> notifyOnlineAdmins(server, res.remote(), stagedNow));
             }
+            checkAndStageBaseWitcherySync();
         }, EXECUTOR);
     }
 
@@ -327,8 +334,11 @@ public final class AddonUpdateManager {
     }
 
     public static boolean isUpdateStaged() {
-        Path stagedJar = FMLPaths.MODSDIR.get().resolve(STAGED_DIR_NAME).resolve(CANONICAL_JAR_NAME);
-        return stagedSha256 != null && Files.isRegularFile(stagedJar);
+        Path stagedDir = FMLPaths.MODSDIR.get().resolve(STAGED_DIR_NAME);
+        Path stagedJar = stagedDir.resolve(CANONICAL_JAR_NAME);
+        Path stagedBase = stagedDir.resolve(BASE_WITCHERY_STAGED_JAR);
+        return (stagedSha256 != null && Files.isRegularFile(stagedJar))
+                || (stagedBaseAssetName != null && Files.isRegularFile(stagedBase));
     }
 
     public static String getStagedVersion() {
@@ -367,12 +377,20 @@ public final class AddonUpdateManager {
         }
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             try {
-                if (!Files.isRegularFile(stagedJar)) {
+                Path modsDir = FMLPaths.MODSDIR.get().toAbsolutePath().normalize();
+                Path stagedDir = modsDir.resolve(STAGED_DIR_NAME);
+                Path addonStaged = stagedDir.resolve(CANONICAL_JAR_NAME);
+                Path baseStaged = stagedDir.resolve(BASE_WITCHERY_STAGED_JAR);
+                boolean hasAddon = Files.isRegularFile(addonStaged);
+                boolean hasBase = Files.isRegularFile(baseStaged) && stagedBaseAssetName != null && !stagedBaseAssetName.isBlank();
+                if (!hasAddon && !hasBase) {
                     return;
                 }
-                Path modsDir = FMLPaths.MODSDIR.get().toAbsolutePath().normalize();
-                Path dstJar = modsDir.resolve(CANONICAL_JAR_NAME);
-                List<Path> oldJars = findExistingAddonJars(modsDir);
+
+                List<Path> oldAddonJars = hasAddon ? findExistingAddonJars(modsDir) : List.of();
+                Path addonDst = modsDir.resolve(CANONICAL_JAR_NAME);
+                List<Path> oldBaseJars = hasBase ? findExistingBaseWitcheryJars(modsDir) : List.of();
+                Path baseDst = hasBase ? modsDir.resolve(stagedBaseAssetName) : null;
 
                 String osName = System.getProperty("os.name", "").toLowerCase(Locale.ROOT);
                 boolean isWindows = osName.contains("win");
@@ -380,9 +398,11 @@ public final class AddonUpdateManager {
                 boolean isClient = FMLEnvironment.dist == Dist.CLIENT;
 
                 if (isWindows) {
-                    spawnWindowsSwapScript(stagedJar, dstJar, oldJars, isClient);
+                    spawnWindowsSwapScript(hasAddon ? addonStaged : null, addonDst, oldAddonJars,
+                            hasBase ? baseStaged : null, baseDst, oldBaseJars, isClient);
                 } else {
-                    spawnPosixSwapScript(stagedJar, dstJar, oldJars, isClient, isMac);
+                    spawnPosixSwapScript(hasAddon ? addonStaged : null, addonDst, oldAddonJars,
+                            hasBase ? baseStaged : null, baseDst, oldBaseJars, isClient, isMac);
                 }
             } catch (Throwable t) {
                 System.err.println("[WitcheryExpansion AutoUpdater] Shutdown swap error: " + t.getMessage());
@@ -408,52 +428,95 @@ public final class AddonUpdateManager {
         return list;
     }
 
-    private static void spawnPosixSwapScript(Path stagedJar, Path dstJar, List<Path> oldJars, boolean isClient, boolean isMac) throws IOException {
+    private static List<Path> findExistingBaseWitcheryJars(Path modsDir) {
+        List<Path> list = new ArrayList<>();
+        try (DirectoryStream<Path> stream = Files.newDirectoryStream(modsDir, "*.jar")) {
+            for (Path entry : stream) {
+                String name = entry.getFileName().toString().toLowerCase(Locale.ROOT);
+                if (name.startsWith("witchery-") && !name.contains("expansion")) {
+                    list.add(entry.toAbsolutePath().normalize());
+                }
+            }
+        } catch (IOException ignored) {
+        }
+        return list;
+    }
+
+    private static void spawnPosixSwapScript(Path addonStaged, Path addonDst, List<Path> oldAddonJars,
+                                             Path baseStaged, Path baseDst, List<Path> oldBaseJars,
+                                             boolean isClient, boolean isMac) throws IOException {
         StringBuilder cmd = new StringBuilder();
         cmd.append("sleep 2; ");
-        for (Path oldJar : oldJars) {
-            if (!oldJar.equals(dstJar)) {
-                cmd.append("rm -f '").append(escapeSingleQuotes(oldJar.toString())).append("'; ");
+        if (addonStaged != null) {
+            for (Path oldJar : oldAddonJars) {
+                if (!oldJar.equals(addonDst)) {
+                    cmd.append("rm -f '").append(escapeSingleQuotes(oldJar.toString())).append("'; ");
+                }
             }
+            cmd.append("if [ -f '").append(escapeSingleQuotes(addonStaged.toString())).append("' ]; then ");
+            cmd.append("mv -f '").append(escapeSingleQuotes(addonStaged.toString())).append("' '")
+                    .append(escapeSingleQuotes(addonDst.toString())).append("'; ");
+            cmd.append("rm -f '").append(escapeSingleQuotes(addonStaged.getParent().resolve(SHA_FILENAME).toString())).append("'; ");
+            cmd.append("fi; ");
         }
-        cmd.append("if [ -f '").append(escapeSingleQuotes(stagedJar.toString())).append("' ]; then ");
-        cmd.append("mv -f '").append(escapeSingleQuotes(stagedJar.toString())).append("' '")
-                .append(escapeSingleQuotes(dstJar.toString())).append("'; ");
-        cmd.append("rm -f '").append(escapeSingleQuotes(stagedJar.getParent().resolve(SHA_FILENAME).toString())).append("'; ");
-        cmd.append("fi; ");
+        if (baseStaged != null && baseDst != null) {
+            for (Path oldJar : oldBaseJars) {
+                if (!oldJar.equals(baseDst)) {
+                    cmd.append("rm -f '").append(escapeSingleQuotes(oldJar.toString())).append("'; ");
+                }
+            }
+            cmd.append("if [ -f '").append(escapeSingleQuotes(baseStaged.toString())).append("' ]; then ");
+            cmd.append("mv -f '").append(escapeSingleQuotes(baseStaged.toString())).append("' '")
+                    .append(escapeSingleQuotes(baseDst.toString())).append("'; ");
+            cmd.append("rm -f '").append(escapeSingleQuotes(baseStaged.getParent().resolve(BASE_WITCHERY_STAGED_META).toString())).append("'; ");
+            cmd.append("fi; ");
+        }
 
         if (isClient) {
             if (isMac) {
-                cmd.append("osascript -e 'display notification \"Witchery Expansion fue actualizado a la última versión.\" with title \"Witchery Expansion\"' >/dev/null 2>&1 &");
+                cmd.append("osascript -e 'display notification \"Witchery y Witchery Expansion fueron actualizados.\" with title \"Witchery Expansion\"' >/dev/null 2>&1 &");
             } else {
-                cmd.append("notify-send 'Witchery Expansion' 'Addon actualizado correctamente.' >/dev/null 2>&1 &");
+                cmd.append("notify-send 'Witchery Expansion' 'Witchery y el addon actualizados correctamente.' >/dev/null 2>&1 &");
             }
         }
 
         new ProcessBuilder("/bin/sh", "-c", cmd.toString()).start();
     }
 
-    private static void spawnWindowsSwapScript(Path stagedJar, Path dstJar, List<Path> oldJars, boolean isClient) throws IOException {
+    private static void spawnWindowsSwapScript(Path addonStaged, Path addonDst, List<Path> oldAddonJars,
+                                               Path baseStaged, Path baseDst, List<Path> oldBaseJars,
+                                               boolean isClient) throws IOException {
         Path tempDir = Path.of(System.getProperty("java.io.tmpdir", "."));
         Path batFile = tempDir.resolve("witchery_exp_updater_" + System.currentTimeMillis() + ".bat");
 
         StringBuilder sb = new StringBuilder();
         sb.append("@echo off\r\n");
         sb.append("setlocal\r\n");
-        sb.append("set \"SRC=").append(stagedJar.toAbsolutePath()).append("\"\r\n");
-        sb.append("set \"DST=").append(dstJar.toAbsolutePath()).append("\"\r\n");
         sb.append("for /L %%i in (1,1,25) do (\r\n");
         sb.append("    ping 127.0.0.1 -n 2 > nul\r\n");
-        for (Path oldJar : oldJars) {
-            if (!oldJar.equals(dstJar)) {
-                sb.append("    del /F /Q \"").append(oldJar.toAbsolutePath()).append("\" > nul 2>&1\r\n");
+        if (addonStaged != null) {
+            for (Path oldJar : oldAddonJars) {
+                if (!oldJar.equals(addonDst)) {
+                    sb.append("    del /F /Q \"").append(oldJar.toAbsolutePath()).append("\" > nul 2>&1\r\n");
+                }
             }
+            sb.append("    move /Y \"").append(addonStaged.toAbsolutePath()).append("\" \"").append(addonDst.toAbsolutePath()).append("\" > nul 2>&1\r\n");
         }
-        sb.append("    move /Y \"%SRC%\" \"%DST%\" > nul 2>&1\r\n");
-        sb.append("    if not exist \"%SRC%\" goto :done\r\n");
+        if (baseStaged != null && baseDst != null) {
+            for (Path oldJar : oldBaseJars) {
+                if (!oldJar.equals(baseDst)) {
+                    sb.append("    del /F /Q \"").append(oldJar.toAbsolutePath()).append("\" > nul 2>&1\r\n");
+                }
+            }
+            sb.append("    move /Y \"").append(baseStaged.toAbsolutePath()).append("\" \"").append(baseDst.toAbsolutePath()).append("\" > nul 2>&1\r\n");
+        }
         sb.append(")\r\n");
-        sb.append(":done\r\n");
-        sb.append("del /F /Q \"").append(stagedJar.getParent().resolve(SHA_FILENAME).toAbsolutePath()).append("\" > nul 2>&1\r\n");
+        if (addonStaged != null) {
+            sb.append("del /F /Q \"").append(addonStaged.getParent().resolve(SHA_FILENAME).toAbsolutePath()).append("\" > nul 2>&1\r\n");
+        }
+        if (baseStaged != null) {
+            sb.append("del /F /Q \"").append(baseStaged.getParent().resolve(BASE_WITCHERY_STAGED_META).toAbsolutePath()).append("\" > nul 2>&1\r\n");
+        }
         sb.append("del \"%~f0\" > nul 2>&1\r\n");
 
         Files.writeString(batFile, sb.toString(), StandardCharsets.UTF_8);
@@ -642,26 +705,160 @@ public final class AddonUpdateManager {
             Path stagedDir = FMLPaths.MODSDIR.get().resolve(STAGED_DIR_NAME);
             Path stagedJar = stagedDir.resolve(CANONICAL_JAR_NAME);
             Path stagedMeta = stagedDir.resolve(SHA_FILENAME);
-            if (!Files.isRegularFile(stagedJar)) {
-                return;
-            }
-            String sha = computeSha256(stagedJar);
-            String currentSha = getLocalJarSha256();
-            if (sha != null && sha.equalsIgnoreCase(currentSha)) {
-                // Already applied! Clean up staged files
-                safeDelete(stagedJar);
-                safeDelete(stagedMeta);
-                return;
-            }
-            stagedSha256 = sha;
-            if (Files.isRegularFile(stagedMeta)) {
-                String[] parts = Files.readString(stagedMeta, StandardCharsets.UTF_8).trim().split("\\s+");
-                if (parts.length >= 3) {
-                    stagedVersion = parts[2];
+            if (Files.isRegularFile(stagedJar)) {
+                String sha = computeSha256(stagedJar);
+                String currentSha = getLocalJarSha256();
+                if (sha != null && sha.equalsIgnoreCase(currentSha)) {
+                    safeDelete(stagedJar);
+                    safeDelete(stagedMeta);
+                } else {
+                    stagedSha256 = sha;
+                    if (Files.isRegularFile(stagedMeta)) {
+                        String[] parts = Files.readString(stagedMeta, StandardCharsets.UTF_8).trim().split("\\s+");
+                        if (parts.length >= 3) {
+                            stagedVersion = parts[2];
+                        }
+                    }
+                    registerSwapOnShutdownHook(stagedJar);
                 }
             }
-            registerSwapOnShutdownHook(stagedJar);
+
+            Path baseJar = stagedDir.resolve(BASE_WITCHERY_STAGED_JAR);
+            Path baseMeta = stagedDir.resolve(BASE_WITCHERY_STAGED_META);
+            if (Files.isRegularFile(baseJar) && Files.isRegularFile(baseMeta)) {
+                String[] parts = Files.readString(baseMeta, StandardCharsets.UTF_8).trim().split("\\s+");
+                if (parts.length >= 2) {
+                    String assetName = parts[0];
+                    String ver = parts[1];
+                    String curBaseVer = getLocalBaseWitcheryVersion();
+                    if (!curBaseVer.isEmpty() && compareVersions(ver, curBaseVer) <= 0) {
+                        safeDelete(baseJar);
+                        safeDelete(baseMeta);
+                    } else {
+                        stagedBaseAssetName = assetName;
+                        stagedBaseVersion = ver;
+                        registerSwapOnShutdownHook(baseJar);
+                    }
+                }
+            }
         } catch (Throwable ignored) {
+        }
+    }
+
+    private static synchronized void checkAndStageBaseWitcherySync() {
+        try {
+            if (!isBaseWitcheryAutoUpdateEnabled()) return;
+            String curVer = getLocalBaseWitcheryVersion();
+            if (curVer.isEmpty()) return;
+            // Safety: only auto-update AuramMods/Witchery (1.x+) installations, never overwrite a legacy 0.x DoomCatMods save
+            if (compareVersions(curVer, "1.0.0") < 0) {
+                return;
+            }
+            if (!isAutoStageEnabled()) return;
+
+            String baseRepo = DEFAULT_BASE_WITCHERY_REPO;
+            try {
+                String cfg = ModConfig.BASE_WITCHERY_GITHUB_REPO.get().trim();
+                if (!cfg.isEmpty()) baseRepo = cfg;
+            } catch (Throwable ignored) {
+            }
+
+            String jsonText = httpGetText("https://api.github.com/repos/" + baseRepo + "/releases/latest");
+            if (jsonText == null || !jsonText.trim().startsWith("{")) return;
+
+            JsonObject obj = JsonParser.parseString(jsonText).getAsJsonObject();
+            String tagName = obj.has("tag_name") ? obj.get("tag_name").getAsString().trim() : "";
+            String remoteVer = tagName.startsWith("v") || tagName.startsWith("V") ? tagName.substring(1) : tagName;
+            if (remoteVer.isEmpty() || compareVersions(remoteVer, curVer) <= 0) return;
+            if (remoteVer.equals(stagedBaseVersion)) return;
+
+            if (!obj.has("assets") || !obj.get("assets").isJsonArray()) return;
+            String downloadUrl = null;
+            String assetName = null;
+            String expectedDigest = null;
+            for (var elem : obj.getAsJsonArray("assets")) {
+                if (!elem.isJsonObject()) continue;
+                JsonObject asset = elem.getAsJsonObject();
+                String name = asset.has("name") ? asset.get("name").getAsString() : "";
+                String lower = name.toLowerCase(Locale.ROOT);
+                if (lower.startsWith("witchery-") && lower.endsWith(".jar")
+                        && !lower.contains("expansion") && !lower.contains("sources")) {
+                    assetName = name;
+                    downloadUrl = asset.has("browser_download_url") ? asset.get("browser_download_url").getAsString() : null;
+                    if (asset.has("digest") && !asset.get("digest").isJsonNull()) {
+                        String d = asset.get("digest").getAsString();
+                        if (d.startsWith("sha256:")) expectedDigest = d.substring(7).trim().toLowerCase(Locale.ROOT);
+                    }
+                    break;
+                }
+            }
+            if (downloadUrl == null || assetName == null) return;
+
+            Path stagedDir = FMLPaths.MODSDIR.get().resolve(STAGED_DIR_NAME);
+            Files.createDirectories(stagedDir);
+            Path tmp = stagedDir.resolve(BASE_WITCHERY_STAGED_JAR + ".part");
+            Path finalJar = stagedDir.resolve(BASE_WITCHERY_STAGED_JAR);
+            Path meta = stagedDir.resolve(BASE_WITCHERY_STAGED_META);
+
+            WitcheryExpansion.LOGGER.info("[AutoUpdater] Newer upstream base Witchery detected: v{} (current v{}). Downloading directly from {}...",
+                    remoteVer, curVer, baseRepo);
+            if (!downloadFile(downloadUrl, tmp, msg -> WitcheryExpansion.LOGGER.info("[AutoUpdater/Base] {}", msg))) {
+                safeDelete(tmp);
+                return;
+            }
+            if (Files.size(tmp) < 1024 * 1024L) {
+                safeDelete(tmp);
+                return;
+            }
+            String sha = computeSha256(tmp);
+            if (expectedDigest != null && isValidSha256Hex(expectedDigest)
+                    && (sha == null || !sha.equalsIgnoreCase(expectedDigest))) {
+                WitcheryExpansion.LOGGER.warn("[AutoUpdater/Base] SHA-256 mismatch for {}, aborting.", assetName);
+                safeDelete(tmp);
+                return;
+            }
+            // Verify archive opens cleanly as a JAR
+            try (JarFile jf = new JarFile(tmp.toFile())) {
+                if (jf.getEntry("META-INF/mods.toml") == null) {
+                    safeDelete(tmp);
+                    return;
+                }
+            }
+            Files.move(tmp, finalJar, StandardCopyOption.REPLACE_EXISTING);
+            Files.writeString(meta, assetName + " " + remoteVer + " " + (sha == null ? "none" : sha) + "\n", StandardCharsets.UTF_8);
+            stagedBaseAssetName = assetName;
+            stagedBaseVersion = remoteVer;
+            registerSwapOnShutdownHook(finalJar);
+            WitcheryExpansion.LOGGER.info("[AutoUpdater] Base Witchery v{} ({}) staged cleanly directly from official GitHub Release.",
+                    remoteVer, assetName);
+        } catch (Throwable t) {
+            WitcheryExpansion.LOGGER.debug("[AutoUpdater/Base] Check skipped: {}", t.getMessage());
+        }
+    }
+
+    private static String getLocalBaseWitcheryVersion() {
+        return ModList.get().getModContainerById("witchery")
+                .map(c -> c.getModInfo().getVersion().toString())
+                .orElse("");
+    }
+
+    private static int compareVersions(String a, String b) {
+        String[] pa = a.replaceAll("[^0-9.]", "").split("\\.");
+        String[] pb = b.replaceAll("[^0-9.]", "").split("\\.");
+        int len = Math.max(pa.length, pb.length);
+        for (int i = 0; i < len; i++) {
+            int va = (i < pa.length && !pa[i].isEmpty()) ? Integer.parseInt(pa[i]) : 0;
+            int vb = (i < pb.length && !pb[i].isEmpty()) ? Integer.parseInt(pb[i]) : 0;
+            if (va != vb) return Integer.compare(va, vb);
+        }
+        return 0;
+    }
+
+    private static boolean isBaseWitcheryAutoUpdateEnabled() {
+        try {
+            return ModConfig.ENABLE_BASE_WITCHERY_AUTO_UPDATE.get();
+        } catch (Throwable ignored) {
+            return true;
         }
     }
 

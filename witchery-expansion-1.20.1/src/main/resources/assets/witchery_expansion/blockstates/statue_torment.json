@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "witchery_expansion:block/statue_torment"
+    },
+    "facing=east": {
+      "model": "witchery_expansion:block/statue_torment",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "witchery_expansion:block/statue_torment",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "witchery_expansion:block/statue_torment",
+      "y": 270
+    }
+  }
+}

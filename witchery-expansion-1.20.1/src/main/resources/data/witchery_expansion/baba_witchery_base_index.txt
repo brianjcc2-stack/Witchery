@@ -1,319 +1,304 @@
-BASE_BREW|snow|Nieve|Brebaje/Poción de Witchery base: Nieve.
-BASE_BREW|swimming|Impulso de Nado|Brebaje/Poción de Witchery base: Impulso de Nado.
-BASE_BREW|enderinhibition|Inhibición Ender|Brebaje/Poción de Witchery base: Inhibición Ender.
-BASE_BREW|moonshine|Licor Clandestino|Brebaje/Poción de Witchery base: Licor Clandestino.
-BASE_BREW|extinguish|Extinguir|Brebaje/Poción de Witchery base: Extinguir.
-BASE_BREW|dissipate|Disipación|Brebaje/Poción de Witchery base: Disipación.
-BASE_BREW|flowers|Flores|Brebaje/Poción de Witchery base: Flores.
-BASE_BREW|fertilization|Fertilización|Brebaje/Poción de Witchery base: Fertilización.
-BASE_BREW|harvesting|Cosecha|Brebaje/Poción de Witchery base: Cosecha.
-BASE_BREW|tilling|Arado|Brebaje/Poción de Witchery base: Arado.
-BASE_BREW|planting|Plantación|Brebaje/Poción de Witchery base: Plantación.
-BASE_BREW|pruning|Poda|Brebaje/Poción de Witchery base: Poda.
-BASE_BREW|pulverisation|Pulverización|Brebaje/Poción de Witchery base: Pulverización.
-BASE_BREW|tidehold|Freno de Marea|Brebaje/Poción de Witchery base: Freno de Marea.
-BASE_BREW|lilify|Nenúfar|Brebaje/Poción de Witchery base: Nenúfar.
-BASE_BREW|regrowth|Rebrote|Brebaje/Poción de Witchery base: Rebrote.
-BASE_BREW|wolfsbane|Acónito|Brebaje/Poción de Witchery base: Acónito.
-BASE_BREW|removedebuffs|Curar Efectos Negativos|Brebaje/Poción de Witchery base: Curar Efectos Negativos.
-BASE_BREW|removebuffs|Eliminar Efectos Positivos|Brebaje/Poción de Witchery base: Eliminar Efectos Positivos.
-BASE_BREW|lavahold|Freno de Lava|Brebaje/Poción de Witchery base: Freno de Lava.
-BASE_BREW|repellattacker|Repeler|Brebaje/Poción de Witchery base: Repeler.
-BASE_BREW|gasmask|Máscara Antigás|Brebaje/Poción de Witchery base: Máscara Antigás.
-BASE_BREW|poison|Veneno|Brebaje/Poción de Witchery base: Veneno.
-BASE_BREW|movespeed|Velocidad|Brebaje/Poción de Witchery base: Velocidad.
-BASE_BREW|moveslow|Lentitud|Brebaje/Poción de Witchery base: Lentitud.
-BASE_BREW|waterbreathing|Branquias|Brebaje/Poción de Witchery base: Branquias.
-BASE_BREW|resistfire|Resistencia al Fuego|Brebaje/Poción de Witchery base: Resistencia al Fuego.
-BASE_BREW|nightvision|Ojo de Búho|Brebaje/Poción de Witchery base: Ojo de Búho.
-BASE_BREW|invisibility|Invisibilidad|Brebaje/Poción de Witchery base: Invisibilidad.
-BASE_BREW|regeneration|Regeneración|Brebaje/Poción de Witchery base: Regeneración.
-BASE_BREW|damageboost|Fuerza|Brebaje/Poción de Witchery base: Fuerza.
-BASE_BREW|weakness|Debilidad|Brebaje/Poción de Witchery base: Debilidad.
-BASE_BREW|healing|Curación|Brebaje/Poción de Witchery base: Curación.
-BASE_BREW|harming|Daño|Brebaje/Poción de Witchery base: Daño.
-BASE_BREW|floating|Flotación|Brebaje/Poción de Witchery base: Flotación.
-BASE_BREW|jump|Salto|Brebaje/Poción de Witchery base: Salto.
-BASE_BREW|featherfall|Caída de Pluma|Brebaje/Poción de Witchery base: Caída de Pluma.
-BASE_BREW|poisonweapons|Armas Envenenadas|Brebaje/Poción de Witchery base: Armas Envenenadas.
-BASE_BREW|reflectprojectiles|Reflejar Proyectiles|Brebaje/Poción de Witchery base: Reflejar Proyectiles.
-BASE_BREW|attractprojectiles|Atraer Proyectiles|Brebaje/Poción de Witchery base: Atraer Proyectiles.
-BASE_BREW|batburst|Ráfaga de Murciélagos|Brebaje/Poción de Witchery base: Ráfaga de Murciélagos.
-BASE_BREW|airhike|Salto Aéreo|Brebaje/Poción de Witchery base: Salto Aéreo.
-BASE_BREW|frogtongue|Lengua de Rana|Brebaje/Poción de Witchery base: Lengua de Rana.
-BASE_BREW|harmundead|Azote de No-Muertos|Brebaje/Poción de Witchery base: Azote de No-Muertos.
-BASE_BREW|harminsects|Azote de Insectos|Brebaje/Poción de Witchery base: Azote de Insectos.
-BASE_BREW|erosion|Erosión|Brebaje/Poción de Witchery base: Erosión.
-BASE_BREW|levelling|Nivelación|Brebaje/Poción de Witchery base: Nivelación.
-BASE_BREW|webs|Telarañas|Brebaje/Poción de Witchery base: Telarañas.
-BASE_BREW|vines|Vides|Brebaje/Poción de Witchery base: Vides.
-BASE_BREW|thorns|Espinas|Brebaje/Poción de Witchery base: Espinas.
-BASE_BREW|sprouting|Brote|Brebaje/Poción de Witchery base: Brote.
-BASE_BREW|cold|Frío|Brebaje/Poción de Witchery base: Frío.
-BASE_BREW|knockback|Empuje|Brebaje/Poción de Witchery base: Empuje.
-BASE_BREW|treeoak|Roble|Brebaje/Poción de Witchery base: Roble.
-BASE_BREW|treespruce|Abeto|Brebaje/Poción de Witchery base: Abeto.
-BASE_BREW|treebirch|Abedul|Brebaje/Poción de Witchery base: Abedul.
-BASE_BREW|treejungle|Jungla|Brebaje/Poción de Witchery base: Jungla.
-BASE_BREW|treeacacia|Acacia|Brebaje/Poción de Witchery base: Acacia.
-BASE_BREW|treedarkoak|Roble Oscuro|Brebaje/Poción de Witchery base: Roble Oscuro.
-BASE_BREW|treerowan|Serbal|Brebaje/Poción de Witchery base: Serbal.
-BASE_BREW|treealder|Aliso|Brebaje/Poción de Witchery base: Aliso.
-BASE_BREW|treehawthorn|Espino|Brebaje/Poción de Witchery base: Espino.
-BASE_BREW|animalattraction|Atracción Animal|Brebaje/Poción de Witchery base: Atracción Animal.
-BASE_BREW|animalrepulsion|Repulsión Animal|Brebaje/Poción de Witchery base: Repulsión Animal.
-BASE_BREW|harmwerewolves|Dañar Hombres Lobo|Brebaje/Poción de Witchery base: Dañar Hombres Lobo.
-BASE_BREW|weakenvampires|Debilitar Vampiros|Brebaje/Poción de Witchery base: Debilitar Vampiros.
-BASE_BREW|wither|Descomposición|Brebaje/Poción de Witchery base: Descomposición.
-BASE_BREW|inferno|Llamas|Brebaje/Poción de Witchery base: Llamas.
-BASE_BREW|fear|Miedo|Brebaje/Poción de Witchery base: Miedo.
-BASE_BREW|blindness|Tinta|Brebaje/Poción de Witchery base: Tinta.
-BASE_BREW|love|Amor|Brebaje/Poción de Witchery base: Amor.
-BASE_BREW|paralysis|Parálisis|Brebaje/Poción de Witchery base: Parálisis.
-BASE_BREW|potionmaster|Decantación|Brebaje/Poción de Witchery base: Decantación.
-BASE_BREW|insanity|Demencia|Brebaje/Poción de Witchery base: Demencia.
-BASE_BREW|diseased|Enfermedad|Brebaje/Poción de Witchery base: Enfermedad.
-BASE_BREW|sinking|Hundimiento|Brebaje/Poción de Witchery base: Hundimiento.
-BASE_BREW|overheating|Sobrecalentamiento|Brebaje/Poción de Witchery base: Sobrecalentamiento.
-BASE_BREW|brittle|Quebradizo|Brebaje/Poción de Witchery base: Quebradizo.
-BASE_BREW|wakingnightmare|Pesadilla Despierta|Brebaje/Poción de Witchery base: Pesadilla Despierta.
-BASE_BREW|frogsleg|Pata de Rana|Brebaje/Poción de Witchery base: Pata de Rana.
-BASE_BREW|absorbsion|Absorción|Brebaje/Poción de Witchery base: Absorción.
-BASE_BREW|healthboost|Aumento de Salud|Brebaje/Poción de Witchery base: Aumento de Salud.
-BASE_BREW|wasting|Desgaste|Brebaje/Poción de Witchery base: Desgaste.
-BASE_BREW|fullness|Saciedad|Brebaje/Poción de Witchery base: Saciedad.
-BASE_BREW|revealing|Revelación|Brebaje/Poción de Witchery base: Revelación.
-BASE_BREW|stoutbelly|Estómago Fuerte|Brebaje/Poción de Witchery base: Estómago Fuerte.
-BASE_BREW|blight|Plaga|Brebaje/Poción de Witchery base: Plaga.
-BASE_BREW|transpose|Transponer|Brebaje/Poción de Witchery base: Transponer.
-BASE_BREW|transposeore|Transponer Mineral|Brebaje/Poción de Witchery base: Transponer Mineral.
-BASE_BREW|volatility|Volatilidad|Brebaje/Poción de Witchery base: Volatilidad.
-BASE_BREW|allergydark|Presa del Grue|Brebaje/Poción de Witchery base: Presa del Grue.
-BASE_BREW|absorbmagic|Absorber Magia|Brebaje/Poción de Witchery base: Absorber Magia.
-BASE_BREW|raiseland|Elevar Terreno|Brebaje/Poción de Witchery base: Elevar Terreno.
-BASE_BREW|harmdemons|Azote de Demonios|Brebaje/Poción de Witchery base: Azote de Demonios.
-BASE_BREW|iceshell|Cáscara Helada|Brebaje/Poción de Witchery base: Cáscara Helada.
-BASE_BREW|reflectdamage|Reflejar Daño|Brebaje/Poción de Witchery base: Reflejar Daño.
-BASE_BREW|hellgate|Infierno|Brebaje/Poción de Witchery base: Infierno.
-BASE_BREW|blast|Detonación|Brebaje/Poción de Witchery base: Detonación.
-BASE_BREW|poisontoad|Sapo Venenoso|Brebaje/Poción de Witchery base: Sapo Venenoso.
-BASE_BREW|iceworld|Mundo de Hielo|Brebaje/Poción de Witchery base: Mundo de Hielo.
-BASE_BREW|drainmagic|Drenar Magia|Brebaje/Poción de Witchery base: Drenar Magia.
-BASE_BREW|fortune|Fortuna|Brebaje/Poción de Witchery base: Fortuna.
-BASE_BREW|allergysun|Maldición del No-Muerto|Brebaje/Poción de Witchery base: Maldición del No-Muerto.
-BASE_BREW|illfitting|Ropa Suelta|Brebaje/Poción de Witchery base: Ropa Suelta.
-BASE_BREW|reincarnate|Reencarnación|Brebaje/Poción de Witchery base: Reencarnación.
-BASE_BREW|durationboost|Longevidad de Poción|Brebaje/Poción de Witchery base: Longevidad de Poción.
-BASE_BREW|resizing|Cambio de Tamaño|Brebaje/Poción de Witchery base: Cambio de Tamaño.
-BASE_BREW|stealbuffs|Robar Beneficios|Brebaje/Poción de Witchery base: Robar Beneficios.
-BASE_BREW|keepinventory|Objetos Pegajosos|Brebaje/Poción de Witchery base: Objetos Pegajosos.
-BASE_BREW|keepeffects|Efectos Pegajosos|Brebaje/Poción de Witchery base: Efectos Pegajosos.
-BASE_BREW|seasons|Cambio de Estaciones|Brebaje/Poción de Witchery base: Cambio de Estaciones.
-BASE_BREW|spreaddebuffs|Esparcir Perjuicios|Brebaje/Poción de Witchery base: Esparcir Perjuicios.
-BASE_BREW|phasewalk|Paso Etéreo|Brebaje/Poción de Witchery base: Paso Etéreo.
-BASE_BREW|rooted|Enraizamiento|Brebaje/Poción de Witchery base: Enraizamiento.
-BASE_BREW|lifesteal|Robo de Vida|Brebaje/Poción de Witchery base: Robo de Vida.
-BASE_BREW|frailty|Fragilidad|Brebaje/Poción de Witchery base: Fragilidad.
-BASE_BREW|berserk|Frenesí|Brebaje/Poción de Witchery base: Frenesí.
-BASE_BREW|pacified|Pacificar|Brebaje/Poción de Witchery base: Pacificar.
-BASE_BREW|manasiphon|Sifón de Maná|Brebaje/Poción de Witchery base: Sifón de Maná.
-BASE_BREW|comprehension|Comprensión|Brebaje/Poción de Witchery base: Comprensión.
-BASE_BREW|provoke|Provocar|Brebaje/Poción de Witchery base: Provocar.
-BASE_BREW|spectralsight|Visión Espectral|Brebaje/Poción de Witchery base: Visión Espectral.
-BASE_BREW|petrify|Petrificación|Brebaje/Poción de Witchery base: Petrificación.
-BASE_BREW|glaciate|Glaciación|Brebaje/Poción de Witchery base: Glaciación.
-BASE_BREW|glasswork|Vitrificación|Brebaje/Poción de Witchery base: Vitrificación.
-BASE_BREW|soultether|Atadura de Almas|Brebaje/Poción de Witchery base: Atadura de Almas.
-BASE_BREW|soulswap|Intercambio de Almas|Brebaje/Poción de Witchery base: Intercambio de Almas.
-BASE_BREW|astralprojection|ProyecciÃ³n Astral|Brebaje/Poción de Witchery base: ProyecciÃ³n Astral.
-BASE_BREW|banishment|Destierro|Brebaje/Poción de Witchery base: Destierro.
-BASE_BREW|voodoolink|VÃ­nculo VudÃº|Brebaje/Poción de Witchery base: VÃ­nculo VudÃº.
-BASE_BREW|polymorph.pig|Polimorfia (Cerdo)|Brebaje/Poción de Witchery base: Polimorfia (Cerdo).
-BASE_BREW|polymorph.chicken|Polimorfia (Pollo)|Brebaje/Poción de Witchery base: Polimorfia (Pollo).
-BASE_BREW|polymorph.toad|Polimorfia (Sapo)|Brebaje/Poción de Witchery base: Polimorfia (Sapo).
-BASE_BREW|polymorph.owl|Polimorfia (Búho)|Brebaje/Poción de Witchery base: Polimorfia (Búho).
-BASE_BREW|polymorph.cat|Polimorfia (Gato)|Brebaje/Poción de Witchery base: Polimorfia (Gato).
-BASE_BREW|frenzy|FrenesÃ­|Brebaje/Poción de Witchery base: FrenesÃ­.
-BASE_BREW|covencall|Llamado del Aquelarre|Brebaje/Poción de Witchery base: Llamado del Aquelarre.
-BASE_BREW|spiritflame|Llama Astral|Brebaje/Poción de Witchery base: Llama Astral.
-BASE_BREW|lifedrain|Sifón Vital|Brebaje/Poción de Witchery base: Sifón Vital.
-BASE_BREW|soulstun|Aturdimiento de Alma|Brebaje/Poción de Witchery base: Aturdimiento de Alma.
-BASE_BREW|soullink|Vínculo de Almas|Brebaje/Poción de Witchery base: Vínculo de Almas.
-BASE_BREW|dimensionallock|Ancla Dimensional|Brebaje/Poción de Witchery base: Ancla Dimensional.
-BASE_BREW|bloodboil|Hervor de Sangre|Brebaje/Poción de Witchery base: Hervor de Sangre.
-BASE_BREW|shadowfade|Destierro Umbrío|Brebaje/Poción de Witchery base: Destierro Umbrío.
-BASE_BREW|corrosion|Corrosión|Brebaje/Poción de Witchery base: Corrosión.
-BASE_BREW|drinkspeed|{9Consumo: %s{0|Brebaje/Poción de Witchery base: {9Consumo: %s{0.
-BASE_BREW|drinkspeed.veryslow|Muy Lento|Brebaje/Poción de Witchery base: Muy Lento.
-BASE_BREW|drinkspeed.slow|Lento|Brebaje/Poción de Witchery base: Lento.
-BASE_BREW|drinkspeed.veryfast|Muy Rápido|Brebaje/Poción de Witchery base: Muy Rápido.
-BASE_BREW|drinkspeed.fast|Rápido|Brebaje/Poción de Witchery base: Rápido.
-BASE_SPELL|accio|Accio|Hechizo de Rama Mística de Witchery base: Accio (accio).
-BASE_SPELL|aguamenti|Aguamenti|Hechizo de Rama Mística de Witchery base: Aguamenti (aguamenti).
-BASE_SPELL|alohomora|Alohomora|Hechizo de Rama Mística de Witchery base: Alohomora (alohomora).
-BASE_SPELL|avadakedavra|Avada Kedavra|Hechizo de Rama Mística de Witchery base: Avada Kedavra (avadakedavra).
-BASE_SPELL|caveinimicum|Cave Inimicum|Hechizo de Rama Mística de Witchery base: Cave Inimicum (caveinimicum).
-BASE_SPELL|colloportus|Colloportus|Hechizo de Rama Mística de Witchery base: Colloportus (colloportus).
-BASE_SPELL|flipendo|Flipendo|Hechizo de Rama Mística de Witchery base: Flipendo (flipendo).
-BASE_SPELL|confundus|Confundus|Hechizo de Rama Mística de Witchery base: Confundus (confundus).
-BASE_SPELL|crucio|Crucio|Hechizo de Rama Mística de Witchery base: Crucio (crucio).
-BASE_SPELL|defodio|Defodio|Hechizo de Rama Mística de Witchery base: Defodio (defodio).
-BASE_SPELL|ennervate|Ennervate|Hechizo de Rama Mística de Witchery base: Ennervate (ennervate).
-BASE_SPELL|episkey|Episkey|Hechizo de Rama Mística de Witchery base: Episkey (episkey).
-BASE_SPELL|expelliarmus|Expelliarmus|Hechizo de Rama Mística de Witchery base: Expelliarmus (expelliarmus).
-BASE_SPELL|flagrate|Flagrate|Hechizo de Rama Mística de Witchery base: Flagrate (flagrate).
-BASE_SPELL|impedimenta|Impedimenta|Hechizo de Rama Mística de Witchery base: Impedimenta (impedimenta).
-BASE_SPELL|imperio|Imperio|Hechizo de Rama Mística de Witchery base: Imperio (imperio).
-BASE_SPELL|incendio|Incendio|Hechizo de Rama Mística de Witchery base: Incendio (incendio).
-BASE_SPELL|lumos|Lumos|Hechizo de Rama Mística de Witchery base: Lumos (lumos).
-BASE_SPELL|meteolojinxrecanto|Meteolojinx Recanto|Hechizo de Rama Mística de Witchery base: Meteolojinx Recanto (meteolojinxrecanto).
-BASE_SPELL|nox|Nox|Hechizo de Rama Mística de Witchery base: Nox (nox).
-BASE_SPELL|protego|Protego|Hechizo de Rama Mística de Witchery base: Protego (protego).
-BASE_SPELL|petrificustotalus|Petrificus Totalus|Hechizo de Rama Mística de Witchery base: Petrificus Totalus (petrificustotalus).
-BASE_SPELL|glacius|Glacius|Hechizo de Rama Mística de Witchery base: Glacius (glacius).
-BASE_SPELL|stupefy|Stupefy|Hechizo de Rama Mística de Witchery base: Stupefy (stupefy).
-BASE_SPELL|ignianima|Ignianima|Hechizo de Rama Mística de Witchery base: Ignianima (ignianima).
-BASE_SPELL|carnosadiem|Carnosa Diem|Hechizo de Rama Mística de Witchery base: Carnosa Diem (carnosadiem).
-BASE_SPELL|morsmordre|Morsmordre|Hechizo de Rama Mística de Witchery base: Morsmordre (morsmordre).
-BASE_SPELL|tormentum|Tormentum|Hechizo de Rama Mística de Witchery base: Tormentum (tormentum).
-BASE_SPELL|leonard1|Caelum|Hechizo de Rama Mística de Witchery base: Caelum (leonard1).
-BASE_SPELL|leonard2|Baratrum|Hechizo de Rama Mística de Witchery base: Baratrum (leonard2).
-BASE_SPELL|leonard3|Ortus|Hechizo de Rama Mística de Witchery base: Ortus (leonard3).
-BASE_SPELL|leonard4|Occasus|Hechizo de Rama Mística de Witchery base: Occasus (leonard4).
-BASE_SPELL|flagrateritualis|Flagrate Ritualis|Hechizo de Rama Mística de Witchery base: Flagrate Ritualis (flagrateritualis).
-BASE_SPELL|flagrateaureus|Flagrate Aureus|Hechizo de Rama Mística de Witchery base: Flagrate Aureus (flagrateaureus).
-BASE_SPELL|flagratealibi|Flagrate Alibi|Hechizo de Rama Mística de Witchery base: Flagrate Alibi (flagratealibi).
-BASE_SPELL|revelopotionis|Revelio Potionis|Hechizo de Rama Mística de Witchery base: Revelio Potionis (revelopotionis).
-BASE_SPELL|reparo|Reparo|Hechizo de Rama Mística de Witchery base: Reparo (reparo).
-BASE_SPELL|ictus|Ictus|Hechizo de Rama Mística de Witchery base: Ictus (ictus).
-BASE_SPELL|expectopatronum|Expecto Patronum|Hechizo de Rama Mística de Witchery base: Expecto Patronum (expectopatronum).
-BASE_SPELL|sectumsempra|Sectumsempra|Hechizo de Rama Mística de Witchery base: Sectumsempra (sectumsempra).
-BASE_SPELL|obliviate|Obliviate|Hechizo de Rama Mística de Witchery base: Obliviate (obliviate).
-BASE_SPELL|confringo|Confringo|Hechizo de Rama Mística de Witchery base: Confringo (confringo).
-BASE_SPELL|lumosmaxima|Lumos Maxima|Hechizo de Rama Mística de Witchery base: Lumos Maxima (lumosmaxima).
-BASE_SPELL|wingardiumleviosa|Wingardium Leviosa|Hechizo de Rama Mística de Witchery base: Wingardium Leviosa (wingardiumleviosa).
-BASE_SPELL|descendo|Descendo|Hechizo de Rama Mística de Witchery base: Descendo (descendo).
-BASE_SPELL|geminio|Geminio|Hechizo de Rama Mística de Witchery base: Geminio (geminio).
-BASE_SPELL|bombarda|Bombarda|Hechizo de Rama Mística de Witchery base: Bombarda (bombarda).
-BASE_SPELL|bombardamaxima|Bombarda Maxima|Hechizo de Rama Mística de Witchery base: Bombarda Maxima (bombardamaxima).
-BASE_SPELL|diffindo|Diffindo|Hechizo de Rama Mística de Witchery base: Diffindo (diffindo).
-BASE_SPELL|avis|Avis|Hechizo de Rama Mística de Witchery base: Avis (avis).
-BASE_SPELL|oppugno|Oppugno|Hechizo de Rama Mística de Witchery base: Oppugno (oppugno).
-BASE_SPELL|piertotumlocomotor|Piertotum Locomotor|Hechizo de Rama Mística de Witchery base: Piertotum Locomotor (piertotumlocomotor).
-BASE_SPELL|reducto|Reducto|Hechizo de Rama Mística de Witchery base: Reducto (reducto).
-BASE_SPELL|araniaexumai|Arania Exumai|Hechizo de Rama Mística de Witchery base: Arania Exumai (araniaexumai).
-BASE_SPELL|silencio|Silencio|Hechizo de Rama Mística de Witchery base: Silencio (silencio).
-BASE_SPELL|protegomaxima|Protego Maxima|Hechizo de Rama Mística de Witchery base: Protego Maxima (protegomaxima).
-BASE_SPELL|apparition|Apparition|Hechizo de Rama Mística de Witchery base: Apparition (apparition).
-BASE_SPELL|fiendfyre|Fiendfyre|Hechizo de Rama Mística de Witchery base: Fiendfyre (fiendfyre).
-BASE_SPELL|expulso|Expulso|Hechizo de Rama Mística de Witchery base: Expulso (expulso).
-BASE_SPELL|engorgio|Engorgio|Hechizo de Rama Mística de Witchery base: Engorgio (engorgio).
-BASE_SPELL|finiteincantatem|Finite Incantatem|Hechizo de Rama Mística de Witchery base: Finite Incantatem (finiteincantatem).
-BASE_SPELL|finiteincantatem.cleanse|finiteincantatem.cleanse|Hechizo de Rama Mística de Witchery base: finiteincantatem.cleanse (finiteincantatem.cleanse).
-BASE_SPELL|herbivicus|Herbivicus|Hechizo de Rama Mística de Witchery base: Herbivicus (herbivicus).
-BASE_SPELL|impervius|Impervius|Hechizo de Rama Mística de Witchery base: Impervius (impervius).
-BASE_SPELL|erecto|Erecto|Hechizo de Rama Mística de Witchery base: Erecto (erecto).
-BASE_SPELL|portuspersonal|Portus Personal|Hechizo de Rama Mística de Witchery base: Portus Personal (portuspersonal).
-BASE_SPELL|portustraslador|Portus Traslador|Hechizo de Rama Mística de Witchery base: Portus Traslador (portustraslador).
-BASE_SPELL|taglockhex|Maleficio de Mechón|Hechizo de Rama Mística de Witchery base: Maleficio de Mechón (taglockhex).
-BASE_SPELL|smeltray|Rayo de Fundición|Hechizo de Rama Mística de Witchery base: Rayo de Fundición (smeltray).
-BASE_SPELL|earthpillar|Pilar de Tierra|Hechizo de Rama Mística de Witchery base: Pilar de Tierra (earthpillar).
-BASE_SPELL|transmutation|Transmutación|Hechizo de Rama Mística de Witchery base: Transmutación (transmutation).
-BASE_SPELL|excavation|Excavación|Hechizo de Rama Mística de Witchery base: Excavación (excavation).
-BASE_SPELL|broomsummon|Invocar Escoba|Hechizo de Rama Mística de Witchery base: Invocar Escoba (broomsummon).
-BASE_SPELL|broomsummon.nobroom|§c¡No tienes ninguna escoba encantada en tu inventario, cofre de ender ni activa en el mundo!|Hechizo de Rama Mística de Witchery base: §c¡No tienes ninguna escoba encantada en tu inventario, cofre de ender ni activa en el mundo! (broomsummon.nobroom).
-BASE_SPELL|toadleap|Salto de Sapo|Hechizo de Rama Mística de Witchery base: Salto de Sapo (toadleap).
-BASE_SPELL|etherealvault|Bóveda Etérea|Hechizo de Rama Mística de Witchery base: Bóveda Etérea (etherealvault).
-BASE_SPELL|asis|Asis|Hechizo de Rama Mística de Witchery base: Asis (asis).
-BASE_SPELL|revelio|Revelio|Hechizo de Rama Mística de Witchery base: Revelio (revelio).
-BASE_SPELL|speculummutatio|Speculum Mutatio|Hechizo de Rama Mística de Witchery base: Speculum Mutatio (speculummutatio).
-BASE_SPELL|orchideous|Orchideous|Hechizo de Rama Mística de Witchery base: Orchideous (orchideous).
-BASE_SPELL|fumos|Fumos|Hechizo de Rama Mística de Witchery base: Fumos (fumos).
-BASE_SPELL|incarcerous|Incarcerous|Hechizo de Rama Mística de Witchery base: Incarcerous (incarcerous).
-BASE_SPELL|vermillious|Vermillious|Hechizo de Rama Mística de Witchery base: Vermillious (vermillious).
-BASE_RITE|aparecium|Ritual de Aparecium|Ritual de Witchery base: Ritual de Aparecium.
-BASE_RITE|awakenvampirism.book|Ritual del Despertar Sangriento|Ritual de Witchery base: Ritual del Despertar Sangriento.
-BASE_RITE|dementorkiss.victim|¡Un terror helado te envuelve mientras algo se alimenta de tu propia alma!|Ritual de Witchery base: ¡Un terror helado te envuelve mientras algo se alimenta de tu propia alma!.
-BASE_RITE|dimensionalanchor|Ritual de Anclaje Dimensional|Ritual de Witchery base: Ritual de Anclaje Dimensional.
-BASE_RITE|empaticlink|Ritual de VÃ­nculo EmpÃ¡tico|Ritual de Witchery base: Ritual de VÃ­nculo EmpÃ¡tico.
-BASE_RITE|herbivicus|Ritual de Crecimiento Fenfocalizado (Herbivicus)|Ritual de Witchery base: Ritual de Crecimiento Fenfocalizado (Herbivicus).
-BASE_RITE|heretictrial.summoned|¡La Santa Inquisición ha llegado para purgar tus pecados!|Ritual de Witchery base: ¡La Santa Inquisición ha llegado para purgar tus pecados!.
-BASE_RITE|horrocrux.saved|¡Tu horrocrux se hace añicos mientras tu alma es arrastrada de vuelta a tu cuerpo!|Ritual de Witchery base: ¡Tu horrocrux se hace añicos mientras tu alma es arrastrada de vuelta a tu cuerpo!.
-BASE_RITE|identify|Ritual de IdentificaciÃ³n|Ritual de Witchery base: Ritual de IdentificaciÃ³n.
-BASE_RITE|identify.enchanted|Â¡Este Ã­tem estÃ¡ encantado!|Ritual de Witchery base: Â¡Este Ã­tem estÃ¡ encantado!.
-BASE_RITE|identify.result|La identificaciÃ³n revela: %s|Ritual de Witchery base: La identificaciÃ³n revela: %s.
-BASE_RITE|inquisitiontrial|Juicio del Hereje|Ritual de Witchery base: Juicio del Hereje.
-BASE_RITE|lumosmaxima|Ritual de Luz Eterna (Lumos Maxima)|Ritual de Witchery base: Ritual de Luz Eterna (Lumos Maxima).
-BASE_RITE|magicalprison|PrisiÃ³n MÃ¡gica|Ritual de Witchery base: PrisiÃ³n MÃ¡gica.
-BASE_RITE|mirrormirror|<%s> Espejito, espejito en la pared, ¿quién es la persona más bella de todas?|Ritual de Witchery base: <%s> Espejito, espejito en la pared, ¿quién es la persona más bella de todas?.
-BASE_RITE|mirrormirror.opchatreveal|En el siguiente mensaje, el jugador %s es en realidad: %s|Ritual de Witchery base: En el siguiente mensaje, el jugador %s es en realidad: %s.
-BASE_RITE|mirrormirror.playersseen|Además, aparte de ti, otros se han postrado ante mí: %s|Ritual de Witchery base: Además, aparte de ti, otros se han postrado ante mí: %s.
-BASE_RITE|mirrormirrorigiveup|espejito espejito me rindo|Ritual de Witchery base: espejito espejito me rindo.
-BASE_RITE|mirrormirrorsendmehome|espejito espejito envíame a casa|Ritual de Witchery base: espejito espejito envíame a casa.
-BASE_RITE|noplacelikehome|no hay ningún lugar como el hogar|Ritual de Witchery base: no hay ningún lugar como el hogar.
-BASE_RITE|optional|(opcional)|Ritual de Witchery base: (opcional).
-BASE_RITE|reparo|Ritual de ReparaciÃ³n|Ritual de Witchery base: Ritual de ReparaciÃ³n.
-BASE_RITE|summondemon|Rito de Invocación{r Invoca un demonio. El área interior debe tener un espacio sin bloques de 7x7x4!|Ritual de Witchery base: Rito de Invocación{r Invoca un demonio. El área interior debe tener un espacio sin bloques de 7x7x4!.
-BASE_RITE|summondemonexpensive|Rito de Invocación{r Invoca un demonio. El área interior debe tener un espacio sin bloques de 7x7x4!|Ritual de Witchery base: Rito de Invocación{r Invoca un demonio. El área interior debe tener un espacio sin bloques de 7x7x4!.
-BASE_RITE|summonfamiliar|Rito de Invocación{r Invoca un familiar que busca cosas. Intenta darle un diamante al familiar! El área interior debe tener un espaciosin bloques de 7x7x4!|Ritual de Witchery base: Rito de Invocación{r Invoca un familiar que busca cosas. Intenta darle un diamante al familiar! El área interior debe tener un espaciosin bloques de 7x7x4!.
-BASE_RITE|summonimp|Rito de Invocación{r Invoca un Diablillo. El área interior debe tener un espacio sin bloques de 7x7x4!|Ritual de Witchery base: Rito de Invocación{r Invoca un Diablillo. El área interior debe tener un espacio sin bloques de 7x7x4!.
-BASE_RITE|summonreflection|Rito de Invocación{r Invoca al demonio del espejo. ¡El área interior debe estar despejada 7x7x4 bloques!|Ritual de Witchery base: Rito de Invocación{r Invoca al demonio del espejo. ¡El área interior debe estar despejada 7x7x4 bloques!.
-BASE_RITE|summonwitch|Rito de Invocación{r Invoca una bruja. El área interior debe tener un espacio sin bloques de 7x7x4!|Ritual de Witchery base: Rito de Invocación{r Invoca una bruja. El área interior debe tener un espacio sin bloques de 7x7x4!.
-BASE_RITE|summonwither|Rito de Invocación{r Invoca un Wither. El área interior debe tener un espacio sin bloques de 7x7x4!|Ritual de Witchery base: Rito de Invocación{r Invoca un Wither. El área interior debe tener un espacio sin bloques de 7x7x4!.
-BASE_RITE|summonwitherexpensive|Rito de Invocación{r Invoca un Wither. El área interior debe tener un espacio sin bloques de 7x7x4!|Ritual de Witchery base: Rito de Invocación{r Invoca un Wither. El área interior debe tener un espacio sin bloques de 7x7x4!.
-BASE_RITE|unknownchant|Cántico desconocido|Ritual de Witchery base: Cántico desconocido.
-BASE_RITE|vociferador|Ritual del Vociferador|Ritual de Witchery base: Ritual del Vociferador.
-BASE_ITEM|babashat|Sombrero de Baba Yaga|Witchery base — Sombrero de Baba Yaga: {5Los jugadores infundidos tienen una posibilidad de ser{0 {5teletransportados en vez de recibir un golpe.{0 {9+25% de posibilidad de unsegundo brebaje{0 {9+25% de posibilidad de un tercer brebaje{0
-BASE_ITEM|barkbelt|Cinturón de Corteza|Witchery base — Cinturón de Corteza: Así que así es como se siente un Ent. {5Hace crecer piezas de corteza cuando te paras sobre pasto o micelio{0 {5Las piezas de cortezanmitigan el daño recibido.{0
-BASE_ITEM|bitingbelt|Cinturón Punzante|Witchery base — Cinturón Punzante: Cuidado... muerde. {5Se craftea con hasta 2 pociones que son{0 {aplicadas cuando el jugador es golpeado.{0
-BASE_ITEM|boline|Vara Ósea|Witchery base — Vara Ósea: Similar a las tijeras pero también puede recolectar plantas con trampa y telarañas.
-BASE_ITEM|brew.water|Brebaje de Agua Infinita|Witchery base — Brebaje de Agua Infinita: Agua Infinita (%s/%s)
-BASE_ITEM|canesword|Espada Bastón|Witchery base — Espada Bastón: Agáchate y usa para desenvainar/envainar. Extrae sangre de tus bajas hacia una reserva interna; usa envainada para extraerla. {4Reserva de sangre: %d{0
-BASE_ITEM|cauldronbook|Brebajes de Brujas|Witchery base — Brebajes de Brujas: La guía definitiva de calderos y elaboración de pociones.
-BASE_ITEM|deathscowl|Capucha de la Muerte|Witchery base — Capucha de la Muerte: {9Su mirada causa un terror que paraliza a las víctimas.{0
-BASE_ITEM|deathsfeet|Calzado de la Muerte|Witchery base — Calzado de la Muerte: {9Camina sobre las aguas.{0
-BASE_ITEM|deathshand|Mano de la Muerte|Witchery base — Mano de la Muerte: {9El toque espectral ignora la armadura.{0 {9Bonus de la armadura completa de la Muerte: Invoca la Guadaña de la Muerte {9 {9que causadaño por hambre con un efecto de área.{9
-BASE_ITEM|deathsrobe|Vestido de la Muerte|Witchery base — Vestido de la Muerte: {9Resistente al fuego.{0
-BASE_ITEM|devilstonguecharm|Encanto de la Lengua del Diablo|Witchery base — Encanto de la Lengua del Diablo: Inluso los demonios te encuentran inteligente irresistible... la mayor parte del tiempo.
-BASE_ITEM|dupgrenade|Granada de Duplicación|Witchery base — Granada de Duplicación: {3Reflejo de: %s{0
-BASE_ITEM|earmuffs|Orejeras|Witchery base — Orejeras: Protección contra las Mandrágoras
-BASE_ITEM|glassgoblet|Cáliz de Cristal|Witchery base — Cáliz de Cristal: Sangre: {4%s{0
-BASE_ITEM|gurdleofgulg|Cinturón de Gulg|Witchery base — Cinturón de Gulg: {9Envía a los enemigos volando por los aires golpeándolos con tus puños.{0 {5Vuélvete más fuerte cuando estás cerca de un jugador quelleva el Carcaj de Mog.{0
-BASE_ITEM|hornofthehunt|Cuerno de la Cacería|Witchery base — Cuerno de la Cacería: Invoca al Cazador Cornudo y luego desaparece.
-BASE_ITEM|hunterboots|Botas del Cazador de Brujas|Witchery base — Botas del Cazador de Brujas: {9Set bonuses: Protección contra maleficios.{0 {9Permite el uso de proyectiles invalidantes.{0 {9No puede usar muñecos.{0
-BASE_ITEM|hunterbootsgarlicked|Botas del Alba de Cazador de Brujas|Witchery base — Botas del Alba de Cazador de Brujas: {9Protección contra vampiros.{0 {9Protección contra hombres lobo.{0 {9Bonificación de set: Protección contra maldiciones.{0 {9Habilita virotes drenantes.{0 {9No puede usar muñecos vudú.{0
-BASE_ITEM|hunterbootssilvered|Botas de Cazador de Brujas (Plateadas)|Witchery base — Botas de Cazador de Brujas (Plateadas): {9Protección contra hombres lobo.{0 {9Bonificación de set: Protección contra maldiciones.{0 {9Habilita virotes drenantes.{0 {9No puede usar muñecos vudú.{0
-BASE_ITEM|huntercoat|Abrigo del Cazador de Brujas|Witchery base — Abrigo del Cazador de Brujas: {9Bonus: Protección contra maleficios.{0 {9Permite el uso de proyectiles invalidantes.{0 {9No puede usar muñecos.{0
-BASE_ITEM|huntercoatgarlicked|Abrigo del Alba de Cazador de Brujas|Witchery base — Abrigo del Alba de Cazador de Brujas: {9Protección contra vampiros.{0 {9Protección contra hombres lobo.{0 {9Bonificación de set: Protección contra maldiciones.{0 {9Habilita virotes drenantes.{0 {9No puede usar muñecos vudú.{0
-BASE_ITEM|huntercoatsilvered|Abrigo de Cazador de Brujas (Plateado)|Witchery base — Abrigo de Cazador de Brujas (Plateado): {9Protección contra hombres lobo.{0 {9Bonificación de set: Protección contra maldiciones.{0 {9Habilita virotes drenantes.{0 {9No puede usar muñecos vudú.{0
-BASE_ITEM|hunterhat|Sombrero del Cazador de Brujas|Witchery base — Sombrero del Cazador de Brujas: {9Bonus: Protección contra maleficios.{0 {9Permite el uso de proyectiles invalidantes.{0 {9No puede usar muñecos.{0
-BASE_ITEM|hunterhatgarlicked|Sombrero del Alba de Cazador de Brujas|Witchery base — Sombrero del Alba de Cazador de Brujas: {9Protección contra vampiros.{0 {9Protección contra hombres lobo.{0 {9Bonificación de set: Protección contra maldiciones.{0 {9Habilita virotes drenantes.{0 {9No puede usar muñecos vudú.{0
-BASE_ITEM|hunterhatsilvered|Sombrero de Cazador de Brujas (Plateado)|Witchery base — Sombrero de Cazador de Brujas (Plateado): {9Protección contra hombres lobo.{0 {9Bonificación de set: Protección contra maldiciones.{0 {9Habilita virotes drenantes.{0 {9No puede usar muñecos vudú.{0
-BASE_ITEM|hunterlegs|Pantalón del Cazador de Brujas|Witchery base — Pantalón del Cazador de Brujas: {9Set bonuses: Protección contra maleficios.{0 {9Permite el uso de proyectiles invalidantes.{0 {9No puede usar muñecos.{0
-BASE_ITEM|hunterlegsgarlicked|Pantalones del Alba de Cazador de Brujas|Witchery base — Pantalones del Alba de Cazador de Brujas: {9Protección contra vampiros.{0 {9Protección contra hombres lobo.{0 {9Bonificación de set: Protección contra maldiciones.{0 {9Habilita virotes drenantes.{0 {9No puede usar muñecos vudú.{0
-BASE_ITEM|hunterlegssilvered|Pantalones de Cazador de Brujas (Plateados)|Witchery base — Pantalones de Cazador de Brujas (Plateados): {9Protección contra hombres lobo.{0 {9Bonificación de set: Protección contra maldiciones.{0 {9Habilita virotes drenantes.{0 {9No puede usar muñecos vudú.{0
-BASE_ITEM|huntsmanspear|Lanza del Cazador|Witchery base — Lanza del Cazador: {5Puede invocar un lobo si te golpean mientras bloqueas{0.
-BASE_ITEM|iceslippers|Pantuflas Heladas|Witchery base — Pantuflas Heladas: Frías al tacto. {5Congela el agua cercana y{0 {5convierte lava en obsidiana (causa daño a las pantuflas){0
-BASE_ITEM|ingredient.contractTorment|Tormento|Witchery base — Tormento: Lee este texto en un círculo de piedras erguidas. Cuidado con la entrada explosiva.
-BASE_ITEM|kobolditehelm|Banda de la Distorsión|Witchery base — Banda de la Distorsión: {9Desorienta a los observadores.{0
-BASE_ITEM|leonardsurn|Urna de Leonard|Witchery base — Urna de Leonard: Coloca un brebaje en la Urna para enfocar su poder, y libéralo a través de tu varita.
-BASE_ITEM|mooncharm|Amuleto Lunar|Witchery base — Amuleto Lunar: Ayuda a los licántropos a forzar una transformación.
-BASE_ITEM|necromancerrobe|Vestido del Nigromante|Witchery base — Vestido del Nigromante: Mantiene los muertos vivientes bajo control. {5Los muertos vivientes por lo general ignorarán a quien lo viste.{0 {9+35%deprobabilidad de un segundo brebaje necromántico{0
-BASE_ITEM|polynesiacharm|Encanto de la Polinesia|Witchery base — Encanto de la Polinesia: Él habla con los animales...
-BASE_ITEM|quiverofmog|Carcaj de Mog|Witchery base — Carcaj de Mog: {9Infinitas flechas rápidas que destruyen objetivos aéreos.{0 {5Vuélvete más fuerte cuando estás cerca de un jugador que viste elCinturón de Gulg.{0
-BASE_ITEM|rubyslippers|Pantuflas de Rubí|Witchery base — Pantuflas de Rubí: No hay ningún lugar como el hogar. {5Teletranspórtate usando una Piedra del Camino (tiempo de espera de 1 minuto){0 {5Teletranspórtatea tu cama (tiempo de espera de 30 min){0
-BASE_ITEM|seepingshoes|Zapatos Agujereados|Witchery base — Zapatos Agujereados: La perdición de las arañas de cueva. {5Quita el evenenamiento cuando estás parado en el piso{0
-BASE_ITEM|silversword|Espada de Plata|Witchery base — Espada de Plata: Daño imparable x2 contra hombres lobo.
-BASE_ITEM|vampirebook|Observaciones de un Inmortal|Witchery base — Observaciones de un Inmortal: El relato de un erudito condenado sobre sus encuentros con los no-muertos.
-BASE_ITEM|vampireboots|Botas Oxford Vampíricas|Witchery base — Botas Oxford Vampíricas: Bonificaciones de conjunto: 2 piezas - Beber más rápido 3 piezas - Resistencia al fuego 3 piezas - Hipnosis potenciada 4 piezas - Resistencia al fuego extendida
-BASE_ITEM|vampirechaincoat|Cota de Malla Vampírica|Witchery base — Cota de Malla Vampírica: Bonificaciones de conjunto: 2 piezas - Resistencia al fuego
-BASE_ITEM|vampirechaincoat_female|Cota de Malla Vampírica (Dama)|Witchery base — Cota de Malla Vampírica (Dama): Bonificaciones de conjunto: 2 piezas - Resistencia al fuego
-BASE_ITEM|vampirecoat|Frac Vampírico|Witchery base — Frac Vampírico: Bonificaciones de conjunto: 2 piezas - Beber más rápido 3 piezas - Resistencia al fuego 3 piezas - Hipnosis potenciada 4 piezas - Resistencia al fuego extendida
-BASE_ITEM|vampirecoat_female|Chaqueta de Vestir Vampírica (Dama)|Witchery base — Chaqueta de Vestir Vampírica (Dama): Bonificaciones de conjunto: 2 piezas - Beber más rápido 3 piezas - Resistencia al fuego 3 piezas - Hipnosis potenciada 4 piezas - Resistencia al fuego extendida
-BASE_ITEM|vampirehat|Sombrero de Copa Vampírico|Witchery base — Sombrero de Copa Vampírico: Bonificaciones de conjunto: 2 piezas - Beber más rápido 3 piezas - Resistencia al fuego 3 piezas - Hipnosis potenciada 4 piezas - Resistencia al fuego extendida
-BASE_ITEM|vampirehelmet|Yelmo Vampírico|Witchery base — Yelmo Vampírico: Bonificaciones de conjunto: 2 piezas - Resistencia al fuego
-BASE_ITEM|vampirelegs|Pantalones Vampíricos|Witchery base — Pantalones Vampíricos: Bonificaciones de conjunto: 2 piezas - Beber más rápido 3 piezas - Resistencia al fuego 3 piezas - Hipnosis potenciada 4 piezas - Resistencia al fuego extendida
-BASE_ITEM|vampirelegs_kilt|Falda-Pantalón Vampírica|Witchery base — Falda-Pantalón Vampírica: Bonificaciones de conjunto: 2 piezas - Beber más rápido 3 piezas - Resistencia al fuego 3 piezas - Hipnosis potenciada 4 piezas - Resistencia al fuego extendida
-BASE_ITEM|witchhat|Sombrero de Brujas|Witchery base — Sombrero de Brujas: Qué original... un sombrero puntiagudo. {9+35% de probalidad de un segundo brebaje{0
-BASE_ITEM|witchrobe|Vestido de Bruja|Witchery base — Vestido de Bruja: Para la perspicaz bruja de mundo. {5Los creepers ignoran a quien lo viste.{0 {9+35% de posibilidad de un segundo brebaje(exceptonecromántico){0
-BASE_ITEM|wolftoken|Ficha Creativa de Murciélago/Lobo|Witchery base — Ficha Creativa de Murciélago/Lobo: (solo creativo) Usa para cambiar entre niveles de hombre lobo. Agáchate y usa para cambiar entre niveles de vampiro.
+BASE_GUIDE|first_steps|empezar iniciar comienzo guia primeros pasos ruta progresion tutorial|Primeros pasos (Witchery + Addon): 1) Busca o mata Brujas para obtener la Mano de Bruja (witchery:witchhand; mejora el drop con Arthana). 2) Haz una Vela Ritual (Vela + Ceniza de Madera) y sintoniza tu Infusión con Shift+Clic der. llevando la Mano de Bruja. 3) Construye Altar (2x3x1), Horno de Brujas, Destilería y Caldero. 4) Abre el Grimorio (G → Guía Base o Vocaciones).
+BASE_GUIDE|mystic_branch|varita rama mistica mystic branch crear craftear receta hacer baston|Rama Mística / Varita (witchery:mysticbranch): se crea con el Rito de Infusión (Altar >=3000 poder; verifica ajustes del AuramMods/Witchery 1.0.7 en JEI o el libro base): 1) Rama de Ent (Ent Twig, tala Serbal/Aliso/Espino y vence Ents). 2) Ungüento Místico (en Caldero, 3000 poder: Sopa de Redstone + Poción Fuerza 8:00 + Diamante + Retoño de Serbal + Corazón de Creeper + Sangre Demoníaca). 3) Dibuja glifo central de Tiza Dorada + círculo pequeño (7x7) y mediano (11x11) de Tiza Ritual blanca; suelta Rama de Ent + Ungüento Místico en el centro y activa de noche.
+BASE_GUIDE|wand_consecration|consagrar madera nucleo varita rama mistica serbal aliso espino pluma banshee ent corazon|Consagrar Rama Mística (Witchery Expansion): con la Rama Mística en mano principal y el reactivo en la secundaria, haz Shift+Clic der. en Atril de Grimorio, Vela Ritual, candelabro o tiza. Maderas: Serbal (+25% Duelo: Retoño Roble/Serbal o Rosa Lunar), Aliso (-25% CD: Retoño Abedul/Aliso o Musgo Español), Espino (+25% Artes Prohibidas: Retoño Roble Oscuro/Espino o Rosa de Cripta). Núcleos: Pluma de Búho (-20% coste: Pluma), Corazón Demoníaco (+20% potencia: Vara Blaze o Crema Magma), Cabello Banshee (+4s control: Rosa Banshee o Membrana Fantasma), Astilla Ent (+1 corazón en Transfiguración: Bloque Musgo o Musgo de Brasa).
+BASE_GUIDE|mystic_unguent|unguento mistico mystic unguent receta caldero|Ungüento Místico (Witchery base, Caldero con >=3000 poder de Altar; confirma en JEI): Sopa de Redstone + Poción de Fuerza (8:00) + Diamante + Retoño de Serbal + Corazón de Creeper + Sangre Demoníaca. No lo bebas (es venenoso); úsalo en el Rito de Infusión junto a una Rama de Ent para crear la Rama Mística.
+BASE_GUIDE|redstone_soup|sopa redstone soup receta caldero base infusion|Sopa de Redstone (Witchery base, Caldero con >=1000 poder de Altar; confirma en JEI): Redstone + Lengua de Perro + Gota de Suerte + Belladona + Lana de Murciélago + Mandrágora. Base clave para Infusiones, Cáliz Lleno y Ungüento Místico.
+BASE_GUIDE|mutandis|mutandis receta mutar plantas arboles serbal aliso espino belladona mandragora aconi|Mutandis (Witchery base, Caldero lleno de agua sobre fuego; confirma en JEI): Raíz de Mandrágora + Exhalación del Cornudo (Exhale of the Horned One: quemar Retoño de Roble en Horno de Brujas con Tarro de Arcilla) + Huevo. Úsalo sobre hierbas/brotes para conseguir Serbal, Aliso, Espino, Belladona, Alcachofa, Campanilla de Nieve y Acónito.
+BASE_GUIDE|witch_hand|mano bruja witch hand drop obtener conseguir infusion|Mano de Bruja (witchery:witchhand): en Witchery base no se craftea; cae al derrotar Brujas o Coven Witches (~33%, sube usando un Arthana). En Witchery Expansion, haz Shift+Clic der. con ella sobre una Vela Ritual encendida, tiza o candelabro para sintonizar tu Infusión del Alma.
+BASE_GUIDE|attuned_stone|piedra sintonizada attuned stone receta cargar|Piedra Sintonizada (Witchery base, confirma en JEI): Soplo de Magia (Whiff of Magic) + Diamante + Cubo de Lava (en columna). Se carga mediante el Rito de Carga para almacenar energía de Altar y craftear Destilería, Caldero y reliquias del addon.
+BASE_GUIDE|altar|altar poder plantas flores arboles candelabro caliz craneo huevo dragon pentaculo arthana|Altar de Witchery (estructura 2x3x1, se cubre de paño rojo): craftea 6 bloques (receta clásica: Aliento de la Diosa, Botella de Agua, Exhalación del Cornudo, Ladrillos de Piedra y Madera de Serbal). Gana poder con árboles, cultivos y plantas cercanas. Mejoras encima: Cáliz (lleno multiplica), Candelabro/Vela (más poder/rango), Arthana (más alcance), Cráneo o Huevo de Dragón/Pentáculo (recarga y límite).
+BASE_GUIDE|witches_oven|horno brujas witches oven humos embudo fume funnel tarro arcilla clay jar ceniza|Horno de Brujas (Witchery base: Lingotes de Hierro + Cubo + Barrotes de Hierro): funde troncos, brotes y comida colocando Tarros de Arcilla vacíos para sacar Humos mágicos (Roble→Exhalación del Cornudo, Abedul→Aliento de la Diosa, Abeto/Pino→Soplo de Magia, Hierba/Comida→Hedor/Olor de Pureza). Añadir Embudos de Humos laterales dispara la probabilidad.
+BASE_GUIDE|distillery|destileria distillery refinar yeso gypsum lagrima diosa piedra poder polvo diamante|Destilería (Witchery base: 2 Tarros de Arcilla + Hierro + Oro + Piedra Sintonizada; usa poder del Altar cercano): refina humos mágicos en reactivos avanzados como Yeso (Gypsum, base de Tiza Ritual), Lágrima de la Diosa, Piedra de Poder, Polvo de Diamante y Esencia del Otro Lado.
+BASE_GUIDE|kettle|caldero marmita kettle brebaje pocion custom frasco agua fuego|Caldero / Kettle (Witchery base: Palos + Hilo + Piedra Sintonizada + Caldero vanilla, sobre fuego/fogata y cerca del Altar). En Witchery Expansion, en un Caldero caliente con agua puedes sostener un Frasco de Cristal (principal) y un catalizador simbólico (secundaria) para brebajes custom (ej. Nenúfar, Manzana Dorada, Crema de Magma, Pluma, Escudo). Consulta los catalizadores en Grimorio → Códice → Brebajes.
+BASE_GUIDE|chalks|tiza chalk ritual blanca dorada roja infernal morada otro lado otherwhere infinita circulo|Tizas de Witchery (infinitas en Witchery Expansion, no se gastan al trazar; confirma recetas en JEI): Tiza Ritual blanca (Yeso + Ceniza de Madera), Tiza Dorada (Caldero >=3000 poder: Mandrágora + Pepita de Oro + Tiza Ritual; glifo central), Tiza Infernal roja (Verruga Nether + Polvo Blaze + Tiza Ritual) y Tiza Otro Lado morada (Verruga Nether + Lágrima de la Diosa + Perla Ender + Tiza Ritual). Círculos: 7x7 pequeño, 11x11 mediano y 15x15 grande.
+BASE_GUIDE|infusions|infusion alma luz mundo overworld otro lado otherwhere infernal poder|Las 4 Infusiones de Witchery: Luz (escudos, puentes e invisibilidad), Alma del Mundo / Overworld (cuevas 3x3, pilares y poder druídico), Otro Lado / Otherwhere (teletransporte y vínculo) e Infernal (fuego y dominio de criaturas). En Witchery Expansion puedes sintonizarlas con la Mano de Bruja + Shift+Clic der. en una Vela Ritual encendida, tiza o candelabro.
+BASE_GUIDE|enchanted_broom|escoba encantada enchanted broom volar ungüento volador flying ointment receta|Escoba Encantada (witchery:enchanted_broom): en Witchery base se hace con el Rito de Infusión (Altar >=3000 poder) combinando una Escoba normal + Ungüento Volador (Flying Ointment). En Witchery Expansion añade Clic der. para impulso aéreo y Shift+Clic der. para alternar madera entre Serbal, Aliso y Espino.
+BASE_GUIDE|flying_ointment|unguento volador flying ointment receta caldero|Ungüento Volador (Witchery base, Caldero con >=3000 poder de Altar; confirma en JEI): Belladona + Lana de Murciélago + Diamante + Poción de Velocidad (8:00). Es venenoso si se bebe; sirve para crear la Escoba Encantada.
+BASE_GUIDE|boline|boline vara osea cuchillo cosechar herbolaria telarana receta|Boline (witchery:boline; receta clásica: Lingote de Hierro + Hueso + Esmeralda): actúa como tijeras rituales (corta telarañas, lianas y plantas trampa intactas). En Witchery Expansion duplica flores bajo fase lunar/solar correcta y activa la Mutación Guiada sin azar en la Mesa de Herbolaria.
+BASE_GUIDE|arthana|arthana daga cuchillo altar drops receta empunadura|Arthana (witchery:arthana; receta clásica: Pepita de Oro + Lingote de Oro + Palos): aumenta drops raros de mobs (Mano de Bruja, Lana de Murciélago, Lengua de Perro) y amplía el alcance del Altar si se coloca encima. En Witchery Expansion, Shift+Clic der. en Altar/Atril/Vela con Serbal/Aliso/Espino/Cráneo Wither/Plata en secundaria consagra su empuñadura.
+BASE_GUIDE|taglock_poppet|taglock kit poppet muneco vudu proteccion muerte aguja hueso receta atar|Taglock Kit y Muñecos Vudú (Poppets): Taglock Kit = Frasco de Cristal + Aguja de Hueso (Hueso + Pedernal); úsalo agachado sobre una criatura/jugador o su cama. Poppet base = Lana + Musgo Español + Hilo + Aguja de Hueso; se ata en mesa con un Taglock lleno (ej. Poppet Protección de Muerte = Poppet + Pepitas de Oro + Vapor de Diamante + Gota de Suerte). En Witchery Expansion, Shift+Clic der. en Muñeco Vudú ata el Taglock secundario o cambia modo.
+BASE_GUIDE|spirit_world|spirit world mundo espiritual sueno pesadilla nightmare brew sleeping icy needle aguja helada cotton|Mundo Espiritual (Spirit World): se entra bebiendo el Brebaje del Sueño (Brew of Sleeping, receta clásica: Leche Purificada + Galleta + Brew of Love + Soplo de Magia + Aguja Helada + Alcachofa de Agua). Usa Dream Weavers para evitar pesadillas, recoge Disturbed/Wispy Cotton y usa una Aguja Helada (Icy Needle, drop de Snowbells) para despertar.
+BASE_GUIDE|bosses|jefes boss lilith horned huntsman muerte death binky leonard torment mog gulg|Jefes clásicos de Witchery: Horned Huntsman (Cuerno de la Cacería Salvaje; da cráneo/lanza), Lilith (madre de vampiros, ritual en Nether), La Muerte y su caballo Binky (túnica, capucha y guadaña), Lord of Torment (dimensión Torment), Maître Léonard (Urna de Leonard) y los hermanos hobgoblin Mog y Gulg (Koboldite, Carcaj/Cinturón).
+BASE_CRAFT|alder_planks|Tablones de madera mágica witchery:witchwood receta crafteo|Receta Witchery base: Tablones de madera mágica (witchery:witchwood) = Tronco de madera mágica (alder).
+BASE_CRAFT|alderwooddoor|Puerta de Aliso witchery:alderwooddoor receta crafteo|Receta Witchery base: Puerta de Aliso (witchery:alderwooddoor) = Tablones de madera mágica.
+BASE_CRAFT|alluringskull|Calavera Atrayente witchery:alluringskull receta crafteo|Receta Witchery base: Calavera Atrayente (witchery:alluringskull) = Glowstone Dust + Piedra de Necromancia + Muñeco de Vudú + Skeleton Skull o Wither Skeleton Skull.
+BASE_CRAFT|altar|Altar witchery:altar receta crafteo|Receta Witchery base: Altar (witchery:altar) = Soplo de la Deidad + Potion [water] + Aliento del Cornudo + Stone Bricks + Tronco de madera mágica.
+BASE_CRAFT|anointing_paste|Pasta de unción witchery:anointing_paste receta crafteo|Receta Witchery base: Pasta de unción (witchery:anointing_paste) = Semillas de Alcachofa de Agua + Semillas de Mandrágora + Semillas de Belladona + Semillas de Soldanella.
+BASE_CRAFT|anti_magic_bolt|Proyectil Invalidante witchery:anti_magic_bolt receta crafteo|Receta Witchery base: Proyectil Invalidante (witchery:anti_magic_bolt) = Catalizador Invalidante + Flor de Belladona + Proyectil de Hueso.
+BASE_CRAFT|apothecary_shelf|Estante de boticario witchery:apothecary_shelf receta crafteo|Receta Witchery base: Estante de boticario (witchery:apothecary_shelf) = Birch Slab + Glass Bottle.
+BASE_CRAFT|armor_protection_poppet|Muñeco de Protección de Armadura witchery:armor_protection_poppet receta crafteo|Receta Witchery base: Muñeco de Protección de Armadura (witchery:armor_protection_poppet) = Muñeco + Pestilencia de Infortunio + Gota de Suerte + Vapor de Diamante.
+BASE_CRAFT|arthana|Arthana witchery:arthana receta crafteo|Receta Witchery base: Arthana (witchery:arthana) = Emerald + Gold Ingot + Gold Nugget + Stick.
+BASE_CRAFT|attuned_stone|Piedra Armonizada witchery:attuned_stone receta crafteo|Receta Witchery base: Piedra Armonizada (witchery:attuned_stone) = Diamond + Olorcito de Magia + Lava Bucket.
+BASE_CRAFT|barkbelt|Cinturón de Corteza witchery:barkbelt receta crafteo|Receta Witchery base: Cinturón de Corteza (witchery:barkbelt) = Cinturón Punzante + Emerald + Ramita de Ent + Corazón de Creeper + Brebaje del Espíritu Fluido.
+BASE_CRAFT|bat_ball|Bola de Murciélagos Concentrada witchery:bat_ball receta crafteo|Receta Witchery base: Bola de Murciélagos Concentrada (witchery:bat_ball) = Capturadora de Criaturas + Slime Ball.
+BASE_CRAFT|bear_trap|Trampa para osos witchery:beartrap receta crafteo|Receta Witchery base: Trampa para osos (witchery:beartrap) = Iron Ingot + Shears + Heavy Weighted Pressure Plate.
+BASE_CRAFT|bitingbelt|Cinturón Punzante witchery:bitingbelt receta crafteo|Receta Witchery base: Cinturón Punzante (witchery:bitingbelt) = Hambre Melifluo + Cuero Impregnado + Parásito + Hilo Dorado.
+BASE_CRAFT|bloodcrucible|Crisol de sangre witchery:bloodcrucible receta crafteo|Receta Witchery base: Crisol de sangre (witchery:bloodcrucible) = Stone Bricks + Stone Brick Slab + Stone Brick Stairs.
+BASE_CRAFT|bloodied_wicker_bundle|Fardo de Mimbre witchery:wickerbundle receta crafteo|Receta Witchery base: Fardo de Mimbre (witchery:wickerbundle) = Fardo de Mimbre + Sangre Demoniaca.
+BASE_CRAFT|boline|Vara Ósea witchery:boline receta crafteo|Receta Witchery base: Vara Ósea (witchery:boline) = Iron Ingot + Bone + Emerald.
+BASE_CRAFT|bone_needle|Aguja de Hueso witchery:bone_needle receta crafteo|Receta Witchery base: Aguja de Hueso (witchery:bone_needle) = Bone + Flint.
+BASE_CRAFT|book_brews_and_infusions|Witchcraft: Brebajes e Infusiones witchery:book_brews_and_infusions receta crafteo|Receta Witchery base: Witchcraft: Brebajes e Infusiones (witchery:book_brews_and_infusions) = #dyes/black o Ink Sac + Book + Feather + Flor de Belladona + Olor de Pureza.
+BASE_CRAFT|book_circle_magic|Witchcraft: Magia Circular witchery:book_circle_magic receta crafteo|Receta Witchery base: Witchcraft: Magia Circular (witchery:book_circle_magic) = #dyes/black o Ink Sac + Book + Feather + Flor de Belladona + Olorcito de Magia.
+BASE_CRAFT|book_collecting_fumes|Witchcraft: Recolectando Vapores witchery:book_collecting_fumes receta crafteo|Receta Witchery base: Witchcraft: Recolectando Vapores (witchery:book_collecting_fumes) = #dyes/black o Ink Sac + Book + Feather + Flor de Belladona + Charcoal.
+BASE_CRAFT|book_conjuration_and_fetishes|Witchcraft: Conjuración y Fetiches witchery:book_conjuration_and_fetishes receta crafteo|Receta Witchery base: Witchcraft: Conjuración y Fetiches (witchery:book_conjuration_and_fetishes) = #dyes/black o Ink Sac + Book + Feather + Ceniza de Madera + Flint And Steel.
+BASE_CRAFT|book_distilling|Witchcraft: Destilando witchery:book_distilling receta crafteo|Receta Witchery base: Witchcraft: Destilando (witchery:book_distilling) = #dyes/black o Ink Sac + Book + Feather + Flor de Belladona + Soplo de la Deidad.
+BASE_CRAFT|book_herbology|Witchcraft: Herbología witchery:book_herbology receta crafteo|Receta Witchery base: Witchcraft: Herbología (witchery:book_herbology) = #dyes/black o Ink Sac + Book + Feather + Poppy + Dandelion.
+BASE_CRAFT|book_of_biomes|Libro de Biomas witchery:book_of_biomes receta crafteo|Receta Witchery base: Libro de Biomas (witchery:book_of_biomes) = #dyes/black o Ink Sac + Book + Feather + Oak Sapling + Stone.
+BASE_CRAFT|book_symbology|Witchcraft: Simbología witchery:book_symbology receta crafteo|Receta Witchery base: Witchcraft: Simbología (witchery:book_symbology) = #dyes/black o Ink Sac + Book + Feather + Ramita de Ent.
+BASE_CRAFT|bookbiomes2|Biomas y clima witchery:bookbiomes2 receta crafteo|Receta Witchery base: Biomas y clima (witchery:bookbiomes2) = Stone + Libro de Biomas o Ingrediente.
+BASE_CRAFT|brazier|Brasero witchery:brazier receta crafteo|Receta Witchery base: Brasero (witchery:brazier) = Iron Ingot + Piedra de Necromancia + Stick.
+BASE_CRAFT|brewbag|Bolsa de Brebajes witchery:brewbag receta crafteo|Receta Witchery base: Bolsa de Brebajes (witchery:brewbag) = Cuero Impregnado + Hilo Dorado.
+BASE_CRAFT|broom|Escoba witchery:broom receta crafteo|Receta Witchery base: Escoba (witchery:broom) = Stick + Brote de árbol mágico (hawthorn).
+BASE_CRAFT|candelabra|Candelabro witchery:candelabra receta crafteo|Receta Witchery base: Candelabro (witchery:candelabra) = Piedra Armonizada + Iron Ingot + Torch.
+BASE_CRAFT|canesword|Espada bastón witchery:canesword receta crafteo|Receta Witchery base: Espada bastón (witchery:canesword) = Tela oscura + Diamond Sword + Gold Ingot.
+BASE_CRAFT|cauldronbook|Brujería: Pociones de caldero witchery:cauldronbook receta crafteo|Receta Witchery base: Brujería: Pociones de caldero (witchery:cauldronbook) = Dirt + #dyes/black o Ink Sac + Book + Feather.
+BASE_CRAFT|chalice|Cáliz witchery:chalice receta crafteo|Receta Witchery base: Cáliz (witchery:chalice) = Piedra Armonizada + Gold Ingot + Gold Nugget.
+BASE_CRAFT|chalkritual|Tiza Ritual witchery:chalkritual receta crafteo|Receta Witchery base: Tiza Ritual (witchery:chalkritual) = Ceniza de Madera + Yeso + Lágrima de la Deidad.
+BASE_CRAFT|charm_of_disrupted_dreams|Encantamiento del Pensamiento Fantástico witchery:charm_of_disrupted_dreams receta crafteo|Receta Witchery base: Encantamiento del Pensamiento Fantástico (witchery:charm_of_disrupted_dreams) = Stick + Hilo de Ensueño.
+BASE_CRAFT|circletalisman|Talismán del Círculo witchery:circletalisman receta crafteo|Receta Witchery base: Talismán del Círculo (witchery:circletalisman) = Gold Nugget + Gold Ingot + Diamond.
+BASE_CRAFT|coffin|Ataúd witchery:coffin receta crafteo|Receta Witchery base: Ataúd (witchery:coffin) = #planks + #logs + #beds.
+BASE_CRAFT|contract_evaporation|Evaporación witchery:contract_evaporation receta crafteo|Receta Witchery base: Evaporación (witchery:contract_evaporation) = Contrato Demoniaco + Magma Cream + Blaze Rod.
+BASE_CRAFT|contract_fiery_tolerance|Tolerancia al Fuego witchery:contract_fiery_tolerance receta crafteo|Receta Witchery base: Tolerancia al Fuego (witchery:contract_fiery_tolerance) = Contrato Demoniaco + Blaze Powder.
+BASE_CRAFT|contract_fiery_touch|Toque Ígneo witchery:contract_fiery_touch receta crafteo|Receta Witchery base: Toque Ígneo (witchery:contract_fiery_touch) = Contrato Demoniaco + Musgo de Rescoldo + Blaze Rod.
+BASE_CRAFT|contract_living_flame|Llama Viviente witchery:contract_living_flame receta crafteo|Receta Witchery base: Llama Viviente (witchery:contract_living_flame) = Contrato Demoniaco + Blaze Rod + Dejo de Renacimiento.
+BASE_CRAFT|contract_melting_touch|Toque de Crisol witchery:contract_melting_touch receta crafteo|Receta Witchery base: Toque de Crisol (witchery:contract_melting_touch) = Contrato Demoniaco + Lava Bucket.
+BASE_CRAFT|contract_of_ownership|Contrato Demoniaco witchery:contract_of_ownership receta crafteo|Receta Witchery base: Contrato Demoniaco (witchery:contract_of_ownership) = Cerdo Crudo? + Paper + String.
+BASE_RITE|cure_lycanthropy|cure_lycanthropy cure_lycanthropy rito ritual circulo|Rito de Witchery 'cure_lycanthropy' (small Glifo Ritual, Altar >=10000): sacrificios = Soplo de la Deidad + Espada de plata + Acónito + Diamond + Brebaje de Amor -> cure_lycanthropy.
+BASE_RITE|cure_of_insanity|cure_of_insanity cure_insanity rito ritual circulo|Rito de Witchery 'cure_of_insanity' (small Glifo Ritual, Altar >=2000): sacrificios = Soplo de la Deidad + Potato + Sugar + Brebaje de Amor -> cure_insanity.
+BASE_RITE|cure_of_misfortune|cure_of_misfortune cure_misfortune rito ritual circulo|Rito de Witchery 'cure_of_misfortune' (small Glifo Ritual, Altar >=2000): sacrificios = Soplo de la Deidad + Spider Eye + Gunpowder + Brebaje de Amor -> cure_misfortune.
+BASE_RITE|cure_of_overheating|cure_of_overheating cure_overheating rito ritual circulo|Rito de Witchery 'cure_of_overheating' (small Glifo Ritual, Altar >=2000): sacrificios = Soplo de la Deidad + Aguja Helada + Blaze Rod + Brebaje de las Profundidades -> cure_overheating.
+BASE_RITE|cure_of_sinking|cure_of_sinking cure_sinking rito ritual circulo|Rito de Witchery 'cure_of_sinking' (small Glifo Ritual, Altar >=2000): sacrificios = Soplo de la Deidad + Bone Meal + Nether Wart + Brebaje de las Profundidades -> cure_sinking.
+BASE_RITE|cure_of_waking_nightmare|cure_of_waking_nightmare cure_waking_nightmare rito ritual circulo|Rito de Witchery 'cure_of_waking_nightmare' (small Glifo Ritual, Altar >=2000): sacrificios = Soplo de la Deidad + Golden Carrot + Cordel Atormentado + Brebaje de Amor -> cure_waking_nightmare.
+BASE_RITE|curse_of_blight|curse_of_blight blight rito ritual circulo|Rito de Witchery 'curse_of_blight' (medium Glifo Infernal): sacrificios = Piedra Armonizada (cargada) + Sopa de Redstone + Pestilencia de Infortunio + Fermented Spider Eye + Glistering Melon Slice + Rotten Flesh + Diamond -> blight.
+BASE_RITE|curse_of_blindness|curse_of_blindness area_blindness rito ritual circulo|Rito de Witchery 'curse_of_blindness' (small Glifo Infernal): sacrificios = Piedra Armonizada (cargada) + Sopa de Redstone + Pestilencia de Infortunio + Aliento del Cornudo + Brebaje de Tinta + Poisonous Potato + Spider Eye + Diamond -> area_blindness.
+BASE_RITE|curse_of_insanity|curse_of_insanity curse_insanity rito ritual circulo|Rito de Witchery 'curse_of_insanity' (medium Glifo Infernal, Altar >=2000): sacrificios = Aliento del Cornudo + Poisonous Potato + Sugar + Brebaje de lo Grotesco -> curse_insanity.
+BASE_RITE|curse_of_misfortune|curse_of_misfortune curse_misfortune rito ritual circulo|Rito de Witchery 'curse_of_misfortune' (medium Glifo Infernal, Altar >=2000): sacrificios = Aliento del Cornudo + Fermented Spider Eye + Gunpowder + Brebaje de lo Grotesco -> curse_misfortune.
+BASE_RITE|curse_of_overheating|curse_of_overheating curse_overheating rito ritual circulo|Rito de Witchery 'curse_of_overheating' (medium Glifo Infernal, Altar >=2000): sacrificios = Aliento del Cornudo + Sangre Demoniaca + Blaze Rod + Brebaje de lo Grotesco -> curse_overheating.
+BASE_RITE|curse_of_sinking|curse_of_sinking curse_sinking rito ritual circulo|Rito de Witchery 'curse_of_sinking' (medium Glifo Infernal, Altar >=2000): sacrificios = Aliento del Cornudo + Ink Sac + Nether Wart + Brebaje de lo Grotesco -> curse_sinking.
+BASE_RITE|curse_of_the_wolf|curse_of_the_wolf curse_of_the_wolf rito ritual circulo|Rito de Witchery 'curse_of_the_wolf' (medium Glifo Infernal, Altar >=10000): sacrificios = Aliento del Cornudo + Cabeza de sabueso infernal + Acónito + Diamond + Brebaje de lo Grotesco -> curse_of_the_wolf.
+BASE_RITE|curse_of_waking_nightmare|curse_of_waking_nightmare curse_waking_nightmare rito ritual circulo|Rito de Witchery 'curse_of_waking_nightmare' (medium Glifo Infernal, Altar >=10000): sacrificios = Aliento del Cornudo + Hambre Melifluo + Cordel Atormentado + Diamond + Brebaje de lo Grotesco -> curse_waking_nightmare.
+BASE_CRAFT|daylightcollector|Colector de luz diurna witchery:daylightcollector receta crafteo|Receta Witchery base: Colector de luz diurna (witchery:daylightcollector) = Daylight Detector + Gold Ingot + Iron Ingot + Repeater.
+BASE_CRAFT|death_protection_poppet|Muñeco de Protección de la Muerte witchery:death_protection_poppet receta crafteo|Receta Witchery base: Muñeco de Protección de la Muerte (witchery:death_protection_poppet) = Vapor de Diamante + Gold Nugget + Gota de Suerte + Muñeco.
+BASE_CRAFT|devils_tongue_charm|Encanto de la Lengua del Diablo witchery:devilstonguecharm receta crafteo|Receta Witchery base: Encanto de la Lengua del Diablo (witchery:devilstonguecharm) = Blaze Powder + Encanto de la Polinesia + Corazón de Demonio + Skeleton Skull + Mal Depurado + Lengua de Perro.
+BASE_CRAFT|distilleryidle|Destilería witchery:distilleryidle receta crafteo|Receta Witchery base: Destilería (witchery:distilleryidle) = Piedra Armonizada + Gold Ingot + Iron Ingot + Vasija de Arcilla.
+BASE_CRAFT|divinerlava|Adivinador de Lava witchery:divinerlava receta crafteo|Receta Witchery base: Adivinador de Lava (witchery:divinerlava) = Blaze Rod + Adivinador de Agua.
+BASE_CRAFT|divinerwater|Adivinador de Agua witchery:divinerwater receta crafteo|Receta Witchery base: Adivinador de Agua (witchery:divinerwater) = Stick + Lágrima de la Deidad + Potion.
+BASE_CRAFT|dreamweave_of_fasting|Tejido onírico del ayuno witchery:dreamweave_of_fasting receta crafteo|Receta Witchery base: Tejido onírico del ayuno (witchery:dreamweave_of_fasting) = Item Frame + Hilo de Ensueño + Feather + Splash Potion [strong_healing] + Hambre Melifluo + Cordel Atormentado + Vapor de Diamante.
+BASE_CRAFT|dreamweave_of_fleet_feet|Tejido onírico de los pies ligeros witchery:dreamweave_of_fleet_feet receta crafteo|Receta Witchery base: Tejido onírico de los pies ligeros (witchery:dreamweave_of_fleet_feet) = Item Frame + Hilo de Ensueño + Feather + Splash Potion [long_swiftness] + Splash Potion [long_slowness] + Cordel Atormentado + Vapor de Diamante.
+BASE_CRAFT|dreamweave_of_intensity|Tejido onírico de la intensidad witchery:dreamweave_of_intensity receta crafteo|Receta Witchery base: Tejido onírico de la intensidad (witchery:dreamweave_of_intensity) = Item Frame + Hilo de Ensueño + Feather + Brebaje del Espíritu Fluido + Brebaje de Sueño + Cordel Atormentado + Vapor de Diamante.
+BASE_CRAFT|dreamweave_of_nightmares|Tejido onírico de las pesadillas witchery:dreamweave_of_nightmares receta crafteo|Receta Witchery base: Tejido onírico de las pesadillas (witchery:dreamweave_of_nightmares) = Item Frame + Cordel Atormentado + Feather + Splash Potion [long_poison] + Splash Potion [long_night_vision] + Vapor de Diamante.
+BASE_CRAFT|dreamweave_of_the_iron_arm|Tejido onírico del brazo de hierro witchery:dreamweave_of_the_iron_arm receta crafteo|Receta Witchery base: Tejido onírico del brazo de hierro (witchery:dreamweave_of_the_iron_arm) = Item Frame + Hilo de Ensueño + Feather + Splash Potion [long_strength] + Splash Potion [long_weakness] + Cordel Atormentado + Vapor de Diamante.
+BASE_CRAFT|earmuffs|Orejeras witchery:earmuffs receta crafteo|Receta Witchery base: Orejeras (witchery:earmuffs) = Leather + White Wool.
+BASE_CRAFT|earth_protection_poppet|Muñeco de Protección de la Tierra witchery:earth_protection_poppet receta crafteo|Receta Witchery base: Muñeco de Protección de la Tierra (witchery:earth_protection_poppet) = Muñeco + Clay Ball + Feather + Dirt.
+BASE_CRAFT|filled_chalice|Cáliz (Lleno) witchery:filled_chalice receta crafteo|Receta Witchery base: Cáliz (Lleno) (witchery:filled_chalice) = Cáliz + Sopa de Redstone.
+BASE_CRAFT|filteredfumefunnel|Chimenea de Vapores con Filtro witchery:filteredfumefunnel receta crafteo|Receta Witchery base: Chimenea de Vapores con Filtro (witchery:filteredfumefunnel) = Chimenea de Vapores + Filtro de Vapor.
+BASE_CRAFT|fire_protection_poppet|Muñeco de Protección del Fuego witchery:fire_protection_poppet receta crafteo|Receta Witchery base: Muñeco de Protección del Fuego (witchery:fire_protection_poppet) = Musgo de Rescoldo + Lana de Murciélago + Muñeco.
+BASE_RITE|alder|alder forestation rito ritual circulo|Rito de Witchery 'alder' (medium Glifo Ritual, Altar >=4000): sacrificios = Brote de árbol mágico (alder) + Fardo de Mimbre + Brebaje del Retoño + Ramita de Ent -> forestation.
+BASE_RITE|birch|birch forestation rito ritual circulo|Rito de Witchery 'birch' (medium Glifo Ritual, Altar >=4000): sacrificios = Birch Sapling + Fardo de Mimbre + Brebaje del Retoño + Ramita de Ent -> forestation.
+BASE_RITE|hawthorn|hawthorn forestation rito ritual circulo|Rito de Witchery 'hawthorn' (medium Glifo Ritual, Altar >=4000): sacrificios = Brote de árbol mágico (hawthorn) + Fardo de Mimbre + Brebaje del Retoño + Ramita de Ent -> forestation.
+BASE_RITE|jungle|jungle forestation rito ritual circulo|Rito de Witchery 'jungle' (medium Glifo Ritual, Altar >=4000): sacrificios = Jungle Sapling + Fardo de Mimbre + Brebaje del Retoño + Ramita de Ent -> forestation.
+BASE_RITE|oak|oak forestation rito ritual circulo|Rito de Witchery 'oak' (medium Glifo Ritual, Altar >=4000): sacrificios = Oak Sapling + Fardo de Mimbre + Brebaje del Retoño + Ramita de Ent -> forestation.
+BASE_RITE|rowan|rowan forestation rito ritual circulo|Rito de Witchery 'rowan' (medium Glifo Ritual, Altar >=4000): sacrificios = Brote de árbol mágico + Fardo de Mimbre + Brebaje del Retoño + Ramita de Ent -> forestation.
+BASE_RITE|spruce|spruce forestation rito ritual circulo|Rito de Witchery 'spruce' (medium Glifo Ritual, Altar >=4000): sacrificios = Spruce Sapling + Fardo de Mimbre + Brebaje del Retoño + Ramita de Ent -> forestation.
+BASE_CRAFT|frozen_heart|Corazón Congelado witchery:frozen_heart receta crafteo|Receta Witchery base: Corazón Congelado (witchery:frozen_heart) = Aguja Helada + Corazón de Creeper + Ghast Tear.
+BASE_CRAFT|fume_filter|Filtro de Vapor witchery:fume_filter receta crafteo|Receta Witchery base: Filtro de Vapor (witchery:fume_filter) = Piedra Armonizada (cargada) + Glass + Iron Ingot.
+BASE_CRAFT|fumefunnel|Chimenea de Vapores witchery:fumefunnel receta crafteo|Receta Witchery base: Chimenea de Vapores (witchery:fumefunnel) = Iron Block + Bucket + Glowstone + Iron Bars + Lava Bucket.
+BASE_CRAFT|garlicgarland|Guirnalda de ajo witchery:garlicgarland receta crafteo|Receta Witchery base: Guirnalda de ajo (witchery:garlicgarland) = #crops/garlic + String.
+BASE_CRAFT|glassgoblet|Cáliz de Cristal witchery:glassgoblet receta crafteo|Receta Witchery base: Cáliz de Cristal (witchery:glassgoblet) = Glass Bottle + Glass.
+BASE_CRAFT|graveyard_dust|Polvo del Cementerio witchery:graveyard_dust receta crafteo|Receta Witchery base: Polvo del Cementerio (witchery:graveyard_dust) = Polvo Espectral + Bone Meal + Mutandis.
+BASE_CRAFT|handbow|Ballesta del Cazador de Brujas witchery:handbow receta crafteo|Receta Witchery base: Ballesta del Cazador de Brujas (witchery:handbow) = Bow + Iron Ingot + Aguja de Hueso + String + #rods/wooden.
+BASE_CRAFT|hawthorn_planks|Tablones de madera mágica witchery:witchwood receta crafteo|Receta Witchery base: Tablones de madera mágica (witchery:witchwood) = Tronco de madera mágica (hawthorn).
+BASE_CRAFT|holy_bolt|Proyectil de Hueso witchery:holy_bolt receta crafteo|Receta Witchery base: Proyectil de Hueso (witchery:holy_bolt) = Proyectil de Madera + Bone + Ghast Tear.
+BASE_CRAFT|hunger_protection_poppet|Muñeco de Protección del Hambre witchery:hunger_protection_poppet receta crafteo|Receta Witchery base: Muñeco de Protección del Hambre (witchery:hunger_protection_poppet) = Muñeco + Rotten Flesh + Glistering Melon Slice.
+BASE_CRAFT|hunterboots|Botas del Cazador de Brujas witchery:hunterboots receta crafteo|Receta Witchery base: Botas del Cazador de Brujas (witchery:hunterboots) = Cuero Invalidante.
+BASE_CRAFT|huntercoat|Abrigo del Cazador de Brujas witchery:huntercoat receta crafteo|Receta Witchery base: Abrigo del Cazador de Brujas (witchery:huntercoat) = Cuero Invalidante.
+BASE_CRAFT|hunterhat|Sombrero del Cazador de Brujas witchery:hunterhat receta crafteo|Receta Witchery base: Sombrero del Cazador de Brujas (witchery:hunterhat) = Cuero Invalidante.
+BASE_CRAFT|hunterlegs|Pantalón del Cazador de Brujas witchery:hunterlegs receta crafteo|Receta Witchery base: Pantalón del Cazador de Brujas (witchery:hunterlegs) = Cuero Invalidante.
+BASE_CRAFT|iceslippers|Pantuflas Heladas witchery:iceslippers receta crafteo|Receta Witchery base: Pantuflas Heladas (witchery:iceslippers) = Vapor de Diamante + Corazón Congelado + Cuero Impregnado + Olor de Pureza + Hilo Dorado.
+BASE_CRAFT|impregnated_leather|Cuero Impregnado witchery:impregnated_leather receta crafteo|Receta Witchery base: Cuero Impregnado (witchery:impregnated_leather) = Vapor de Diamante + Leather + Olorcito de Magia.
+BASE_RITE|infusion_of_otherwhere|infusion_of_otherwhere infuse_otherwhere rito ritual circulo|Rito de Witchery 'infusion_of_otherwhere' (small Glifo de Otra Parte, medium Glifo de Otra Parte, Altar >=4000): sacrificios = Espíritu de Otra Parte -> infuse_otherwhere.
+BASE_RITE|infusion_of_the_infernal|infusion_of_the_infernal infuse_infernal rito ritual circulo|Rito de Witchery 'infusion_of_the_infernal' (small Glifo Infernal, medium Glifo Infernal, Altar >=4000): sacrificios = Animosidad Infernal -> infuse_infernal.
+BASE_RITE|infusion_of_the_light|infusion_of_the_light infuse_light rito ritual circulo|Rito de Witchery 'infusion_of_the_light' (small Glifo Ritual, medium Glifo Ritual, Altar >=2000): sacrificios = Fantasma de la Luz -> infuse_light.
+BASE_RITE|infusion_of_the_overworld|infusion_of_the_overworld infuse_overworld rito ritual circulo|Rito de Witchery 'infusion_of_the_overworld' (small Glifo Ritual, medium Glifo Ritual, Altar >=4000): sacrificios = Alma del Mundo -> infuse_overworld.
+BASE_CRAFT|kettle|Caldero witchery:kettle receta crafteo|Receta Witchery base: Caldero (witchery:kettle) = Piedra Armonizada + Cauldron + Stick + String.
+BASE_KETTLE|brew_of_bats|Brebaje de Murciélagos witchery:brew_of_bats caldero hervidor receta|Hervidor/Caldero Witchery: Brebaje de Murciélagos (witchery:brew_of_bats) = Bola de Murciélagos Concentrada + Lana de Murciélago + Apple + Sugar + Fermented Spider Eye + Gunpowder.
+BASE_KETTLE|brew_of_cursed_leaping|Brebaje del Salto Maldito witchery:brew_of_cursed_leaping caldero hervidor receta|Hervidor/Caldero Witchery: Brebaje del Salto Maldito (witchery:brew_of_cursed_leaping) = Bone + Apple + Brebaje del Retoño + Flor de Belladona + Feather + Cod.
+BASE_KETTLE|brew_of_erosion|Brebaje de Erosión witchery:brew_of_erosion caldero hervidor receta|Hervidor/Caldero Witchery: Brebaje de Erosión (witchery:brew_of_erosion) = Aceite de Vitriolo + Aceite de Vitriolo + Cal + Flor de Belladona + Dandelion + Magma Cream.
+BASE_KETTLE|brew_of_flowing_spirit|Brebaje del Espíritu Fluido witchery:brew_of_flowing_spirit caldero hervidor receta|Hervidor/Caldero Witchery (Dim: dream): Brebaje del Espíritu Fluido (witchery:brew_of_flowing_spirit) = Hilo de Ensueño + Alcachofa de Agua + Raíz de Mandrágora + Musgo Español + Hierba Centelleante + Lana de Murciélago.
+BASE_KETTLE|brew_of_frogs_tongue|Brebaje de la Lengua de Ranas witchery:brew_of_frogs_tongue caldero hervidor receta|Hervidor/Caldero Witchery: Brebaje de la Lengua de Ranas (witchery:brew_of_frogs_tongue) = Red Mushroom + Wheat + Brebaje de Telarañas + Alcachofa de Agua + Slime Ball + Para de Rana.
+BASE_KETTLE|brew_of_grotesque|Brebaje de lo Grotesco witchery:brew_of_grotesque caldero hervidor receta|Hervidor/Caldero Witchery (Altar >=500): Brebaje de lo Grotesco (witchery:brew_of_grotesque) = Mutandis Extremis + Raíz de Mandrágora + Alcachofa de Agua + Lengua de Perro + Golden Apple + Poisonous Potato.
+BASE_KETTLE|brew_of_hitchcock|Brebaje de la Bodega witchery:brew_of_hitchcock caldero hervidor receta|Hervidor/Caldero Witchery: Brebaje de la Bodega (witchery:brew_of_hitchcock) = Brown Mushroom + Wheat Seeds + Brebaje de Espinas + Lana de Murciélago + Feather + Ala de la Lechuza Joven.
+BASE_KETTLE|brew_of_ice|Brebaje de la Escarcha witchery:brew_of_ice caldero hervidor receta|Hervidor/Caldero Witchery (Altar >=1000): Brebaje de la Escarcha (witchery:brew_of_ice) = Aguja Helada + Snowball + Alcachofa de Agua + Glistering Melon Slice + Red Mushroom + Olor de Pureza.
+BASE_KETTLE|brew_of_infection|Brebaje de la Infección witchery:brew_of_infection caldero hervidor receta|Hervidor/Caldero Witchery: Brebaje de la Infección (witchery:brew_of_infection) = Para de Rana + Corazón de Creeper + Manzana Agusanada + Flor de Belladona + Rotten Flesh + Mutandis.
+BASE_KETTLE|brew_of_ink|Brebaje de Tinta witchery:brew_of_ink caldero hervidor receta|Hervidor/Caldero Witchery: Brebaje de Tinta (witchery:brew_of_ink) = Ink Sac + Cal + Aceite de Vitriolo + Slime Ball + Flor de Belladona + Bayas de Serbal.
+BASE_KETTLE|brew_of_love|Brebaje de Amor witchery:brew_of_love caldero hervidor receta|Hervidor/Caldero Witchery: Brebaje de Amor (witchery:brew_of_love) = Poppy + Olorcito de Magia + Alcachofa de Agua + Golden Carrot + Lily Pad + Cocoa Beans.
+BASE_KETTLE|brew_of_raising|Brebaje del Despertar witchery:brew_of_raising caldero hervidor receta|Hervidor/Caldero Witchery (Altar >=500): Brebaje del Despertar (witchery:brew_of_raising) = Lana de Murciélago + Mutandis + Redstone + Aceite de Vitriolo + Bone + Rotten Flesh.
+BASE_KETTLE|brew_of_revealing|Brebaje de la Revelación witchery:brew_of_revealing caldero hervidor receta|Hervidor/Caldero Witchery: Brebaje de la Revelación (witchery:brew_of_revealing) = Carrot + Spider Eye + Spider Eye + Potion [night_vision] + Brown Mushroom + Olor de Pureza.
+BASE_KETTLE|brew_of_sleeping|Brebaje de Sueño witchery:brew_of_sleeping caldero hervidor receta|Hervidor/Caldero Witchery: Brebaje de Sueño (witchery:brew_of_sleeping) = Leche Purificada + Cookie + Brebaje de Amor + Olorcito de Magia + Aguja Helada + Alcachofa de Agua.
+BASE_KETTLE|brew_of_solid_dirt|Brebaje Solidificante (Tierra) witchery:brew_of_solid_dirt caldero hervidor receta|Hervidor/Caldero Witchery (Altar >=2000): Brebaje Solidificante (Tierra) (witchery:brew_of_solid_dirt) = Dirt + Vapor Repugnante + Olor de Pureza + Mutandis + Ceniza de Madera + Musgo Español.
+BASE_KETTLE|brew_of_solid_erosion|Brebaje Solidificante (Erosión) witchery:brew_of_solid_erosion caldero hervidor receta|Hervidor/Caldero Witchery (Altar >=2000): Brebaje Solidificante (Erosión) (witchery:brew_of_solid_erosion) = Brebaje de Erosión + Vapor Repugnante + Olor de Pureza + Mutandis + Ceniza de Madera + Musgo Español.
+BASE_KETTLE|brew_of_solid_rock|Brebaje Solidificante (Piedra) witchery:brew_of_solid_rock caldero hervidor receta|Hervidor/Caldero Witchery (Altar >=2000): Brebaje Solidificante (Piedra) (witchery:brew_of_solid_rock) = Stone + Vapor Repugnante + Olor de Pureza + Mutandis + Ceniza de Madera + Musgo Español.
+BASE_KETTLE|brew_of_solid_sand|Brebaje Solidificante (Arena) witchery:brew_of_solid_sand caldero hervidor receta|Hervidor/Caldero Witchery (Altar >=2000): Brebaje Solidificante (Arena) (witchery:brew_of_solid_sand) = Sand + Vapor Repugnante + Olor de Pureza + Mutandis + Ceniza de Madera + Musgo Español.
+BASE_KETTLE|brew_of_solid_sandstone|Brebaje Solidificante (Arenisca) witchery:brew_of_solid_sandstone caldero hervidor receta|Hervidor/Caldero Witchery (Altar >=2000): Brebaje Solidificante (Arenisca) (witchery:brew_of_solid_sandstone) = Sandstone + Vapor Repugnante + Olor de Pureza + Mutandis + Ceniza de Madera + Musgo Español.
+BASE_KETTLE|brew_of_sprouting|Brebaje del Retoño witchery:brew_of_sprouting caldero hervidor receta|Hervidor/Caldero Witchery: Brebaje del Retoño (witchery:brew_of_sprouting) = Brote de árbol mágico + Brote de árbol mágico (alder) + Brote de árbol mágico (hawthorn) + Lengua de Perro + Raíz de Mandrágora + Poppy.
+BASE_KETTLE|brew_of_substitution|Brebaje de Sustitución witchery:brew_of_substitution caldero hervidor receta|Hervidor/Caldero Witchery: Brebaje de Sustitución (witchery:brew_of_substitution) = Rocío de Ender + Rocío de Ender + Mutandis Extremis + Egg + Magma Cream + Ramita de Ent.
+BASE_KETTLE|brew_of_the_depths|Brebaje de las Profundidades witchery:brew_of_the_depths caldero hervidor receta|Hervidor/Caldero Witchery: Brebaje de las Profundidades (witchery:brew_of_the_depths) = Raíz de Mandrágora + Alcachofa de Agua + Olor de Pureza + Lágrima de la Deidad + Lily Pad + Ink Sac.
+BASE_KETTLE|brew_of_thorns|Brebaje de Espinas witchery:brew_of_thorns caldero hervidor receta|Hervidor/Caldero Witchery: Brebaje de Espinas (witchery:brew_of_thorns) = Green Dye + Brown Mushroom + Aceite de Vitriolo + Olor de Pureza + Poppy + Raíz de Mandrágora.
+BASE_KETTLE|brew_of_vines|Brebaje de Enredaderas witchery:brew_of_vines caldero hervidor receta|Hervidor/Caldero Witchery: Brebaje de Enredaderas (witchery:brew_of_vines) = Vine + Red Mushroom + Brown Mushroom + Lengua de Perro + Wheat + Pestilencia de Infortunio.
+BASE_KETTLE|brew_of_wasting|Brebaje de Perdición witchery:brew_of_wasting caldero hervidor receta|Hervidor/Caldero Witchery: Brebaje de Perdición (witchery:brew_of_wasting) = Hambre Melifluo + Rotten Flesh + Flor de Belladona + Musgo de Rescoldo + Poisonous Potato + Spider Eye.
+BASE_KETTLE|brew_of_webs|Brebaje de Telarañas witchery:brew_of_webs caldero hervidor receta|Hervidor/Caldero Witchery: Brebaje de Telarañas (witchery:brew_of_webs) = Telaraña Densa + Red Mushroom + Lana de Murciélago + Dandelion + Olorcito de Magia + Flor de Belladona.
+BASE_KETTLE|congealed_spirit|Espíritu Coagulado witchery:congealed_spirit caldero hervidor receta|Hervidor/Caldero Witchery (Altar >=2000): Espíritu Coagulado (witchery:congealed_spirit) = Brebaje de las Lágrimas Vacías + Espíritu Sumiso + Espíritu Sumiso + Espíritu Sumiso + Espíritu Sumiso + Espíritu Sumiso.
+BASE_KETTLE|flying_ointment|Ungüento para Volar witchery:flying_ointment caldero hervidor receta|Hervidor/Caldero Witchery (Altar >=3000): Ungüento para Volar (witchery:flying_ointment) = Sopa de Redstone + Potion [long_swiftness] + Diamond + Feather + Lana de Murciélago + Flor de Belladona.
+BASE_KETTLE|ghost_of_the_light|Fantasma de la Luz witchery:ghost_of_the_light caldero hervidor receta|Hervidor/Caldero Witchery (Altar >=4000): Fantasma de la Luz (witchery:ghost_of_the_light) = Sopa de Redstone + Potion [long_invisibility] + Potion [long_fire_resistance] + Muñeco de Protección del Fuego + Torch + Lengua de Perro.
+BASE_KETTLE|happenstance_oil|Aceite de la Casualidad witchery:happenstance_oil caldero hervidor receta|Hervidor/Caldero Witchery (Altar >=2000): Aceite de la Casualidad (witchery:happenstance_oil) = Sopa de Redstone + Potion [long_night_vision] + Ender Eye + Golden Carrot + Spider Eye + Raíz de Mandrágora.
+BASE_KETTLE|infernal_animus|Animosidad Infernal witchery:infernal_animus caldero hervidor receta|Hervidor/Caldero Witchery (Altar >=4000): Animosidad Infernal (witchery:infernal_animus) = Sopa de Redstone + Potion [strong_harming] + Muñeco de Vudú + Corazón de Demonio + Mal Depurado + Blaze Rod.
+BASE_KETTLE|infernal_animus_from_splash|Animosidad Infernal witchery:infernal_animus caldero hervidor receta|Hervidor/Caldero Witchery (Altar >=4000): Animosidad Infernal (witchery:infernal_animus) = Sopa de Redstone + Splash Potion [strong_harming] + Muñeco de Vudú + Corazón de Demonio + Mal Depurado + Blaze Rod.
+BASE_KETTLE|infused_brew_base|Brebaje Base Infundido witchery:infused_brew_base caldero hervidor receta|Hervidor/Caldero Witchery (Altar >=3000): Brebaje Base Infundido (witchery:infused_brew_base) = Sopa de Redstone + Brebaje del Espíritu Fluido + Corazón de Creeper + Para de Rana + Ala de la Lechuza Joven + Lengua de Perro.
+BASE_KETTLE|infused_brew_base_from_bramble|Brebaje Base Infundido witchery:infused_brew_base caldero hervidor receta|Hervidor/Caldero Witchery (Altar >=3000): Brebaje Base Infundido (witchery:infused_brew_base) = Brebaje Base Infundido + Brebaje del Espíritu Fluido + Dejo de Renacimiento + Raíz de Mandrágora + Lana de Murciélago + Zarza silvestre.
+BASE_KETTLE|mystic_unguent|Ungüento Místico witchery:mystic_unguent caldero hervidor receta|Hervidor/Caldero Witchery (Altar >=3000): Ungüento Místico (witchery:mystic_unguent) = Sopa de Redstone + Potion [long_strength] + Diamond + Brote de árbol mágico + Corazón de Creeper + Sangre Demoniaca.
+BASE_KETTLE|redstone_soup|Sopa de Redstone witchery:redstone_soup caldero hervidor receta|Hervidor/Caldero Witchery (Altar >=1000): Sopa de Redstone (witchery:redstone_soup) = Redstone + Gota de Suerte + Lana de Murciélago + Lengua de Perro + Flor de Belladona + Raíz de Mandrágora.
+BASE_KETTLE|soul_of_the_world|Alma del Mundo witchery:soul_of_the_world caldero hervidor receta|Hervidor/Caldero Witchery (Altar >=4000): Alma del Mundo (witchery:soul_of_the_world) = Sopa de Redstone + Potion [long_regeneration] + Enchanted Golden Apple + Piedra Armonizada + Raíz de Mandrágora + Brote de árbol mágico.
+BASE_KETTLE|spirit_of_otherwhere|Espíritu de Otra Parte witchery:spirit_of_otherwhere caldero hervidor receta|Hervidor/Caldero Witchery (Altar >=4000): Espíritu de Otra Parte (witchery:spirit_of_otherwhere) = Sopa de Redstone + Potion [long_swiftness] + Ender Eye + Ender Eye + Gota de Suerte + Lana de Murciélago.
+BASE_KETTLE|spirit_of_otherwhere_from_splash|Espíritu de Otra Parte witchery:spirit_of_otherwhere caldero hervidor receta|Hervidor/Caldero Witchery (Altar >=4000): Espíritu de Otra Parte (witchery:spirit_of_otherwhere) = Sopa de Redstone + Splash Potion [long_swiftness] + Ender Eye + Ender Eye + Gota de Suerte + Lana de Murciélago.
+BASE_CRAFT|koboldite_helm|Banda de la Distorsión witchery:kobolditehelm receta crafteo|Receta Witchery base: Banda de la Distorsión (witchery:kobolditehelm) = Lingote de Koboldite + Piedra Armonizada (cargada).
+BASE_CRAFT|koboldite_pentacle|Pentagrama witchery:koboldite_pentacle receta crafteo|Receta Witchery base: Pentagrama (witchery:koboldite_pentacle) = Pepita de Koboldite + Lingote de Koboldite + Diamond.
+BASE_CRAFT|koboldite_pickaxe|Pico de Koboldite witchery:kobolditepickaxe receta crafteo|Receta Witchery base: Pico de Koboldite (witchery:kobolditepickaxe) = Lava Bucket + Piedra Armonizada (cargada) + Lingote de Koboldite + Stick.
+BASE_CRAFT|leapinglily|Nenúfar de Salto witchery:leapinglily receta crafteo|Receta Witchery base: Nenúfar de Salto (witchery:leapinglily) = Lily Pad + Soplo de la Deidad + Glowstone Dust + Potion.
+BASE_CRAFT|necromancerrobe|Vestido del Nigromante witchery:necromancerrobe receta crafteo|Receta Witchery base: Vestido del Nigromante (witchery:necromancerrobe) = Piedra de Necromancia + Cuero Impregnado + Hilo Dorado.
+BASE_CRAFT|null_catalyst|Catalizador Invalidante witchery:null_catalyst receta crafteo|Receta Witchery base: Catalizador Invalidante (witchery:null_catalyst) = Nether Star + Diamond + Flint + Magma Cream.
+BASE_CRAFT|null_catalyst_amplification|Catalizador Invalidante witchery:null_catalyst receta crafteo|Receta Witchery base: Catalizador Invalidante (witchery:null_catalyst) = Catalizador Invalidante + Magma Cream + Blaze Powder.
+BASE_CRAFT|nullified_leather|Cuero Invalidante witchery:nullified_leather receta crafteo|Receta Witchery base: Cuero Invalidante (witchery:nullified_leather) = Leather + Catalizador Invalidante.
+BASE_CRAFT|odd_porkchop_raw|Cerdo Crudo? witchery:odd_porkchop_raw receta crafteo|Receta Witchery base: Cerdo Crudo? (witchery:odd_porkchop_raw) = Mutandis + Rotten Flesh.
+BASE_CRAFT|odd_porkchop_raw_from_extremis|Cerdo Cocido? witchery:odd_porkchop_cooked receta crafteo|Receta Witchery base: Cerdo Cocido? (witchery:odd_porkchop_cooked) = Mutandis Extremis + Rotten Flesh.
+BASE_CRAFT|polynesia_charm|Encanto de la Polinesia witchery:polynesiacharm receta crafteo|Receta Witchery base: Encanto de la Polinesia (witchery:polynesiacharm) = Nether Wart + Iron Ingot + Olor de Pureza + Cod + Olorcito de Magia.
+BASE_CRAFT|poppet|Muñeco witchery:poppet receta crafteo|Receta Witchery base: Muñeco (witchery:poppet) = Musgo Español + Aguja de Hueso + String + White Wool.
+BASE_CRAFT|poppet_protection|Muñeco de Protección de Muñecos witchery:poppet_protection receta crafteo|Receta Witchery base: Muñeco de Protección de Muñecos (witchery:poppet_protection) = Muñeco de Protección del Vudú + Gold Nugget + Para de Rana + Rocío de Ender + Gota de Suerte.
+BASE_CRAFT|poppetshelf|Estante para Muñecos witchery:poppetshelf receta crafteo|Receta Witchery base: Estante para Muñecos (witchery:poppetshelf) = Piedra Armonizada + Nether Bricks + Green Wool.
+BASE_CRAFT|potion|Antídoto universal witchery:potion receta crafteo|Receta Witchery base: Antídoto universal (witchery:potion) = Catalizador Invalidante + Potion.
+BASE_CRAFT|purified_milk|Leche Purificada witchery:purified_milk receta crafteo|Receta Witchery base: Leche Purificada (witchery:purified_milk) = Milk Bucket + Olor de Pureza + Vasija de Arcilla.
+BASE_CRAFT|purified_milk_from_cake|Leche Purificada witchery:purified_milk receta crafteo|Receta Witchery base: Leche Purificada (witchery:purified_milk) = Cake + Olor de Pureza + Vasija de Arcilla.
+BASE_CRAFT|quartz_sphere|Esfera de Cuarzo witchery:quartz_sphere receta crafteo|Receta Witchery base: Esfera de Cuarzo (witchery:quartz_sphere) = Quartz Block + Glass + Quartz.
+BASE_CRAFT|quicklime|Cal witchery:quicklime receta crafteo|Receta Witchery base: Cal (witchery:quicklime) = Ceniza de Madera.
+BASE_RITE|remove_vampirism|remove_vampirism cure_vampirism rito ritual circulo|Rito de Witchery 'remove_vampirism' (small Glifo Ritual, Altar >=10000): sacrificios = Soplo de la Deidad + Espada de plata + Ajo + Diamond + Brebaje de Amor -> cure_vampirism.
+BASE_RITE|rite_of_banishing_a_demon|rite_of_banishing_a_demon banish_demon rito ritual circulo|Rito de Witchery 'rite_of_banishing_a_demon' (small Glifo Ritual, Altar >=2000): sacrificios = Blaze Powder + Piedra del Camino -> banish_demon.
+BASE_RITE|rite_of_banishing_a_demon_portable|rite_of_banishing_a_demon_portable banish_demon rito ritual circulo|Rito de Witchery 'rite_of_banishing_a_demon_portable' (small Glifo Ritual): sacrificios = Blaze Powder + Piedra del Camino + Piedra Armonizada (cargada) -> banish_demon.
+BASE_RITE|rite_of_binding_a_circle|rite_of_binding_a_circle bind_circle_talisman rito ritual circulo|Rito de Witchery 'rite_of_binding_a_circle' (, Altar >=1000): sacrificios = Talismán del Círculo + Redstone -> bind_circle_talisman.
+BASE_RITE|rite_of_binding_a_circle_portable|rite_of_binding_a_circle_portable bind_circle_talisman rito ritual circulo|Rito de Witchery 'rite_of_binding_a_circle_portable' (): sacrificios = Talismán del Círculo + Glowstone Dust + Piedra Armonizada (cargada) -> bind_circle_talisman.
+BASE_RITE|rite_of_binding_a_creature_waystone|rite_of_binding_a_creature_waystone bind_creature_waystone rito ritual circulo|Rito de Witchery 'rite_of_binding_a_creature_waystone' (small Glifo Ritual, Altar >=500): sacrificios = Piedra del Camino + Rocío de Ender + Slime Ball + Snowball -> bind_creature_waystone.
+BASE_RITE|rite_of_binding_a_creature_waystone_portable|rite_of_binding_a_creature_waystone_portable bind_creature_waystone rito ritual circulo|Rito de Witchery 'rite_of_binding_a_creature_waystone_portable' (small Glifo Ritual): sacrificios = Piedra del Camino + Rocío de Ender + Slime Ball + Aguja Helada + Piedra Armonizada (cargada) -> bind_creature_waystone.
+BASE_RITE|rite_of_binding_a_familiar|rite_of_binding_a_familiar bind_familiar rito ritual circulo|Rito de Witchery 'rite_of_binding_a_familiar' (medium Glifo Ritual, Altar >=8000): sacrificios = Lágrima de la Deidad + Olor de Pureza + Olorcito de Magia + Diamond + Sangre Demoniaca -> bind_familiar.
+BASE_RITE|rite_of_binding_a_waystone|rite_of_binding_a_waystone bind_waystone rito ritual circulo|Rito de Witchery 'rite_of_binding_a_waystone' (small Glifo Ritual, Altar >=500): sacrificios = Piedra del Camino + Rocío de Ender + Glowstone Dust -> bind_waystone.
+BASE_RITE|rite_of_binding_a_waystone_portable|rite_of_binding_a_waystone_portable bind_waystone rito ritual circulo|Rito de Witchery 'rite_of_binding_a_waystone_portable' (small Glifo Ritual): sacrificios = Piedra del Camino + Rocío de Ender + Ceniza de Madera + Piedra Armonizada (cargada) -> bind_waystone.
+BASE_RITE|rite_of_binding_a_worship_statue|rite_of_binding_a_worship_statue bind_worship_statue rito ritual circulo|Rito de Witchery 'rite_of_binding_a_worship_statue' (small Glifo Ritual, Altar >=4000): sacrificios = Estatua del Santo Patrón de los Duendes + Flor de Belladona + Poppy + Dandelion -> bind_worship_statue.
+BASE_RITE|rite_of_binding_scarecrow|rite_of_binding_scarecrow bind_fetish rito ritual circulo|Rito de Witchery 'rite_of_binding_scarecrow' (medium Glifo Ritual, Altar >=6000): sacrificios = Espantapájaros + Piedra Armonizada + Piedra de Necromancia + Vara Ósea -> bind_fetish.
+BASE_RITE|rite_of_binding_trent|rite_of_binding_trent bind_fetish rito ritual circulo|Rito de Witchery 'rite_of_binding_trent' (medium Glifo Ritual, Altar >=6000): sacrificios = Efigie de Madera + Piedra Armonizada + Piedra de Necromancia + Vara Ósea -> bind_fetish.
+BASE_RITE|rite_of_binding_witchsladder|rite_of_binding_witchsladder bind_fetish rito ritual circulo|Rito de Witchery 'rite_of_binding_witchsladder' (medium Glifo Ritual, Altar >=6000): sacrificios = Escalera de la Bruja + Piedra Armonizada + Piedra de Necromancia + Vara Ósea -> bind_fetish.
+BASE_RITE|rite_of_broken_earth|rite_of_broken_earth part_earth rito ritual circulo|Rito de Witchery 'rite_of_broken_earth' (small Glifo Ritual): sacrificios = Brebaje de Erosión -> part_earth.
+BASE_RITE|rite_of_calling_a_familiar|rite_of_calling_a_familiar call_familiar rito ritual circulo|Rito de Witchery 'rite_of_calling_a_familiar' (medium Glifo Ritual, Altar >=1000): sacrificios = Soplo de la Deidad + Dejo de Renacimiento + Olorcito de Magia -> call_familiar.
+BASE_RITE|rite_of_calling_the_beasts|rite_of_calling_the_beasts call_beasts rito ritual circulo|Rito de Witchery 'rite_of_calling_the_beasts' (large Glifo de Otra Parte, Altar >=6000): sacrificios = Milk Bucket + Hay Block + Apple + Beef + Cod + Red Mushroom + Carrot + Wheat Seeds -> call_beasts.
+BASE_RITE|rite_of_charging|rite_of_charging rite_of_charging rito ritual circulo|Rito de Witchery 'rite_of_charging' (small Glifo Ritual, medium Glifo Ritual, Altar >=2000): sacrificios = Piedra Armonizada + Glowstone Dust + Redstone + Ceniza de Madera + Cal -> rite_of_charging.
+BASE_RITE|rite_of_climate_change|rite_of_climate_change climate_change rito ritual circulo|Rito de Witchery 'rite_of_climate_change' (large Glifo Ritual): sacrificios = Spider Eye + Para de Rana + Lana de Murciélago + Lengua de Perro + Ala de la Lechuza Joven + Piedra Armonizada + Piedra Armonizada (cargada) -> climate_change.
+BASE_RITE|rite_of_cooking|rite_of_cooking cook_food rito ritual circulo|Rito de Witchery 'rite_of_cooking' (small Glifo Infernal, Altar >=1000): sacrificios = Blaze Rod + Ceniza de Madera + Coal -> cook_food.
+BASE_RITE|rite_of_cooking_portable|rite_of_cooking_portable cook_food_portable rito ritual circulo|Rito de Witchery 'rite_of_cooking_portable' (small Glifo Infernal): sacrificios = Piedra Armonizada (cargada) + Blaze Rod + Ceniza de Madera + Blaze Powder -> cook_food_portable.
+BASE_RITE|rite_of_copying_a_waystone|rite_of_copying_a_waystone copy_waystone rito ritual circulo|Rito de Witchery 'rite_of_copying_a_waystone' (small Glifo Ritual, Altar >=500): sacrificios = Piedra del Camino Enlazada + Piedra del Camino + Rocío de Ender + Redstone -> copy_waystone.
+BASE_RITE|rite_of_copying_a_waystone_portable|rite_of_copying_a_waystone_portable copy_waystone rito ritual circulo|Rito de Witchery 'rite_of_copying_a_waystone_portable' (small Glifo Ritual): sacrificios = Piedra del Camino Enlazada + Piedra del Camino + Rocío de Ender + Cal + Piedra Armonizada (cargada) -> copy_waystone.
+BASE_RITE|rite_of_corrupting_voodoo_protection|rite_of_corrupting_voodoo_protection corrupt_voodoo_protection rito ritual circulo|Rito de Witchery 'rite_of_corrupting_voodoo_protection' (medium Glifo Infernal, Altar >=7000): sacrificios = Aliento del Cornudo + Muñeco de Protección del Vudú + Blaze Powder + Polvo Espectral -> corrupt_voodoo_protection.
+BASE_RITE|rite_of_demon_summoning|rite_of_demon_summoning summon_demon rito ritual circulo|Rito de Witchery 'rite_of_demon_summoning' (large Glifo Infernal, Altar >=3000): sacrificios = Mal Depurado + Blaze Powder + Ender Pearl -> summon_demon.
+BASE_RITE|rite_of_demon_summoning_without_villager|rite_of_demon_summoning_without_villager summon_demon rito ritual circulo|Rito de Witchery 'rite_of_demon_summoning_without_villager' (large Glifo Infernal, Altar >=3000): sacrificios = Mal Depurado + Blaze Rod + Ender Pearl + Piedra Armonizada + Piedra Armonizada (cargada) -> summon_demon.
+BASE_RITE|rite_of_fertility|rite_of_fertility fertility rito ritual circulo|Rito de Witchery 'rite_of_fertility' (small Glifo Ritual, Altar >=3000): sacrificios = Bone Meal + Dejo de Renacimiento + Vapor de Diamante + Cal + Yeso + Mutandis -> fertility.
+BASE_RITE|rite_of_fertility_portable|rite_of_fertility_portable fertility rito ritual circulo|Rito de Witchery 'rite_of_fertility_portable' (small Glifo Ritual): sacrificios = Bone Meal + Dejo de Renacimiento + Vapor de Diamante + Cal + Yeso + Mutandis Extremis + Piedra Armonizada (cargada) -> fertility.
+BASE_RITE|rite_of_glyphic_transformation|rite_of_glyphic_transformation glyphic_transformation rito ritual circulo|Rito de Witchery 'rite_of_glyphic_transformation' (, Altar >=1000): sacrificios = Yeso + Arthana -> glyphic_transformation.
+BASE_RITE|rite_of_hell_on_earth|rite_of_hell_on_earth hell_on_earth rito ritual circulo|Rito de Witchery 'rite_of_hell_on_earth' (small Glifo Infernal, medium Glifo de Otra Parte, large Glifo Infernal, Altar >=5000): sacrificios = Sopa de Redstone + Corazón de Demonio + Piedra del Camino + Nether Star -> hell_on_earth.
+BASE_RITE|rite_of_ice_shell|rite_of_ice_shell ice_shell rito ritual circulo|Rito de Witchery 'rite_of_ice_shell' (small Glifo Ritual): sacrificios = Diamond Sword + Corazón Congelado + Piedra Armonizada (cargada) -> ice_shell.
+BASE_RITE|rite_of_imp_summoning|rite_of_imp_summoning summon_imp rito ritual circulo|Rito de Witchery 'rite_of_imp_summoning' (medium Glifo Infernal, Altar >=5000): sacrificios = Mal Depurado + Sangre Demoniaca + Ender Pearl + Piedra Armonizada -> summon_imp.
+BASE_RITE|rite_of_imprisonment|rite_of_imprisonment imprisonment rito ritual circulo|Rito de Witchery 'rite_of_imprisonment' (small Glifo Ritual, Altar >=500): sacrificios = Slime Ball + Redstone -> imprisonment.
+BASE_RITE|rite_of_infusing_grave|rite_of_infusing_grave rite_of_infusing_grave rito ritual circulo|Rito de Witchery 'rite_of_infusing_grave' (small Glifo Ritual, medium Glifo Ritual, Altar >=3000): sacrificios = Brebaje Base Infundido + Bone + Telaraña Densa + Piedra de Necromancia -> rite_of_infusing_grave.
+BASE_RITE|rite_of_infusing_soaring|rite_of_infusing_soaring rite_of_infusing_soaring rito ritual circulo|Rito de Witchery 'rite_of_infusing_soaring' (small Glifo Ritual, medium Glifo Ritual, Altar >=3000): sacrificios = Brebaje Base Infundido + Escoba + Feather + Arthana -> rite_of_infusing_soaring.
+BASE_RITE|rite_of_infusing_the_broom|rite_of_infusing_the_broom rite_of_infusing_the_broom rito ritual circulo|Rito de Witchery 'rite_of_infusing_the_broom' (small Glifo Ritual, medium Glifo Ritual, Altar >=3000): sacrificios = Escoba + Ungüento para Volar -> rite_of_infusing_the_broom.
+BASE_RITE|rite_of_infusion_recharging|rite_of_infusion_recharging recharge_infusion rito ritual circulo|Rito de Witchery 'rite_of_infusion_recharging' (small Glifo Ritual, medium Glifo Ritual, Altar >=4000): sacrificios = Potion [regeneration] -> recharge_infusion.
+BASE_RITE|rite_of_manifestation|rite_of_manifestation manifestation rito ritual circulo|Rito de Witchery 'rite_of_manifestation' (small Glifo de Otra Parte, Altar >=5000): sacrificios = Polvo Espectral + Hambre Melifluo + Piedra de Necromancia + Golden Pickaxe + Arthana + Gunpowder -> manifestation.
+BASE_RITE|rite_of_moving_earth|rite_of_moving_earth raise_earth rito ritual circulo|Rito de Witchery 'rite_of_moving_earth' (small Glifo Ritual): sacrificios = Brebaje del Retoño + Cactus + Gunpowder -> raise_earth.
+BASE_RITE|rite_of_moving_earth_large|rite_of_moving_earth_large raise_earth_large rito ritual circulo|Rito de Witchery 'rite_of_moving_earth_large' (large Glifo Ritual): sacrificios = Brebaje del Retoño + Cactus + Glowstone Dust -> raise_earth_large.
+BASE_RITE|rite_of_moving_earth_medium|rite_of_moving_earth_medium raise_earth_medium rito ritual circulo|Rito de Witchery 'rite_of_moving_earth_medium' (medium Glifo Ritual): sacrificios = Brebaje del Retoño + Cactus + Redstone -> raise_earth_medium.
+BASE_RITE|rite_of_natures_power|rite_of_natures_power natures_power rito ritual circulo|Rito de Witchery 'rite_of_natures_power' (medium Glifo Ritual): sacrificios = Brebaje del Retoño + Brote de árbol mágico + Brote de árbol mágico (alder) + Brote de árbol mágico (hawthorn) + Oak Sapling + Spruce Sapling + Birch Sapling + Piedra Armonizada (cargada) -> natures_power.
+BASE_RITE|rite_of_necromancy_bind_spectral_stone|rite_of_necromancy_bind_spectral_stone bind_spectral_stone rito ritual circulo|Rito de Witchery 'rite_of_necromancy_bind_spectral_stone' (medium Glifo Ritual, Altar >=5000): sacrificios = Piedra Espectral + Polvo Espectral + Vara Ósea -> bind_spectral_stone.
+BASE_RITE|rite_of_necromancy_spectral_stone|rite_of_necromancy_spectral_stone rite_of_necromancy_spectral_stone rito ritual circulo|Rito de Witchery 'rite_of_necromancy_spectral_stone' (small Glifo Ritual, Altar >=6000): sacrificios = Piedra de Necromancia + Espíritu Coagulado + Temor Condensado + Polvo Espectral + Vara Ósea -> rite_of_necromancy_spectral_stone.
+BASE_RITE|rite_of_necromantic_stone|rite_of_necromantic_stone rite_of_necromantic_stone rito ritual circulo|Rito de Witchery 'rite_of_necromantic_stone' (small Glifo Ritual, Altar >=1000): sacrificios = Piedra Armonizada + Bone + Rotten Flesh + Ceniza de Madera + Iron Sword + Polvo Espectral -> rite_of_necromantic_stone.
+BASE_RITE|rite_of_prior_incarnation|rite_of_prior_incarnation prior_incarnation rito ritual circulo|Rito de Witchery 'rite_of_prior_incarnation' (small Glifo Infernal): sacrificios = Piedra de Necromancia + Lengua de Perro + Bone + Polvo Espectral + Piedra Armonizada (cargada) -> prior_incarnation.
+BASE_RITE|rite_of_protection|rite_of_protection protection rito ritual circulo|Rito de Witchery 'rite_of_protection' (small Glifo Ritual, Altar >=500): sacrificios = Feather + Redstone -> protection.
+BASE_RITE|rite_of_rain_of_toads|rite_of_rain_of_toads rain_toads rito ritual circulo|Rito de Witchery 'rite_of_rain_of_toads' (medium Glifo Infernal): sacrificios = Piedra Armonizada (cargada) + Sopa de Redstone + Pestilencia de Infortunio + Para de Rana + Water Bucket + Flor de Belladona -> rain_toads.
+BASE_RITE|rite_of_raising_a_volcano|rite_of_raising_a_volcano raise_volcano rito ritual circulo|Rito de Witchery 'rite_of_raising_a_volcano' (small Glifo Infernal, Altar >=2000): sacrificios = Cobblestone + Magma Cream + Golden Sword -> raise_volcano.
+BASE_RITE|rite_of_raising_a_volcano_portable|rite_of_raising_a_volcano_portable raise_portable_volcano rito ritual circulo|Rito de Witchery 'rite_of_raising_a_volcano_portable' (small Glifo Infernal): sacrificios = Stone + Magma Cream + Golden Sword + Piedra Armonizada (cargada) -> raise_portable_volcano.
+BASE_RITE|rite_of_summoning_a_reflection|rite_of_summoning_a_reflection summon_reflection rito ritual circulo|Rito de Witchery 'rite_of_summoning_a_reflection' (large Glifo Infernal, Altar >=5000): sacrificios = Espejo + Rocío de Ender + Blaze Powder + Esfera de Cuarzo -> summon_reflection.
+BASE_RITE|rite_of_summoning_a_spectral_familiar|rite_of_summoning_a_spectral_familiar summon_spectral_familiar rito ritual circulo|Rito de Witchery 'rite_of_summoning_a_spectral_familiar' (small Glifo Ritual, Altar >=2000): sacrificios = Gota de Suerte + Porkchop + Gold Ingot + Arthana -> summon_spectral_familiar.
+BASE_RITE|rite_of_the_barrier|rite_of_the_barrier barrier rito ritual circulo|Rito de Witchery 'rite_of_the_barrier' (small Glifo Ritual, Altar >=500): sacrificios = Obsidian + Redstone -> barrier.
+BASE_RITE|rite_of_the_barrier_greater|rite_of_the_barrier_greater greater_barrier rito ritual circulo|Rito de Witchery 'rite_of_the_barrier_greater' (medium Glifo Ritual, Altar >=1000): sacrificios = Obsidian + Glowstone Dust -> greater_barrier.
+BASE_RITE|rite_of_the_barrier_portable|rite_of_the_barrier_portable portable_barrier rito ritual circulo|Rito de Witchery 'rite_of_the_barrier_portable' (small Glifo Ritual): sacrificios = Obsidian + Piedra Armonizada (cargada) -> portable_barrier.
+BASE_RITE|rite_of_the_crystal_ball|rite_of_the_crystal_ball rite_of_the_crystal_ball rito ritual circulo|Rito de Witchery 'rite_of_the_crystal_ball' (medium Glifo Ritual, Altar >=2000): sacrificios = Esfera de Cuarzo + Gold Ingot + Aceite de la Casualidad -> rite_of_the_crystal_ball.
+BASE_RITE|rite_of_the_mirror|rite_of_the_mirror rite_of_the_mirror rito ritual circulo|Rito de Witchery 'rite_of_the_mirror' (medium Glifo Ritual, Altar >=2000): sacrificios = Brebaje de las Lágrimas Vacías + Gold Ingot + Glass Pane -> rite_of_the_mirror.
+BASE_RITE|rite_of_the_mystic_branch|rite_of_the_mystic_branch rite_of_the_mystic_branch rito ritual circulo|Rito de Witchery 'rite_of_the_mystic_branch' (small Glifo Ritual, medium Glifo Ritual, Altar >=3000): sacrificios = Ramita de Ent + Ungüento Místico -> rite_of_the_mystic_branch.
+BASE_RITE|rite_of_the_seer_stone|rite_of_the_seer_stone rite_of_the_seer_stone rito ritual circulo|Rito de Witchery 'rite_of_the_seer_stone' (small Glifo Ritual, Altar >=2000): sacrificios = Esfera de Cuarzo + Obsidian + Aceite de la Casualidad -> rite_of_the_seer_stone.
+BASE_RITE|rite_of_the_skys_wrath|rite_of_the_skys_wrath call_storm rito ritual circulo|Rito de Witchery 'rite_of_the_skys_wrath' (small Glifo Ritual, Altar >=1000): sacrificios = Wooden Sword + Ceniza de Madera -> call_storm.
+BASE_RITE|rite_of_the_skys_wrath_greater|rite_of_the_skys_wrath_greater call_greater_storm rito ritual circulo|Rito de Witchery 'rite_of_the_skys_wrath_greater' (small Glifo Ritual, Altar >=2000): sacrificios = Stone Sword + Ceniza de Madera -> call_greater_storm.
+BASE_RITE|rite_of_the_skys_wrath_portable|rite_of_the_skys_wrath_portable call_portable_storm rito ritual circulo|Rito de Witchery 'rite_of_the_skys_wrath_portable' (small Glifo Ritual): sacrificios = Iron Sword + Ceniza de Madera + Piedra Armonizada (cargada) -> call_portable_storm.
+BASE_RITE|rite_of_total_eclipse|rite_of_total_eclipse eclipse rito ritual circulo|Rito de Witchery 'rite_of_total_eclipse' (small Glifo Ritual, Altar >=3000): sacrificios = Stone Axe + Cal -> eclipse.
+BASE_RITE|rite_of_total_eclipse_portable|rite_of_total_eclipse_portable eclipse rito ritual circulo|Rito de Witchery 'rite_of_total_eclipse_portable' (small Glifo Ritual): sacrificios = Iron Axe + Cal + Piedra Armonizada (cargada) -> eclipse.
+BASE_RITE|rite_of_transposition_creature|rite_of_transposition_creature transpose_creature rito ritual circulo|Rito de Witchery 'rite_of_transposition_creature' (medium Glifo de Otra Parte, Altar >=3000): sacrificios = Piedra del Camino + Rocío de Ender + Iron Axe -> transpose_creature.
+BASE_RITE|rite_of_transposition_ores|rite_of_transposition_ores transpose_ores rito ritual circulo|Rito de Witchery 'rite_of_transposition_ores' (large Glifo de Otra Parte): sacrificios = Ender Pearl + Iron Ingot + Blaze Powder + Vapor de Diamante + Piedra Armonizada (cargada) -> transpose_ores.
+BASE_RITE|rite_of_traveling_to_a_creature_waystone|rite_of_traveling_to_a_creature_waystone travel_waystone rito ritual circulo|Rito de Witchery 'rite_of_traveling_to_a_creature_waystone' (small Glifo de Otra Parte): sacrificios = Piedra del Camino Ensangrentada -> travel_waystone.
+BASE_RITE|rite_of_traveling_to_a_waystone|rite_of_traveling_to_a_waystone travel_waystone rito ritual circulo|Rito de Witchery 'rite_of_traveling_to_a_waystone' (small Glifo de Otra Parte): sacrificios = Piedra del Camino Enlazada -> travel_waystone.
+BASE_RITE|rite_of_witch_summoning|rite_of_witch_summoning summon_witch rito ritual circulo|Rito de Witchery 'rite_of_witch_summoning' (small Glifo Infernal, Altar >=2000): sacrificios = Vapor de Diamante + Aliento del Cornudo + Magma Cream + Arthana + Fermented Spider Eye -> summon_witch.
+BASE_RITE|rite_of_wither_summoning|rite_of_wither_summoning summon_wither rito ritual circulo|Rito de Witchery 'rite_of_wither_summoning' (medium Glifo Infernal, large Glifo Infernal, Altar >=4000): sacrificios = Wither Skeleton Skull + Vapor de Diamante + Ender Pearl -> summon_wither.
+BASE_RITE|rite_of_wither_summoning_without_villager|rite_of_wither_summoning_without_villager summon_wither rito ritual circulo|Rito de Witchery 'rite_of_wither_summoning_without_villager' (medium Glifo Infernal, large Glifo Infernal): sacrificios = Wither Skeleton Skull + Diamond + Ender Pearl + Piedra Armonizada + Piedra Armonizada (cargada) -> summon_wither.
+BASE_CRAFT|rowan_planks|Tablones de madera mágica witchery:witchwood receta crafteo|Receta Witchery base: Tablones de madera mágica (witchery:witchwood) = Tronco de madera mágica.
+BASE_CRAFT|rowanwooddoor|Puerta de Serbal witchery:rowanwooddoor receta crafteo|Receta Witchery base: Puerta de Serbal (witchery:rowanwooddoor) = Tablones de madera mágica.
+BASE_CRAFT|rubyslippers|Pantuflas de Rubí witchery:rubyslippers receta crafteo|Receta Witchery base: Pantuflas de Rubí (witchery:rubyslippers) = Piedra Armonizada + Sangre Demoniaca + Zapatos Agujereados + Hilo Dorado.
+BASE_CRAFT|scarecrow|Espantapájaros witchery:scarecrow receta crafteo|Receta Witchery base: Espantapájaros (witchery:scarecrow) = Jack O Lantern + #rods/wooden + Cordel Atormentado + White Wool.
+BASE_CRAFT|seepingshoes|Zapatos Agujereados witchery:seepingshoes receta crafteo|Receta Witchery base: Zapatos Agujereados (witchery:seepingshoes) = Mano de Brujas + Cuero Impregnado + Milk Bucket + Sopa de Redstone + Hilo Dorado.
+BASE_CRAFT|shelfcompass|Brújula de Estante de Muñecos witchery:shelfcompass receta crafteo|Receta Witchery base: Brújula de Estante de Muñecos (witchery:shelfcompass) = Clock + Diamond + Gold Ingot + Catalizador Invalidante.
+BASE_CRAFT|silver_bolt|Virote de plata witchery:silver_bolt receta crafteo|Receta Witchery base: Virote de plata (witchery:silver_bolt) = Proyectil de Madera + Polvo de plata.
+BASE_CRAFT|silversword|Espada de plata witchery:silversword receta crafteo|Receta Witchery base: Espada de plata (witchery:silversword) = Polvo de plata + Golden Sword.
+BASE_CRAFT|silvervat|Cuba de plata witchery:silvervat receta crafteo|Receta Witchery base: Cuba de plata (witchery:silvervat) = Water Bucket + Furnace + Iron Ingot.
+BASE_CRAFT|sleeping_apple|Manzana witchery:sleeping_apple receta crafteo|Receta Witchery base: Manzana (witchery:sleeping_apple) = Manzana Agusanada + Mutandis + Pestilencia de Infortunio + Brebaje de Sueño.
+BASE_CRAFT|snowpressureplate|Placa de presión de nieve witchery:snowpressureplate receta crafteo|Receta Witchery base: Placa de presión de nieve (witchery:snowpressureplate) = Snow Block.
+BASE_CRAFT|snowslab|Losa de nieve witchery:snowslab receta crafteo|Receta Witchery base: Losa de nieve (witchery:snowslab) = Snow.
+BASE_CRAFT|snowstairs|Escaleras de nieve witchery:snowstairs receta crafteo|Receta Witchery base: Escaleras de nieve (witchery:snowstairs) = Snow Block.
+BASE_CRAFT|soft_clay_jar|Vasija de Arcilla Suave witchery:soft_clay_jar receta crafteo|Receta Witchery base: Vasija de Arcilla Suave (witchery:soft_clay_jar) = Clay Ball.
+BASE_CRAFT|spinningwheel|Rueca witchery:spinningwheel receta crafteo|Receta Witchery base: Rueca (witchery:spinningwheel) = Piedra Armonizada + Item Frame + #planks + #rods/wooden + White Wool.
+BASE_CRAFT|splitting_bolt|Proyectil Escindido witchery:splitting_bolt receta crafteo|Receta Witchery base: Proyectil Escindido (witchery:splitting_bolt) = Proyectil de Madera + Feather + String.
+BASE_CRAFT|stairswoodalder|Escalera de Aliso witchery:stairswoodalder receta crafteo|Receta Witchery base: Escalera de Aliso (witchery:stairswoodalder) = Tablones de madera mágica.
+BASE_CRAFT|stairswoodhawthorn|Escalera de Espino Blanco witchery:stairswoodhawthorn receta crafteo|Receta Witchery base: Escalera de Espino Blanco (witchery:stairswoodhawthorn) = Tablones de madera mágica.
+BASE_CRAFT|stairswoodrowan|Escalera de Serbal witchery:stairswoodrowan receta crafteo|Receta Witchery base: Escalera de Serbal (witchery:stairswoodrowan) = Tablones de madera mágica.
+BASE_CRAFT|stake|Estaca de madera witchery:stake receta crafteo|Receta Witchery base: Estaca de madera (witchery:stake) = #crops/garlic + Stick.
+BASE_CRAFT|stake_bolt|Proyectil de Madera witchery:stake_bolt receta crafteo|Receta Witchery base: Proyectil de Madera (witchery:stake_bolt) = Feather + String + #rods/wooden.
+BASE_CRAFT|statue_of_worship|Estatua del Santo Patrón de los Duendes witchery:statueofworship receta crafteo|Receta Witchery base: Estatua del Santo Patrón de los Duendes (witchery:statueofworship) = Stone + Lingote de Koboldite.
+BASE_CRAFT|stewraw|Estofado de carne sin cocinar witchery:stewraw receta crafteo|Receta Witchery base: Estofado de carne sin cocinar (witchery:stewraw) = #crops/garlic + Beef o Chicken o Porkchop + Potato + Carrot + Bowl + Brown Mushroom.
+BASE_CRAFT|taglock_kit|Kit de Vinculación witchery:taglockkit receta crafteo|Receta Witchery base: Kit de Vinculación (witchery:taglockkit) = Glass Bottle + Aguja de Hueso.
+BASE_CRAFT|thrown_web|Telaraña Densa witchery:thrown_web receta crafteo|Receta Witchery base: Telaraña Densa (witchery:thrown_web) = String + Cobweb.
+BASE_CRAFT|tool_protection_poppet|Muñeco de Protección de Herramientas witchery:tool_protection_poppet receta crafteo|Receta Witchery base: Muñeco de Protección de Herramientas (witchery:tool_protection_poppet) = Muñeco + Pestilencia de Infortunio + Gota de Suerte.
+BASE_CRAFT|treefyd_seeds|Semilla de Arbólido witchery:treefyd_seeds receta crafteo|Receta Witchery base: Semilla de Arbólido (witchery:treefyd_seeds) = Pestilencia de Infortunio + Lágrima de la Deidad + Musgo de Rescoldo + Raíz de Mandrágora + Mutandis Extremis + Alcachofa de Agua.
+BASE_CRAFT|trent|Efigie de Madera witchery:trent receta crafteo|Receta Witchery base: Efigie de Madera (witchery:trent) = Oak Log + Jack O Lantern + Tronco de madera mágica + Cordel Atormentado.
+BASE_CRAFT|vampirebook|Observaciones de un Inmortal witchery:vampirebook receta crafteo|Receta Witchery base: Observaciones de un Inmortal (witchery:vampirebook) = Book + Ajo + Nether Star + Nether Wart.
+BASE_CRAFT|vampireboots|Botas Oxford de vampiro witchery:vampireboots receta crafteo|Receta Witchery base: Botas Oxford de vampiro (witchery:vampireboots) = Tela oscura.
+BASE_CRAFT|vampirechaincoat|Abrigo de malla de vampiro witchery:vampirechaincoat receta crafteo|Receta Witchery base: Abrigo de malla de vampiro (witchery:vampirechaincoat) = Frac de vampiro + Iron Ingot.
+BASE_CRAFT|vampirechaincoat_female|Abrigo de malla entallado de vampiro witchery:vampirechaincoat_female receta crafteo|Receta Witchery base: Abrigo de malla entallado de vampiro (witchery:vampirechaincoat_female) = Chaqueta entallada de vampiro + Iron Ingot.
+BASE_CRAFT|vampirecoat|Frac de vampiro witchery:vampirecoat receta crafteo|Receta Witchery base: Frac de vampiro (witchery:vampirecoat) = Tela oscura.
+BASE_CRAFT|vampirecoat_female|Chaqueta entallada de vampiro witchery:vampirecoat_female receta crafteo|Receta Witchery base: Chaqueta entallada de vampiro (witchery:vampirecoat_female) = Tela oscura + Leather.
+BASE_CRAFT|vampirehat|Sombrero de copa de vampiro witchery:vampirehat receta crafteo|Receta Witchery base: Sombrero de copa de vampiro (witchery:vampirehat) = Tela oscura.
+BASE_CRAFT|vampirehelmet|Casco de vampiro witchery:vampirehelmet receta crafteo|Receta Witchery base: Casco de vampiro (witchery:vampirehelmet) = Sombrero de copa de vampiro + Iron Ingot.
+BASE_CRAFT|vampirelegs|Pantalones de vampiro witchery:vampirelegs receta crafteo|Receta Witchery base: Pantalones de vampiro (witchery:vampirelegs) = Tela oscura.
+BASE_CRAFT|vampirelegs_kilt|Pantalones con falda de vampiro witchery:vampirelegs_kilt receta crafteo|Receta Witchery base: Pantalones con falda de vampiro (witchery:vampirelegs_kilt) = Tela oscura.
+BASE_CRAFT|vampiric_poppet|Muñeco Vampírico witchery:vampiric_poppet receta crafteo|Receta Witchery base: Muñeco Vampírico (witchery:vampiric_poppet) = Muñeco + Vapor de Diamante + Lana de Murciélago + Aliento del Cornudo.
+BASE_CRAFT|voodoo_poppet|Muñeco de Vudú witchery:voodoo_poppet receta crafteo|Receta Witchery base: Muñeco de Vudú (witchery:voodoo_poppet) = Flor de Belladona + Fermented Spider Eye + Aliento del Cornudo + Raíz de Mandrágora + Muñeco.
+BASE_CRAFT|voodoo_protection_poppet|Muñeco de Protección del Vudú witchery:voodoo_protection_poppet receta crafteo|Receta Witchery base: Muñeco de Protección del Vudú (witchery:voodoo_protection_poppet) = Flor de Belladona + Dandelion + Poppy + Raíz de Mandrágora + Muñeco + Red Mushroom + Brown Mushroom.
+BASE_CRAFT|water_protection_poppet|Muñeco de Protección del Agua witchery:water_protection_poppet receta crafteo|Receta Witchery base: Muñeco de Protección del Agua (witchery:water_protection_poppet) = Muñeco + Alcachofa de Agua + Ink Sac.
+BASE_CRAFT|waystone|Piedra del Camino witchery:waystone receta crafteo|Receta Witchery base: Piedra del Camino (witchery:waystone) = Flint + Aguja de Hueso.
+BASE_CRAFT|wicker_bundle|Fardo de Mimbre witchery:wickerbundle receta crafteo|Receta Witchery base: Fardo de Mimbre (witchery:wickerbundle) = #saplings o Brote de árbol mágico.
+BASE_CRAFT|witchesovenidle|Horno de Brujas witchery:witchesovenidle receta crafteo|Receta Witchery base: Horno de Brujas (witchery:witchesovenidle) = Iron Bars + Iron Ingot.
+BASE_CRAFT|witchhat|Sombrero de Brujas witchery:witchhat receta crafteo|Receta Witchery base: Sombrero de Brujas (witchery:witchhat) = Glowstone Dust + Cuero Impregnado + Hilo Dorado.
+BASE_CRAFT|witchrobe|Vestido de Bruja witchery:witchrobe receta crafteo|Receta Witchery base: Vestido de Bruja (witchery:witchrobe) = Corazón de Creeper + Cuero Impregnado + Hilo Dorado.
+BASE_CRAFT|witchsladder|Escalera de la Bruja witchery:witchsladder receta crafteo|Receta Witchery base: Escalera de la Bruja (witchery:witchsladder) = Feather + String + Hilo de Ensueño.
+BASE_CRAFT|wolf_altar|Altar del Lobo witchery:wolfaltar receta crafteo|Receta Witchery base: Altar del Lobo (witchery:wolfaltar) = #wolf_heads + Stone + Acónito.
+BASE_CRAFT|wolf_trap|Trampa para lobos witchery:wolftrap receta crafteo|Receta Witchery base: Trampa para lobos (witchery:wolftrap) = Polvo de plata + Catalizador Invalidante + Acónito + Trampa para osos.
+BASE_CRAFT|wormy_apple|Manzana Agusanada witchery:wormy_apple receta crafteo|Receta Witchery base: Manzana Agusanada (witchery:wormy_apple) = Apple + Rotten Flesh + Sugar.
+BASE_EFFECT|depths|Profundidades|Efecto de Witchery base: Profundidades.

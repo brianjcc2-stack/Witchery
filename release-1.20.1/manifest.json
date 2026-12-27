@@ -1,10 +1,10 @@
 {
     "mod_id": "witchery_expansion",
     "minecraft_version": "1.20.1",
-    "forge_version": "47.3.0",
-    "version": "0.1.25-alpha",
-    "sha256": "732f06e36c4460c9ef4e937a2b1ecf3ef1695295fb9b37e2e6a21a83066cc5f5",
-    "timestamp": 1798329057340,
+    "forge_version": "47.4.10",
+    "version": "0.1.27-alpha",
+    "sha256": "70feebf1416f85cfecd8b6aa61bd218833f46926c4fc1e49059dba32bb357b85",
+    "timestamp": 1798384188015,
     "jar_file": "witchery_expansion-1.20.1-latest.jar",
-    "notes": "feat(1.20.1): make native Witchery chalks infinite when drawing circles"
+    "notes": "Deploy directo a Mac mini"
 }

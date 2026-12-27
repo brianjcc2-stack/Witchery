@@ -45,15 +45,15 @@ public class OwlOrderScrollItem extends Item {
             List<ItemStack> items = new ArrayList<>();
             switch (this) {
                 case BIOME_FLORA -> {
-                    items.add(WitcheryCompat.createResolvedStack(4, Items.VINE, "witchery:spanish_moss"));
-                    items.add(WitcheryCompat.createResolvedStack(4, Items.VINE, "witchery:ember_moss"));
-                    items.add(WitcheryCompat.createResolvedStack(4, Items.BLUE_ORCHID, "witchery:belladonna_seeds", "witchery:belladonna_flower"));
-                    items.add(WitcheryCompat.createResolvedStack(3, Items.LILY_PAD, "witchery:water_artichoke_seeds", "witchery:artichoke"));
+                    items.add(WitcheryCompat.createResolvedStack(4, Items.VINE, "witchery:spanishmoss"));
+                    items.add(WitcheryCompat.createResolvedStack(4, Items.VINE, "witchery:embermoss"));
+                    items.add(WitcheryCompat.createResolvedStack(4, Items.BLUE_ORCHID, "witchery:seedsbelladonna", "witchery:belladonna_flower"));
+                    items.add(WitcheryCompat.createResolvedStack(3, Items.LILY_PAD, "witchery:seedsartichoke", "witchery:artichoke"));
                 }
                 case MACBETH_REAGENTS -> {
                     items.add(WitcheryCompat.createResolvedStack(4, Items.RABBIT_FOOT, "witchery:toe_of_frog"));
-                    items.add(WitcheryCompat.createResolvedStack(4, Items.PHANTOM_MEMBRANE, "witchery:wool_of_bat"));
-                    items.add(WitcheryCompat.createResolvedStack(4, Items.BONE, "witchery:tongue_of_dog"));
+                    items.add(WitcheryCompat.createResolvedStack(4, Items.PHANTOM_MEMBRANE, "witchery:bat_wool"));
+                    items.add(WitcheryCompat.createResolvedStack(4, Items.BONE, "witchery:dog_tongue"));
                     items.add(WitcheryCompat.createResolvedStack(2, Items.GUNPOWDER, "witchery:creeper_heart"));
                 }
                 case APOTHECARY_GLASS -> {

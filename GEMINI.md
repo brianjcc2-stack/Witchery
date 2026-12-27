@@ -1,8 +1,12 @@
 ---
-description: Reglas de diseño y arquitectura para Witchery Expansion (1.7.10 y addon Forge 1.20.1)
+description: Reglas de diseño y arquitectura para Witchery Expansion 1.20.1 (proyecto definitivo)
 ---
 
-# Principios de Diseño — Witchery Expansion
+# Principios de Diseño — Witchery Expansion (1.20.1 Definitivo)
+
+## Proyecto Activo y Proyectos Retirados
+- **Proyecto definitivo activo:** `witchery-expansion-1.20.1/` (addon Forge 1.20.1 sobre `AuramMods/Witchery v1.0.7`, desplegado en el servidor privado del Mac mini).
+- **Retirados / no usar:** `src/` (**Witchery 1.7.10** legacy, solo referencia de lectura histórica) y `arcane-witchery-1.20.1/` (prototipo standalone descartado — no desarrollar ni enlazar nuevo contenido allí).
 
 ## Identidad de Brujería (no duplicar sistemas nativos)
 - **No crear sistemas genéricos paralelos** (como una "Forja de Hechizos" o varita de maná independiente) que dupliquen mecánicas existentes de Witchery.
@@ -14,7 +18,7 @@ description: Reglas de diseño y arquitectura para Witchery Expansion (1.7.10 y 
   3. Entrada en el Códice del Grimorio (`CodexRegistry`) con su descripción e ingrediente.
   4. Localización sincronizada en `es_es.json` (y variantes `es_*`) y `en_us.json`.
   5. Sin duplicar ni crear efectos casi idénticos: consolidar efectos similares en uno general y claro.
-- **Prioridad al mod base Witchery:** Tanto en diseño, progresión y recetas como en la base de conocimiento de Baba Yaga (`BabaYagaKnowledgeBase`), **priorizar siempre primero el mod base Witchery** (altar, horno de humos, destilería, caldero, tizas, poppets, rituales, brebajes y jefes clásicos) por encima de los sistemas del addon. No decompilar ni redistribuir código cerrado de DoomCatMods.
+- **Prioridad al mod base Witchery:** Tanto en diseño, progresión y recetas como en la base de conocimiento de Baba Yaga (`BabaYagaKnowledgeBase`), **priorizar siempre primero el mod base Witchery** (altar, horno de humos, destilería, caldero, tizas, poppets, rituales, brebajes y jefes clásicos) por encima de los sistemas del addon. No copiar ni redistribuir código ni assets *All Rights Reserved* de `AuramMods/Witchery`.
 
 ## Lore, Folclore y Referencias Culturales (esencia Witchery)
 - Dar fuerte presencia a conexiones, nombres, mecánicas e ítems inspirados en la magia clásica del cine, la literatura y el ocultismo histórico, reinterpretados con la estética táctil y ritualista de Witchery:
@@ -33,11 +37,14 @@ description: Reglas de diseño y arquitectura para Witchery Expansion (1.7.10 y 
   - **Cine y series clásicas de brujería:** priorizar siempre rituales con preparación, ingredientes con significado simbólico, reglas estrictas y consecuencias/costes reales frente a magia genérica "de botón".
 
 ## Arquitectura del Port 1.20.1 (`witchery-expansion-1.20.1/`)
-- El mod 1.20.1 es un **addon que depende obligatoriamente (`mandatory=true`) de `witchery`** (**Witchery Unofficial Fork** de DoomCatMods, colocado en `libs/`). **No debe diseñarse como mod standalone** ni duplicar ítems, bloques, recetas o sistemas que ya existan en `witchery:*`: todo debe extender y mejorar el mod base (usando sus ingredientes, herramientas, caldero, tizas, altares y rituales cuando existan en `witchery:*`).
-- **Límite técnico con JAR cerrado:** Mientras no exista una API pública de DoomCatMods y se mantenga la regla de no decompilar su código fuente, la integración obligatoria se realiza mediante `mandatory=true` en `mods.toml`, referencias por `ResourceLocation` en `WitcheryCompat`, recetas JSON con `witchery:*` y eventos de Forge — nunca simulando sistemas paralelos con fallback standalone.
-- No decompilar, copiar ni redistribuir código fuente cerrado de DoomCatMods; extender mediante APIs, eventos, Capabilities/`SavedData` y hooks suaves (`WitcheryCompat`).
-- **Funcionar como un solo mod (`WitcheryCompat`):** Toda herramienta, caldero, tiza, ritual, brebaje o varita del addon debe aceptar también su equivalente nativo de `witchery:*` mediante helpers en `WitcheryCompat` (`isWitchHand`, `isMysticBranch`, `isBoline`, `isTaglockKit`, `isVoodooPoppet`, `isWitchCauldron`, `isWitchChalkOrCandle`) y aceptar hierbas/humos nativos de Witchery como catalizadores equivalentes.
-- Mantener la localización sincronizada en `es_es.json` y `en_us.json` (y en 1.7.10, `es_ES.lang` y `en_US.lang`).
+- El mod 1.20.1 es un **addon que depende obligatoriamente (`mandatory=true`) de `witchery`** (**AuramMods/Witchery** `v1.0.7`, colocado en `libs/` como `witchery-1.0.7.jar`, sin dependencia de Architectury). **No debe diseñarse como mod standalone** ni duplicar ítems, bloques, recetas o sistemas que ya existan en `witchery:*`: todo debe extender y mejorar el mod base (usando sus ingredientes, herramientas, caldero, tizas, altares y rituales nativos).
+- **Integración limpia respetando licencia:** `AuramMods/Witchery` declara `All Rights Reserved` (con código público en GitHub); la integración se hace siempre como addon separado (`mandatory=true` en `mods.toml`, `implementation fg.deobf(...)` desde `libs/`), llamando a sus APIs públicas (`InfusionEnergy`, `TaglockItem`, `LeonardsUrnItem`), IDs exactos estilo 1.7.10 (`witchhand`, `mysticbranch`, `taglockkit`, `spectralstone`, `embermoss`, `spanishmoss`, `bat_wool`, `dog_tongue`, `seedsbelladonna`, `seedsartichoke`, `brew_of_grotesque`, `witchwood`, `witchwoodslab`, `spinningwheel`, `crystalball`, `enchanted_broom`), recetas JSON con `witchery:*`, eventos de Forge y **hooks mínimos en tiempo de ejecución vía SpongePowered Mixin** (`BrewMixture`, `GuideBookPages`, `LeonardsUrnMenu`) únicamente para interoperabilidad total en el servidor privado — nunca copiando, modificando el JAR ni redistribuyendo código/assets de `witchery-1.0.7.jar`.
+- **Experiencia de un solo mod (`WitcheryCompat` + Mixins):** Toda herramienta, caldero, brebaje, libro nativo (`cauldronbook`, `book_circle_magic`, `book_symbology`, `book_herbology`), tiza, ritual, Urna de Léonard o varita del addon debe funcionar de forma unificada con su equivalente nativo de `witchery:*` mediante helpers en `WitcheryCompat` (`isWitchHand`, `isMysticBranch`, `isBoline`, `isTaglockKit`, `isVoodooPoppet`, `isWitchCauldron`, `isWitchChalkOrCandle`, `grantBothInfusions`, `syncInfusionFromBaseIfNeeded`, `readNativeTaglock*`, `getWitchWoodType`) y los Mixins de registro en tiempo de ejecución (`NativeBrewBridge`, `GuideBookPagesMixin`, `LeonardsUrnMenuSlotMixin`).
+- **Hoja de ruta de unificación definitiva:**
+  1. Todos los `ModEffects` únicos (72 total, sin duplicados contra `witchery-1.0.7.jar`) se inyectan en `BrewMixture.INGREDIENTS` (caldero nativo, modificadores nativos, `witchery:cauldronbook` y las 4 runas de `witchery:leonardsurn`).
+  2. Todos los rituales (`RiteRegistry`), hechizos de trazo (`SymbologyRegistry`) y guías de santuario/naturaleza se proyectan en los libros nativos (`book_circle_magic`, `book_symbology`, `book_herbology`) con diagramas de círculo nativos.
+  3. Despliegue determinista en el Mac mini vía `./deploy-macmini.sh` (`save-all` → verificación SHA-256 → reemplazo directo en `mods/` → `stop` para reinicio limpio con `launchd` → verificación de `latest.log`).
+- Mantener la localización sincronizada en `es_es.json` (y variantes `es_*`) y `en_us.json`.
 
 ## Despliegue en el Servidor Remoto (Mac mini)
 - El servidor activo de **Witchery Expansion 1.20.1** ya corre en el **Mac mini** (`imac@100.78.62.79`, ruta `/Users/imac/servicios/witchery-server-1.20.1`).

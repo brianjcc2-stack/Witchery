@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "WAW",
+    " H "
+  ],
+  "key": {
+    "S": { "item": "minecraft:string" },
+    "W": { "item": "witchery:witchwood" },
+    "A": { "item": "witchery:attuned_stone" },
+    "H": { "item": "minecraft:honeycomb" }
+  },
+  "result": {
+    "item": "witchery_expansion:pocket_talisman"
+  }
+}

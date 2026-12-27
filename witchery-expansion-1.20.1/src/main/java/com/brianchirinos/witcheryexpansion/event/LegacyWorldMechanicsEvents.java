@@ -5,7 +5,6 @@ import com.brianchirinos.witcheryexpansion.capability.MagicDataProvider;
 import com.brianchirinos.witcheryexpansion.entity.ModEntities;
 import com.brianchirinos.witcheryexpansion.entity.WhiteAurorEntity;
 import com.brianchirinos.witcheryexpansion.integration.WitcheryCompat;
-import com.brianchirinos.witcheryexpansion.item.EnchantedBroomItem;
 import com.brianchirinos.witcheryexpansion.item.MirrorArmorItem;
 import com.brianchirinos.witcheryexpansion.item.ModItems;
 import com.brianchirinos.witcheryexpansion.world.LegacyWorldSavedData;
@@ -82,7 +81,10 @@ public final class LegacyWorldMechanicsEvents {
         BlockState state = event.getState();
         String dim = sl.dimension().location().toString();
         LegacyWorldSavedData data = LegacyWorldSavedData.get(sl);
-        if (WitcheryCompat.isCrystalBall(state)) data.removeCrystalLink(dim, event.getPos());
+        if (WitcheryCompat.isCrystalBall(state)) {
+            data.removeCrystalLink(dim, event.getPos());
+            data.removeLeyNode(dim, event.getPos());
+        }
         if (WitcheryCompat.isBrazier(state)) data.removeWardedBrazier(dim, event.getPos());
         if (WitcheryCompat.isFetish(state)) data.removeCurseFetish(dim, event.getPos());
     }
@@ -99,10 +101,13 @@ public final class LegacyWorldMechanicsEvents {
         String dim = sl.dimension().location().toString();
         LegacyWorldSavedData data = LegacyWorldSavedData.get(sl);
 
-        // 1. Crystal Ball Altar Nexus (36m search + nature siphon count)
+        // 1. Crystal Ball Altar Nexus (36m search + nature siphon count + Biome Ley Node attunement)
         if (WitcheryCompat.isCrystalBall(state)) {
             BlockPos altarPos = findNearestAltar(sl, pos, 36);
             int nature = countNaturePower(sl, pos, 10);
+            var biomeAff = com.brianchirinos.witcheryexpansion.world.LeyShrineFeature.resolveBiomeAffinity(sl.getBiome(pos));
+            boolean shrineBoosted = hasNearbyLeyShrine(sl, pos, 12);
+            data.setLeyNode(dim, pos, biomeAff.getId(), shrineBoosted);
             if (altarPos != null) {
                 data.setCrystalLink(dim, pos, altarPos, nature);
                 double dist = Math.sqrt(pos.distSqr(altarPos));
@@ -112,12 +117,19 @@ public final class LegacyWorldMechanicsEvents {
                         + " §7(" + (int) dist + "m)"));
                 sp.sendSystemMessage(Component.literal("§2✿ Sifón de Naturaleza: §f+" + nature
                         + " §7poder retransmitido a brujas cercanas."));
+                sp.sendSystemMessage(Component.translatable("message.witchery_expansion.ley_node.linked",
+                                Component.translatable(biomeAff.getTranslationKey()).getString(),
+                                shrineBoosted ? "★ Arboleda Sagrada (+recarga)" : "Nodo de bioma")
+                        .withStyle(ChatFormatting.AQUA));
                 sl.sendParticles(ParticleTypes.ENCHANT, pos.getX() + 0.5, pos.getY() + 0.7, pos.getZ() + 0.5,
                         20, 0.4, 0.4, 0.4, 0.06);
                 sl.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.0f, 1.2f);
             } else {
-                sp.sendSystemMessage(Component.literal("§c✖ No se detectó ningún Altar en un radio de 36 bloques."));
-                sl.playSound(null, pos, SoundEvents.NOTE_BLOCK_SNARE.value(), SoundSource.BLOCKS, 0.8f, 0.6f);
+                sp.sendSystemMessage(Component.translatable("message.witchery_expansion.ley_node.solo",
+                                Component.translatable(biomeAff.getTranslationKey()).getString())
+                        .withStyle(ChatFormatting.AQUA));
+                sp.sendSystemMessage(Component.literal("§eℹ No se detectó ningún Altar en 36m (solo recarga de Nodo de Línea Ley)."));
+                sl.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.8f, 0.9f);
             }
             event.setCanceled(true);
             return;
@@ -151,7 +163,7 @@ public final class LegacyWorldMechanicsEvents {
         if (!(event.getEntity() instanceof ServerPlayer sp)) return;
         ItemStack stack = event.getItemStack();
 
-        // 1. Enchanted Broom owner lock (native witchery:broom_enchanted)
+        // 1. Enchanted Broom owner lock (native witchery:enchanted_broom)
         if (WitcheryCompat.isEnchantedBroom(stack)) {
             var tag = stack.getOrCreateTag();
             if (!tag.hasUUID("BroomOwnerUUID")) {
@@ -298,6 +310,53 @@ public final class LegacyWorldMechanicsEvents {
                 .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
     }
 
+    @SubscribeEvent
+    public static void onHobgoblinBarrierHurt(net.minecraftforge.event.entity.living.LivingHurtEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer sp) || sp.level().isClientSide) return;
+        ServerLevel sl = sp.serverLevel();
+        long now = sl.getGameTime();
+        if (now - sp.getPersistentData().getLong("WITCHobgoblinBarrierTime") < 160L) return;
+
+        var data = LegacyWorldSavedData.get(sl);
+        var nearby = sl.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
+                new AABB(sp.blockPosition()).inflate(20.0),
+                e -> WitcheryCompat.isGoblinEntity(e) && e.isAlive());
+        for (var goblin : nearby) {
+            var gs = data.getGoblinState(goblin.getUUID());
+            if (gs != null && sp.getUUID().equals(gs.ownerUuid())) {
+                sp.getPersistentData().putLong("WITCHobgoblinBarrierTime", now);
+                event.setAmount(Math.max(0.0f, event.getAmount() * 0.15f));
+                sl.sendParticles(ParticleTypes.ENCHANT, sp.getX(), sp.getY() + 1.0, sp.getZ(), 20, 0.5, 0.6, 0.5, 0.15);
+                sl.playSound(null, sp.blockPosition(), SoundEvents.SHIELD_BLOCK, SoundSource.PLAYERS, 0.9f, 1.3f);
+                sp.displayClientMessage(Component.literal("🛡 ¡Tu Hobgoblin sucesor absorbe el 85% del golpe!")
+                        .withStyle(ChatFormatting.GOLD), true);
+                return;
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onStatueWorshipSiphon(TickEvent.PlayerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || event.player.level().isClientSide) return;
+        if (!(event.player instanceof ServerPlayer sp) || sp.tickCount % 40 != 0) return;
+        ServerLevel sl = sp.serverLevel();
+        var data = LegacyWorldSavedData.get(sl);
+        int worshippers = 0;
+        for (var gs : data.allGoblinStates()) {
+            if (sp.getUUID().equals(gs.ownerUuid())) {
+                worshippers++;
+            }
+        }
+        if (worshippers <= 0) return;
+        int gain = Math.min(200, 40 * worshippers);
+        MagicDataProvider.get(sp).ifPresent(d -> {
+            if (d.getInfusionEnergy() < d.getMaxInfusionEnergy()) {
+                d.addInfusionEnergy(gain);
+                WitcheryCompat.pushAddonEnergyToBase(sp, d);
+            }
+        });
+    }
+
     private static BlockPos findNearestAltar(ServerLevel sl, BlockPos center, int radius) {
         BlockPos best = null;
         double bestDist = Double.MAX_VALUE;
@@ -316,6 +375,21 @@ public final class LegacyWorldMechanicsEvents {
             }
         }
         return best;
+    }
+
+    private static boolean hasNearbyLeyShrine(ServerLevel sl, BlockPos center, int radius) {
+        for (int dx = -radius; dx <= radius; dx += 1) {
+            for (int dz = -radius; dz <= radius; dz += 1) {
+                for (int dy = -3; dy <= 3; dy++) {
+                    BlockPos bp = center.offset(dx, dy, dz);
+                    if (sl.getBlockState(bp).is(Blocks.AMETHYST_BLOCK)
+                            && sl.getBlockState(bp.above()).is(Blocks.AMETHYST_CLUSTER)) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 
     private static int countNaturePower(ServerLevel sl, BlockPos center, int radius) {

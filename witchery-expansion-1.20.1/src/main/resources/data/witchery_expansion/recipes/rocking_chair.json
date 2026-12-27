@@ -6,28 +6,12 @@
     "S S"
   ],
   "key": {
-    "P": [
-      {
-        "item": "witchery:rowan_planks"
-      },
-      {
-        "item": "witchery:alder_planks"
-      },
-      {
-        "item": "witchery:hawthorn_planks"
-      }
-    ],
-    "S": [
-      {
-        "item": "witchery:rowan_slab"
-      },
-      {
-        "item": "witchery:alder_slab"
-      },
-      {
-        "item": "witchery:hawthorn_slab"
-      }
-    ]
+    "P": {
+      "item": "witchery:witchwood"
+    },
+    "S": {
+      "item": "witchery:witchwoodslab"
+    }
   },
   "result": {
     "item": "witchery_expansion:rocking_chair"

@@ -3,7 +3,7 @@ package com.brianchirinos.witcheryexpansion.coven;
 import java.util.*;
 
 /**
- * Hand-crafted catalog of Coven Tasks ported from 1.7.10 with dual Witchery Unofficial Fork
+ * Hand-crafted catalog of Coven Tasks ported from 1.7.10 with dual AuramMods/Witchery
  * + Witchery Expansion / vanilla item resolution.
  */
 public final class CovenTaskManager {
@@ -49,7 +49,7 @@ public final class CovenTaskManager {
         register(new CovenTask("brew_fermented", CovenTask.TaskCategory.BREWING,
                 "Base de Maleficio Destilada",
                 "Prepara 6 Ojos de Araña Fermentados para pócimas de maldición.",
-                List.of("witchery:brew_grotesque", "minecraft:fermented_spider_eye"), 6, 30, "Voz de las Sombras"));
+                List.of("witchery:brew_of_grotesque", "minecraft:fermented_spider_eye"), 6, 30, "Voz de las Sombras"));
         register(new CovenTask("brew_floo_powder", CovenTask.TaskCategory.BREWING,
                 "Ceniza Esmeralda de Viaje",
                 "Elabora 8 porciones de Polvos Flu para la red de chimeneas.",
@@ -116,6 +116,44 @@ public final class CovenTaskManager {
                 "Dulzura de Colmena",
                 "Consigue 4 Frascos de Miel pura para ofrendas a los espíritus del bosque.",
                 List.of("minecraft:honey_bottle"), 4, 25, "Comunión Silvestre"));
+
+        // 6. CLASSIC BASE WITCHERY PROGRESSION & FARMER'S DELIGHT FEASTS (Prioritizing AuramMods/Witchery!)
+        register(new CovenTask("base_whiff_of_magic", CovenTask.TaskCategory.BREWING,
+                "Primeros Humos del Horno",
+                "Destila 4 Vahos de Magia (Whiff of Magic) de retoños de Serbal en el Horno de Bruja.",
+                List.of("witchery:whiff_of_magic", "witchery:whiffofmagic", "minecraft:glass_bottle"), 4, 40, "Aliento de Serbal"));
+        register(new CovenTask("base_breath_of_goddess", CovenTask.TaskCategory.BREWING,
+                "Aliento de la Diosa",
+                "Destila 3 Alientos de la Diosa (Breath of the Goddess) de Abedul o Aliso.",
+                List.of("witchery:breath_of_the_goddess", "witchery:breathofthegoddess", "minecraft:birch_sapling"), 3, 45, "Soplo Divino"));
+        register(new CovenTask("base_exhale_horned", CovenTask.TaskCategory.BREWING,
+                "Exhalación del Cornudo",
+                "Destila 3 Exhalaciones del Cornudo (Exhale of the Horned One) de Roble o Espino.",
+                List.of("witchery:exhale_of_the_horned_one", "witchery:exhaleofthehornedone", "minecraft:oak_sapling"), 3, 45, "Vigor de Cernunnos"));
+        register(new CovenTask("base_mutandis", CovenTask.TaskCategory.HARVEST,
+                "El Catalizador Mutandis",
+                "Elabora 8 porciones de Mutandis en el Caldero para mutar flora mágica de Witchery.",
+                List.of("witchery:mutandis", "minecraft:bone_meal"), 8, 45, "Mutación Silvestre"));
+        register(new CovenTask("base_wood_ash", CovenTask.TaskCategory.HARVEST,
+                "Ceniza de Leña Bruja",
+                "Reúne 12 montones de Ceniza de Madera (Wood Ash) del Horno de Humos.",
+                List.of("witchery:wood_ash", "witchery:woodash", "minecraft:charcoal"), 12, 30, " rescoldo Sagrado"));
+        register(new CovenTask("base_artichoke", CovenTask.TaskCategory.HARVEST,
+                "Alcachofas de Agua",
+                "Cultiva 6 Alcachofas de Agua (Water Artichoke Globe) sobre estanques tranquilos.",
+                List.of("witchery:water_artichoke", "witchery:artichoke", "minecraft:lily_pad"), 6, 35, "Rocío Lacustre"));
+        register(new CovenTask("base_macbeth_trio", CovenTask.TaskCategory.HUNTING,
+                "Tributo de Macbeth",
+                "Reúne 4 Lanas de Murciélago (Wool of Bat) o Lenguas de Perro para el Caldero.",
+                List.of("witchery:bat_wool", "witchery:wool_of_bat", "witchery:dog_tongue", "minecraft:rabbit_foot"), 4, 40, "Caldero de las Tres Hermanas"));
+        register(new CovenTask("base_gypsum_chalk", CovenTask.TaskCategory.RITUAL,
+                "Yeso para Tizas",
+                "Reúne 6 porciones de Yeso (Gypsum) o Arcilla para consagrar tizas rituales.",
+                List.of("witchery:gypsum", "minecraft:clay_ball"), 6, 35, "Geometría Blanca"));
+        register(new CovenTask("village_sabbat_feast", CovenTask.TaskCategory.VILLAGE,
+                "Banquete del Sabbat",
+                "Prepara 4 Estofados reconfortantes (Farmer's Delight o Estofado de Champiñones) para el Aquelarre.",
+                List.of("farmersdelight:beef_stew", "farmersdelight:vegetable_soup", "minecraft:mushroom_stew"), 4, 35, "Mesa del Sabbat"));
     }
 
     private CovenTaskManager() {

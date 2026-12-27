@@ -6,17 +6,9 @@
     "GGG"
   ],
   "key": {
-    "W": [
-      {
-        "item": "witchery:rowan_slab"
-      },
-      {
-        "item": "witchery:alder_slab"
-      },
-      {
-        "item": "witchery:hawthorn_slab"
-      }
-    ],
+    "W": {
+      "item": "witchery:witchwoodslab"
+    },
     "G": {
       "item": "minecraft:glass"
     }

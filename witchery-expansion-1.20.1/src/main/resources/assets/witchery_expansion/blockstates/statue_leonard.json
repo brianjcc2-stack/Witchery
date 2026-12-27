@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "witchery_expansion:block/statue_leonard"
+    },
+    "facing=east": {
+      "model": "witchery_expansion:block/statue_leonard",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "witchery_expansion:block/statue_leonard",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "witchery_expansion:block/statue_leonard",
+      "y": 270
+    }
+  }
+}

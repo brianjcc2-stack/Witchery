@@ -184,9 +184,22 @@ public class CovenTask {
 
     private ItemStack rollCovenCache(ServerPlayer player) {
         int roll = player.getRandom().nextInt(100);
-        if (roll < 25) return new ItemStack(Items.AMETHYST_SHARD, 2 + player.getRandom().nextInt(3));
-        if (roll < 50) return new ItemStack(Items.GHAST_TEAR, 1 + player.getRandom().nextInt(2));
-        if (roll < 75) return new ItemStack(Items.EMERALD, 2 + player.getRandom().nextInt(3));
+        if (roll < 22) {
+            return com.brianchirinos.witcheryexpansion.integration.WitcheryCompat.createResolvedStack(
+                    4, Items.AMETHYST_SHARD, "witchery:mutandis", "witchery:whiff_of_magic");
+        }
+        if (roll < 44) {
+            return com.brianchirinos.witcheryexpansion.integration.WitcheryCompat.createResolvedStack(
+                    2, Items.VINE, "witchery:embermoss", "witchery:spanishmoss");
+        }
+        if (roll < 64) {
+            return com.brianchirinos.witcheryexpansion.integration.WitcheryCompat.createResolvedStack(
+                    2, Items.GHAST_TEAR, "witchery:bat_wool", "witchery:dog_tongue");
+        }
+        if (roll < 82) {
+            return com.brianchirinos.witcheryexpansion.integration.WitcheryCompat.createResolvedStack(
+                    1, Items.EMERALD, "witchery:attuned_stone", "witchery:gypsum");
+        }
         return new ItemStack(Items.EXPERIENCE_BOTTLE, 3 + player.getRandom().nextInt(3));
     }
 }

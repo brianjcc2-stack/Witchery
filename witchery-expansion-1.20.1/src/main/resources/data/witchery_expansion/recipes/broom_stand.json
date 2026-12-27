@@ -2,24 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     " S ",
-    " S ",
     "WWW"
   ],
   "key": {
     "S": {
       "item": "minecraft:stick"
     },
-    "W": [
-      {
-        "item": "witchery:rowan_slab"
-      },
-      {
-        "item": "witchery:alder_slab"
-      },
-      {
-        "item": "witchery:hawthorn_slab"
-      }
-    ]
+    "W": {
+      "item": "witchery:witchwoodslab"
+    }
   },
   "result": {
     "item": "witchery_expansion:broom_stand"

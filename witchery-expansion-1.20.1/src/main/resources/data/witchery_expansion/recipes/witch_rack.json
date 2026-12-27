@@ -2,24 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "S S",
-    "WWW",
-    "S S"
+    "WWW"
   ],
   "key": {
     "S": {
       "item": "minecraft:stick"
     },
-    "W": [
-      {
-        "item": "witchery:rowan_planks"
-      },
-      {
-        "item": "witchery:alder_planks"
-      },
-      {
-        "item": "witchery:hawthorn_planks"
-      }
-    ]
+    "W": {
+      "item": "witchery:witchwood"
+    }
   },
   "result": {
     "item": "witchery_expansion:witch_rack"

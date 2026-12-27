@@ -99,10 +99,10 @@ public final class GuidedHerbologyAndAlchemyEvents {
             return new ItemStack(ModBlocks.MOON_ROSE.get(), 1);
         }
         if (consumeCatalystFromDeskOrJars(level, deskPos, desk, Items.BLAZE_POWDER, Items.MAGMA_CREAM, Items.FIRE_CHARGE)) {
-            return base.is(Items.VINE) ? WitcheryCompat.createResolvedStack(2, Items.VINE, "witchery:ember_moss") : new ItemStack(ModBlocks.SUN_ROSE.get(), 1);
+            return base.is(Items.VINE) ? WitcheryCompat.createResolvedStack(2, Items.VINE, "witchery:embermoss") : new ItemStack(ModBlocks.SUN_ROSE.get(), 1);
         }
         if (consumeCatalystFromDeskOrJars(level, deskPos, desk, Items.LILY_PAD, Items.KELP, Items.SEAGRASS)) {
-            return WitcheryCompat.createResolvedStack(2, Items.VINE, "witchery:spanish_moss");
+            return WitcheryCompat.createResolvedStack(2, Items.VINE, "witchery:spanishmoss");
         }
         if (consumeCatalystFromDeskOrJars(level, deskPos, desk, Items.BONE, Items.ROTTEN_FLESH)) {
             return new ItemStack(ModBlocks.GRAVE_ROSE.get(), 1);
@@ -225,8 +225,8 @@ public final class GuidedHerbologyAndAlchemyEvents {
             }
         }
 
-        // 3. Heated Water Cauldron (vanilla OR native Witchery cauldron!): Balanced 3:1 Sympathetic Transmutation & Custom Brews
-        if (WitcheryCompat.isWitchCauldron(state) && (isCauldronHeated(level, pos) || !state.is(Blocks.WATER_CAULDRON))) {
+        // 3. Heated Cauldron (native Witchery boiling cauldron OR heated vanilla cauldron): Brews, Dispersals & 3:1 Organic Transmutation
+        if (WitcheryCompat.isWitchCauldron(state) && isCauldronHeated(level, pos)) {
             if (!level.isClientSide && level instanceof ServerLevel sl) {
                 if (handleBalancedCauldronInteraction(sl, pos, state, player, held)) {
                     event.setCanceled(true);
@@ -271,6 +271,11 @@ public final class GuidedHerbologyAndAlchemyEvents {
     }
 
     private static boolean isCauldronHeated(Level level, BlockPos pos) {
+        BlockState cauldron = level.getBlockState(pos);
+        if (cauldron.hasProperty(art.arcane.witchery.block.WitchesCauldronBlock.BOILING)
+                && cauldron.getValue(art.arcane.witchery.block.WitchesCauldronBlock.BOILING)) {
+            return true;
+        }
         BlockState below = level.getBlockState(pos.below());
         return below.is(Blocks.FIRE) || below.is(Blocks.SOUL_FIRE)
                 || below.is(Blocks.CAMPFIRE) || below.is(Blocks.SOUL_CAMPFIRE)
@@ -282,13 +287,14 @@ public final class GuidedHerbologyAndAlchemyEvents {
         long key = pos.asLong();
         int sludge = CAULDRON_SLUDGE.getOrDefault(key, 0);
 
-        // Purify saturated Cauldron Sludge with Charcoal / Calcite / Bone Meal
-        if (sludge >= 3 && (held.is(Items.CHARCOAL) || held.is(Items.CALCITE) || held.is(Items.BONE_MEAL))) {
+        // Purify saturated Cauldron Sludge (0/3 needed for Albedo & Rubedo) with Odour of Purity / Charcoal / Calcite / Bone Meal
+        if (sludge > 0 && (held.is(Items.CHARCOAL) || held.is(Items.CALCITE) || held.is(Items.BONE_MEAL)
+                || WitcheryCompat.getItemPath(held).equals("odour_of_purity"))) {
             if (!player.getAbilities().instabuild) held.shrink(1);
             CAULDRON_SLUDGE.put(key, 0);
             sl.playSound(null, pos, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.9f, 1.3f);
             sl.sendParticles(ParticleTypes.SPLASH, pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 20, 0.25, 0.1, 0.25, 0.05);
-            player.displayClientMessage(Component.literal("⚗ El Lodo Alquímico ha sido purificado. El caldero vuelve a estar cristalino.")
+            player.displayClientMessage(Component.literal("⚗ El Lodo Alquímico ha sido purificado (0/3). El caldero vuelve a estar cristalino.")
                     .withStyle(ChatFormatting.AQUA), true);
             return true;
         }
@@ -309,10 +315,84 @@ public final class GuidedHerbologyAndAlchemyEvents {
             return true;
         }
 
+        // Imprint Dispersal OR Duration/Strength Amplifier onto an already-brewed Custom Brew Flask at a heated cauldron
+        if (held.getItem() instanceof com.brianchirinos.witcheryexpansion.item.CustomBrewFlaskItem
+                && !player.getOffhandItem().isEmpty()) {
+            ItemStack offCat = player.getOffhandItem();
+            // Duration amplifier (capped safely — never infinite!): QUARTZ -> x1.5, LAPIS_BLOCK/AMETHYST_BLOCK -> x2.0
+            if (offCat.is(Items.QUARTZ) || offCat.is(Items.LAPIS_BLOCK) || offCat.is(Items.AMETHYST_BLOCK)) {
+                int targetTier = offCat.is(Items.QUARTZ) ? 1 : 2;
+                int curTier = com.brianchirinos.witcheryexpansion.item.CustomBrewFlaskItem.getDurationTier(held);
+                if (curTier >= targetTier) {
+                    player.displayClientMessage(Component.translatable("message.witchery_expansion.brew.duration_max")
+                            .withStyle(ChatFormatting.YELLOW), true);
+                    return true;
+                }
+                if (!state.is(Blocks.WATER_CAULDRON) && !WitcheryCompat.consumeAltarPower(sl, pos, targetTier == 2 ? 350.0f : 200.0f)) {
+                    player.displayClientMessage(Component.literal("⚡ Poder de Altar insuficiente para extender la duración.")
+                            .withStyle(ChatFormatting.RED), true);
+                    return true;
+                }
+                if (!player.getAbilities().instabuild) offCat.shrink(1);
+                held.getOrCreateTag().putInt("DurationTier", targetTier);
+                sl.playSound(null, pos, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.9f, 1.35f);
+                sl.sendParticles(ParticleTypes.END_ROD, pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 16, 0.25, 0.2, 0.25, 0.05);
+                player.displayClientMessage(Component.translatable("message.witchery_expansion.brew.duration_applied",
+                        targetTier == 2 ? "×2.0" : "×1.5").withStyle(ChatFormatting.YELLOW), true);
+                return true;
+            }
+            // Strength amplifier (+1 capped): GLOWSTONE_DUST
+            if (offCat.is(Items.GLOWSTONE_DUST)) {
+                if (com.brianchirinos.witcheryexpansion.item.CustomBrewFlaskItem.getStrengthBonus(held) >= 1) {
+                    player.displayClientMessage(Component.translatable("message.witchery_expansion.brew.strength_max")
+                            .withStyle(ChatFormatting.YELLOW), true);
+                    return true;
+                }
+                if (!state.is(Blocks.WATER_CAULDRON) && !WitcheryCompat.consumeAltarPower(sl, pos, 250.0f)) {
+                    player.displayClientMessage(Component.literal("⚡ Poder de Altar insuficiente para potenciar el brebaje.")
+                            .withStyle(ChatFormatting.RED), true);
+                    return true;
+                }
+                if (!player.getAbilities().instabuild) offCat.shrink(1);
+                held.getOrCreateTag().putInt("StrengthBonus", 1);
+                sl.playSound(null, pos, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.9f, 1.4f);
+                player.displayClientMessage(Component.translatable("message.witchery_expansion.brew.strength_applied")
+                        .withStyle(ChatFormatting.GOLD), true);
+                return true;
+            }
+            String dispId = matchDispersalCatalyst(offCat);
+            if (dispId != null) {
+                if (!state.is(Blocks.WATER_CAULDRON)
+                        && !WitcheryCompat.consumeAltarPower(sl, pos, 150.0f)) {
+                    player.displayClientMessage(Component.literal("⚡ El Caldero necesita un Altar de Witchery cercano con al menos 150 de poder.")
+                            .withStyle(ChatFormatting.RED), true);
+                    return true;
+                }
+                if (!player.getAbilities().instabuild) {
+                    offCat.shrink(1);
+                }
+                held.getOrCreateTag().putString("Dispersal", dispId);
+                sl.playSound(null, pos, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.9f, 1.3f);
+                sl.sendParticles(ParticleTypes.ENCHANT, pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 16, 0.25, 0.2, 0.25, 0.1);
+                player.displayClientMessage(Component.literal("⚗ Dispersal imbuido en el brebaje: " + dispId.toUpperCase())
+                        .withStyle(ChatFormatting.AQUA), true);
+                return true;
+            }
+        }
+
         // Custom Cauldron Brews: Glass Bottle (main hand) + Symbolic Catalyst (offhand) -> CustomBrewFlaskItem
         if (held.is(Items.GLASS_BOTTLE) && !player.getOffhandItem().isEmpty()) {
             String brewEffectId = matchCauldronBrewCatalyst(player.getOffhandItem());
             if (brewEffectId != null) {
+                boolean isAction = brewEffectId.startsWith("action:");
+                float altarCost = isAction ? 450.0f : 250.0f;
+                if (!state.is(Blocks.WATER_CAULDRON)
+                        && !WitcheryCompat.consumeAltarPower(sl, pos, altarCost)) {
+                    player.displayClientMessage(Component.literal("⚡ Se requiere un Altar de Witchery en rango con al menos "
+                                    + Math.round(altarCost) + " de poder para destilar este brebaje.")
+                            .withStyle(ChatFormatting.RED), true);
+                    return true;
+                }
                 if (!player.getAbilities().instabuild) {
                     held.shrink(1);
                     player.getOffhandItem().shrink(1);
@@ -322,7 +402,8 @@ public final class GuidedHerbologyAndAlchemyEvents {
                 }
                 ItemStack flask = new ItemStack(ModItems.CUSTOM_BREW_FLASK.get());
                 flask.getOrCreateTag().putString("Dispersal", "chain");
-                flask.getOrCreateTag().putString("BrewEffect", WitcheryExpansion.MOD_ID + ":" + brewEffectId);
+                String fullEffect = isAction ? brewEffectId : (WitcheryExpansion.MOD_ID + ":" + brewEffectId);
+                flask.getOrCreateTag().putString("BrewEffect", fullEffect);
                 if (!player.getInventory().add(flask)) {
                     sl.addFreshEntity(new ItemEntity(sl, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, flask));
                 }
@@ -332,26 +413,32 @@ public final class GuidedHerbologyAndAlchemyEvents {
                     d.addXp(12f, MagicBranch.ALCHEMY);
                     if (player instanceof ServerPlayer sp) ModNetwork.syncToClient(sp);
                 });
+                Component label = isAction
+                        ? Component.translatable("codex.witchery_expansion.brew_" + brewEffectId.substring("action:".length()))
+                        : Component.translatable("effect.witchery_expansion." + brewEffectId);
                 player.displayClientMessage(Component.literal("⚗ Brebaje preparado en el Caldero: ")
                         .withStyle(ChatFormatting.LIGHT_PURPLE)
-                        .append(Component.translatable("effect.witchery_expansion." + brewEffectId)), true);
+                        .append(label), true);
                 return true;
             }
         }
 
-        // Strictly Balanced 3:1 Organic/Botanical Transmutation (NO ORES/DIAMONDS/GOLD!)
+        // Multi-stage Magnum Opus Transmutation (Nigredo -> Albedo -> Rubedo) + Botanical 3:1
         ItemStack offhand = player.getOffhandItem();
+        if (MagnumOpusTransmutation.tryTransmute(sl, pos, state, player, held, offhand, CAULDRON_SLUDGE)) {
+            return true;
+        }
         ItemStack transmuted = ItemStack.EMPTY;
         if (held.is(Items.VINE) && held.getCount() >= 3 && offhand.is(Items.BLAZE_POWDER)) {
-            transmuted = WitcheryCompat.createResolvedStack(1, Items.VINE, "witchery:ember_moss");
+            transmuted = WitcheryCompat.createResolvedStack(1, Items.VINE, "witchery:embermoss");
         } else if (held.is(Items.VINE) && held.getCount() >= 3 && (offhand.is(Items.KELP) || offhand.is(Items.LILY_PAD))) {
-            transmuted = WitcheryCompat.createResolvedStack(1, Items.VINE, "witchery:spanish_moss");
+            transmuted = WitcheryCompat.createResolvedStack(1, Items.VINE, "witchery:spanishmoss");
         } else if (held.is(Items.ROTTEN_FLESH) && held.getCount() >= 4 && offhand.is(Items.FERMENTED_SPIDER_EYE)) {
             transmuted = WitcheryCompat.createResolvedStack(1, Items.RABBIT_FOOT, "witchery:toe_of_frog");
         } else if (held.is(Items.LEATHER) && held.getCount() >= 3 && offhand.is(Items.AMETHYST_SHARD)) {
-            transmuted = WitcheryCompat.createResolvedStack(1, Items.PHANTOM_MEMBRANE, "witchery:wool_of_bat");
+            transmuted = WitcheryCompat.createResolvedStack(1, Items.PHANTOM_MEMBRANE, "witchery:bat_wool");
         } else if (held.is(Items.BONE) && held.getCount() >= 4 && offhand.is(Items.SPIDER_EYE)) {
-            transmuted = WitcheryCompat.createResolvedStack(1, Items.BONE_MEAL, "witchery:tongue_of_dog");
+            transmuted = WitcheryCompat.createResolvedStack(1, Items.BONE_MEAL, "witchery:dog_tongue");
         }
 
         if (!transmuted.isEmpty()) {
@@ -376,60 +463,92 @@ public final class GuidedHerbologyAndAlchemyEvents {
         return false;
     }
 
+    private static String matchDispersalCatalyst(ItemStack stack) {
+        String wp = WitcheryCompat.getItemPath(stack);
+        if (wp.equals("spectral_dust") || stack.is(Items.GHAST_TEAR)) return "spirit";
+        if (wp.equals("mutandis") || stack.is(Items.LEATHER)) return "mantle";
+        if (stack.is(Items.CHAIN) || stack.is(Items.IRON_INGOT)) return "chain";
+        return null;
+    }
+
     private static String matchCauldronBrewCatalyst(ItemStack stack) {
         Item item = stack.getItem();
-        // Native Witchery herb/fume aliases accepted seamlessly!
+        // Native Witchery 1.0.7 herbs/fumes/reagents (prioritized first!)
         String wp = WitcheryCompat.getItemPath(stack);
-        if (wp.contains("belladonna")) return "cursed_wound";
-        if (wp.contains("mandrake")) return "bell_curse";
-        if (wp.contains("water_artichoke") || wp.contains("artichoke")) return "water_strider";
-        if (wp.contains("wolfsbane")) return "creature_truce";
-        if (wp.contains("breath_of_the_goddess")) return "easy_glide";
-        if (wp.contains("reek_of_misfortune")) return "delayed_hex";
-        if (wp.contains("odour_of_purity")) return "safe_feast";
-        if (wp.contains("exhale_of_the_horned_one")) return "step_up";
-        if (wp.contains("spectral_dust")) return "mist_escape";
-        if (wp.contains("toe_of_frog")) return "bouncy_world";
-        if (wp.contains("wool_of_bat")) return "shadow_glide";
-        if (wp.contains("tongue_of_dog")) return "instant_tame";
-        if (wp.contains("ender_dew")) return "shadow_blink";
+        if (wp.equals("belladonna")) return "cursed_wound";
+        if (wp.equals("mandrake_root") || wp.equals("mandrake")) return "bell_curse";
+        if (wp.equals("artichoke") || wp.equals("globe_artichoke")) return "water_strider";
+        if (wp.equals("wolfsbane")) return "creature_truce";
+        if (wp.equals("reek_of_misfortune")) return "delayed_hex";
+        if (wp.equals("odour_of_purity")) return "safe_feast";
+        if (wp.equals("exhale_of_the_horned_one")) return "home_whisper";
+        if (wp.equals("breath_of_the_goddess")) return "mist_escape";
+        if (wp.equals("spectral_dust")) return "spectral_sight";
+        if (wp.equals("toe_of_frog")) return "bouncy_world";
+        if (wp.equals("bat_wool")) return "shadow_glide";
+        if (wp.equals("dog_tongue")) return "instant_tame";
+        if (wp.equals("ender_dew")) return "shadow_blink";
+        if (wp.equals("embermoss")) return "cool_feet";
+        if (wp.equals("spanishmoss")) return "feather_crops";
+        if (wp.equals("demon_heart") || wp.equals("demonheart")) return "action:spirit_flame";
+        if (wp.equals("mutandis_extremis")) return "action:doppelganger";
+        if (wp.equals("mutandis")) return "polymorph";
+        if (wp.equals("drop_of_luck")) return "mana_siphon";
+        if (wp.equals("whiff_of_magic")) return "comprehension";
+        if (wp.equals("oil_of_vitriol")) return "action:corrosion";
+        if (wp.equals("hollowtears")) return "siren_song";
+        if (wp.equals("waystone")) return "recall_sip";
+        if (wp.equals("poppet") || wp.equals("voodoo_poppet")) return "voodoo_link";
 
-        if (item == Items.GOLDEN_APPLE) return "creature_truce";
-        if (item == Items.LILY_PAD) return "water_strider";
-        if (item == Items.MAGMA_CREAM) return "cool_feet";
-        if (item == Items.HOPPER) return "auto_pickup";
-        if (item == Items.GOAT_HORN) return "step_up";
-        if (item == Items.FEATHER) return "easy_glide";
-        if (item == Items.WHEAT) return "feather_crops";
-        if (item == Items.ROTTEN_FLESH) return "safe_feast";
-        if (item == Items.LAPIS_LAZULI) return "insight_sip";
-        if (item == Items.EXPERIENCE_BOTTLE) return "pocket_mend";
-        if (item == Items.CACTUS) return "damage_echo";
-        if (item == Items.INK_SAC) return "shadow_glide";
-        if (item == Items.PRISMARINE_SHARD) return "fast_swim";
-        if (item == Items.SCAFFOLDING) return "builder_reach";
-        if (item == Items.WITHER_ROSE) return "cursed_wound";
-        if (item == Items.GUNPOWDER) return "delayed_hex";
-        if (item == Items.PHANTOM_MEMBRANE) return "mist_escape";
-        if (item == Items.SLIME_BALL) return "bouncy_world";
-        if (item == Items.IRON_INGOT) return "lead_weight";
-        if (item == Items.ENDER_PEARL) return "shadow_blink";
-        if (item == Items.GLOWSTONE_DUST) return "glow_aura";
-        if (item == Items.RABBIT_FOOT) return "double_jump";
+        // Classic 1.7.10 BrewAction catalysts
+        if (item == Items.MAP) return "action:amnesia";
+        if (item == Items.BLAZE_POWDER) return "action:blood_boil";
+        if (item == Items.BOOK) return "action:coven_call";
+        if (item == Items.ENDER_EYE) return "action:dimensional_lock";
+        if (item == Items.REDSTONE) return "action:life_drain";
+        if (item == Items.GLISTERING_MELON_SLICE) return "action:regrowth";
+        if (item == Items.BLACK_WOOL) return "action:shadow_fade";
+        if (item == Items.LEAD) return "action:soul_link";
+        if (item == Items.SOUL_TORCH) return "action:soul_stun";
+        if (item == Items.CHORUS_FRUIT) return "action:soul_swap";
+        if (item == Items.SHEARS) return "action:spectral_thief";
+
+        // Classic 1.7.10 MobEffects
+        if (item == Items.NETHER_STAR) return "astral_projection";
+        if (item == Items.OBSIDIAN) return "banishment";
+        if (item == Items.ROTTEN_FLESH) return "berserk";
+        if (item == Items.PACKED_ICE) return "brittle";
+        if (item == Items.FISHING_ROD) return "ethereal_chains";
+        if (item == Items.FERMENTED_SPIDER_EYE) return "frailty";
+        if (item == Items.SUGAR) return "frenzy";
+        if (item == Items.GHAST_TEAR) return "lifesteal";
+        if (item == Items.STRING) return "marionette";
+        if (item == Items.GOLDEN_CARROT) return "pacified";
+        if (item == Items.PHANTOM_MEMBRANE) return "phase_walk";
+        if (item == Items.BEEF) return "provoke";
+        if (item == Items.VINE) return "rooted";
+        if (item == Items.WHITE_WOOL) return "silence";
+
+        // Refined witchy MobEffects (distinct catalysts + non-overlapping vanilla alternatives)
         if (item == Items.COBBLESTONE) return "stone_statue";
-        if (item == Items.CLOCK) return "recall_sip";
-        if (item == Items.GLOW_INK_SAC) return "ink_splash";
         if (item == Items.AMETHYST_SHARD) return "phantom_strike";
         if (item == Items.HONEYCOMB) return "sticky_hands";
-        if (item == Items.SPIDER_EYE) return "heat_vision";
-        if (item == Items.BELL) return "bell_curse";
-        if (item == Items.SAND) return "soft_dig";
-        if (item == Items.SHIELD) return "magnetic_arrows";
         if (item == Items.NOTE_BLOCK) return "witchs_jig";
-        if (item == Items.CHORUS_FRUIT) return "zero_gravity";
         if (item == Items.ICE) return "slippery_hex";
         if (item == Items.SOUL_SAND) return "chrono_slow";
         if (item == Items.KELP) return "geyser_step";
+        if (item == Items.GOLDEN_APPLE) return "creature_truce";
+        if (item == Items.LILY_PAD) return "water_strider";
+        if (item == Items.MAGMA_CREAM) return "cool_feet";
+        if (item == Items.WHEAT) return "feather_crops";
+        if (item == Items.BREAD) return "safe_feast";
+        if (item == Items.INK_SAC) return "shadow_glide";
+        if (item == Items.WITHER_ROSE) return "cursed_wound";
+        if (item == Items.GUNPOWDER) return "delayed_hex";
+        if (item == Items.SLIME_BALL) return "bouncy_world";
+        if (item == Items.ENDER_PEARL) return "shadow_blink";
+        if (item == Items.CLOCK) return "recall_sip";
+        if (item == Items.BELL) return "bell_curse";
         if (item == Items.COMPASS) return "home_whisper";
         if (item == Items.BONE) return "instant_tame";
         return null;

@@ -124,10 +124,11 @@ public final class WitchHandAndArthanaEvents {
 
     private static int resolveHiltFromCatalyst(ItemStack off) {
         String path = WitcheryCompat.getItemPath(off);
-        if (path.contains("rowan") || off.is(Items.OAK_SAPLING) || off.is(ModBlocks.MOON_ROSE.get().asItem())) return HILT_ROWAN;
-        if (path.contains("alder") || off.is(Items.BIRCH_SAPLING)) return HILT_ALDER;
-        if (path.contains("hawthorn") || off.is(Items.SPRUCE_SAPLING) || off.is(ModBlocks.GRAVE_ROSE.get().asItem())) return HILT_HAWTHORN;
-        if (path.contains("demon_heart") || off.is(Items.WITHER_SKELETON_SKULL) || off.is(Items.BLAZE_ROD)) return HILT_DEMON;
+        String woodType = WitcheryCompat.getWitchWoodType(off);
+        if ("rowan".equals(woodType) || off.is(Items.OAK_SAPLING) || off.is(ModBlocks.MOON_ROSE.get().asItem())) return HILT_ROWAN;
+        if ("alder".equals(woodType) || off.is(Items.BIRCH_SAPLING)) return HILT_ALDER;
+        if ("hawthorn".equals(woodType) || off.is(Items.SPRUCE_SAPLING) || off.is(ModBlocks.GRAVE_ROSE.get().asItem())) return HILT_HAWTHORN;
+        if (path.contains("demonheart") || path.contains("demon_heart") || off.is(Items.WITHER_SKELETON_SKULL) || off.is(Items.BLAZE_ROD)) return HILT_DEMON;
         if (path.contains("silver") || off.is(Items.IRON_INGOT) || off.is(Items.AMETHYST_SHARD)) return HILT_SILVER;
         return HILT_NONE;
     }

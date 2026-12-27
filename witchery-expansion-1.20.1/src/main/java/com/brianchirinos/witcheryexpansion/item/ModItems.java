@@ -4,7 +4,6 @@ import com.brianchirinos.witcheryexpansion.WitcheryExpansion;
 import com.brianchirinos.witcheryexpansion.entity.ModEntities;
 import com.brianchirinos.witcheryexpansion.faction.GothicFactionRelicItem;
 import com.brianchirinos.witcheryexpansion.familiar.FamiliarCharmItem;
-import com.brianchirinos.witcheryexpansion.infusion.SoulInfusionFocusItem;
 import com.brianchirinos.witcheryexpansion.tailoring.ArcaneThreadItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -24,6 +23,13 @@ public final class ModItems {
 
     public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, WitcheryExpansion.MOD_ID);
+
+    // Ritual & Utility Relics (MnA-inspired, Witchery-native)
+    public static final RegistryObject<Item> DOWSING_COMPASS = ITEMS.register("dowsing_compass",
+            () -> new DowsingCompassItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+
+    public static final RegistryObject<Item> POCKET_TALISMAN = ITEMS.register("pocket_talisman",
+            () -> new PocketTalismanItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
 
     // Core Grimoire (mystic_branch, witch_hand, boline, taglock_kit, voodoo_poppet, broom_enchanted use native witchery:*)
     public static final RegistryObject<Item> ARCANE_GRIMOIRE = ITEMS.register("arcane_grimoire",
@@ -103,6 +109,11 @@ public final class ModItems {
 
     public static final RegistryObject<Item> DORIAN_PORTRAIT = ITEMS.register("dorian_portrait",
             () -> new DorianPortraitItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+
+    // Demonic Pacts (Phase 1 — Faustian Contracts)
+    public static final RegistryObject<Item> FAUSTIAN_CONTRACT = ITEMS.register("faustian_contract",
+            () -> new com.brianchirinos.witcheryexpansion.demon.FaustianContractItem(
+                    new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
 
     // Armor & Weapons
     public static final RegistryObject<Item> INQUISITOR_CLOAK = ITEMS.register("inquisitor_cloak",

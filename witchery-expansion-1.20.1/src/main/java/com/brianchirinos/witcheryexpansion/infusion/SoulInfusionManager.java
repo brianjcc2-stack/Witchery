@@ -8,7 +8,6 @@ import com.brianchirinos.witcheryexpansion.capability.MagicDataProvider;
 import com.brianchirinos.witcheryexpansion.effect.ModEffects;
 import com.brianchirinos.witcheryexpansion.entity.RivalWitchEntity;
 import com.brianchirinos.witcheryexpansion.integration.WitcheryCompat;
-import com.brianchirinos.witcheryexpansion.item.BolineKnifeItem;
 import com.brianchirinos.witcheryexpansion.item.ModItems;
 import com.brianchirinos.witcheryexpansion.network.ModNetwork;
 import com.brianchirinos.witcheryexpansion.tailoring.GarmentStitchHelper;
@@ -132,6 +131,12 @@ public final class SoulInfusionManager {
             if (!(player instanceof ServerPlayer sp)) return;
             ServerLevel sl = sp.serverLevel();
 
+            // Keep addon infusion state synchronized bidirectionally with base AuramMods/Witchery InfusionEnergy
+            if (sp.tickCount % 20 == 0 && WitcheryCompat.syncInfusionFromBaseIfNeeded(sp, data)) {
+                inf = data.getInfusionType();
+                ModNetwork.syncToClient(sp);
+            }
+
             // Passive energy regeneration + Garment Stitch Lunar/Solar bonuses
             if (sp.tickCount % 40 == 0) {
                 float regen = 1.2f + (data.getRecruitedCovenCount() * 0.35f);
@@ -147,6 +152,7 @@ public final class SoulInfusionManager {
                 }
                 float before = data.getInfusionEnergy();
                 data.addInfusionEnergy(regen);
+                WitcheryCompat.pushAddonEnergyToBase(sp, data);
                 if (Math.abs(data.getInfusionEnergy() - before) >= 2.0f) {
                     ModNetwork.syncToClient(sp);
                 }
@@ -582,15 +588,17 @@ public final class SoulInfusionManager {
     public static void onWitchDeathDropHand(LivingDeathEvent event) {
         LivingEntity victim = event.getEntity();
         if (victim.level().isClientSide) return;
-        if (!(victim instanceof Witch) && !(victim instanceof RivalWitchEntity)) return;
+        // Vanilla Witch & CovenWitch already drop witchery:witchhand via AuramMods/Witchery's WitcheryMobDrops
+        if (!(victim instanceof RivalWitchEntity)) return;
         if (!(event.getSource().getEntity() instanceof Player killer)) return;
 
         boolean ritualBlade = WitcheryCompat.isBoline(killer.getMainHandItem())
+                || WitcheryCompat.isArthana(killer.getMainHandItem())
                 || WitcheryCompat.isWitchHand(killer.getMainHandItem());
         float chance = ritualBlade ? 0.50f : 0.33f;
         if (victim.getRandom().nextFloat() < chance) {
             ItemStack drop = WitcheryCompat.createResolvedStack(
-                    1, Items.AMETHYST_SHARD, "witchery:witch_hand");
+                    1, Items.AMETHYST_SHARD, "witchery:witchhand");
             victim.level().addFreshEntity(new ItemEntity(
                     victim.level(), victim.getX(), victim.getY() + 0.4, victim.getZ(), drop));
         }
@@ -624,7 +632,7 @@ public final class SoulInfusionManager {
         if (event.getHand() != InteractionHand.MAIN_HAND) return;
         Player player = event.getEntity();
         ItemStack held = player.getMainHandItem();
-        // Supports native Witchery Unofficial Fork witch_hand right-click excavation
+        // Supports native AuramMods/Witchery witchhand right-click excavation
         if (!WitcheryCompat.isWitchHand(held) || player.isShiftKeyDown()) return;
 
         Level level = event.getLevel();

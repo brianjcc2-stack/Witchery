@@ -1,11 +1,11 @@
 # Witchery Expansion (Minecraft 1.20.1 - Forge 47)
 
-Addon / expansión completa para **Witchery Unofficial Fork (DoomCatMods)** en **Minecraft 1.20.1 (Forge 47)** que porta tu contenido de `1.7.10` e integra un sistema profundo de **progresión por XP, 8 Vocaciones de Especialista y 6 Sendas Mayores en 3 Ejes Simétricos (Niveles 1–10)**, 100% fiel a la brujería física y ritual de Witchery, *Harry Potter*, *El Mago de Oz / Baba Yaga* y el ocultismo histórico.
+Addon / expansión obligatoria (`mandatory=true`) para **AuramMods/Witchery `v1.0.7`** en **Minecraft 1.20.1 (Forge 47)** que porta tu contenido de `1.7.10` e integra un sistema profundo de **progresión por XP, 8 Vocaciones de Especialista y 6 Sendas Mayores en 3 Ejes Simétricos (Niveles 1–10)**, 100% fiel a la brujería física y ritual de Witchery, *Harry Potter*, *El Mago de Oz / Baba Yaga* y el ocultismo histórico.
 
-## Conectar Witchery Unofficial Fork
-1. Descarga el `.jar` de **Witchery Unofficial Fork** (1.20.1 Forge) desde CurseForge.
-2. Cópialo en `witchery-expansion-1.20.1/libs/` (y en tu carpeta `mods/` de Prism Launcher).
-3. Sin el `.jar` base también funciona en modo *standalone* con fallbacks automáticos de ítems.
+## Conectar AuramMods/Witchery
+1. Descarga `witchery-1.0.7.jar` desde [AuramMods/Witchery Releases](https://github.com/AuramMods/Witchery/releases/tag/v1.0.7) (no requiere Architectury API).
+2. Cópialo en `witchery-expansion-1.20.1/libs/` y en tu carpeta `mods/` (cliente y servidor).
+3. El addon se integra mediante `mandatory=true`, IDs exactos estilo 1.7.10 y APIs públicas (`InfusionEnergy`, `TaglockItem`) sin copiar ni redistribuir código/assets *All Rights Reserved* del mod base.
 
 ## Sistemas de Progresión Universal (Todo progresa con XP)
 * **8 Vocaciones Brujas (Rangos `1–10` por XP + Especialidad Principal y Secundaria + 32 Nodos):**

@@ -112,11 +112,28 @@ public class WitcheryExpansionGameTests {
         }
         helper.setBlock(new BlockPos(2, 1, 1), ModBlocks.HORROCRUX_RELIQUARY.get());
         helper.setBlock(new BlockPos(0, 1, 0), ModBlocks.OWLERY_PERCH.get());
-        net.minecraft.world.level.block.Block wheel = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(
-                new net.minecraft.resources.ResourceLocation("witchery", "spinning_wheel"));
-        if (wheel != null && wheel != net.minecraft.world.level.block.Blocks.AIR) {
-            helper.setBlock(new BlockPos(0, 1, 2), wheel);
+        // Verify core AuramMods/Witchery items & blocks resolve cleanly (no missing/AIR IDs)
+        for (String reqItem : new String[]{
+                "witchery:mysticbranch", "witchery:witchhand", "witchery:boline",
+                "witchery:taglockkit", "witchery:voodoo_poppet", "witchery:enchanted_broom",
+                "witchery:bat_wool", "witchery:dog_tongue", "witchery:seedsbelladonna",
+                "witchery:seedsartichoke", "witchery:spectralstone", "witchery:brew_of_grotesque",
+                "witchery:witchwood", "witchery:witchwoodslab", "witchery:embermoss", "witchery:spanishmoss"
+        }) {
+            var it = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(
+                    new net.minecraft.resources.ResourceLocation(reqItem));
+            if (it == null || it == net.minecraft.world.item.Items.AIR) {
+                helper.fail("Missing required AuramMods/Witchery item: " + reqItem);
+                return;
+            }
         }
+        net.minecraft.world.level.block.Block wheel = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(
+                new net.minecraft.resources.ResourceLocation("witchery", "spinningwheel"));
+        if (wheel == null || wheel == net.minecraft.world.level.block.Blocks.AIR) {
+            helper.fail("Missing required AuramMods/Witchery block: witchery:spinningwheel");
+            return;
+        }
+        helper.setBlock(new BlockPos(0, 1, 2), wheel);
         helper.setBlock(new BlockPos(2, 1, 0), ModBlocks.MAGIC_MIRROR.get());
 
         // 4. Verify entities & Symbology
@@ -131,9 +148,13 @@ public class WitcheryExpansionGameTests {
         var auror = helper.spawn(ModEntities.WHITE_AUROR.get(), new BlockPos(0, 2, 1));
         auror.discard();
 
-        if (com.brianchirinos.witcheryexpansion.symbology.SymbologyRegistry.all().size() < 27
-                || com.brianchirinos.witcheryexpansion.symbology.SymbologyRegistry.matchStrokes("DRDLD") == null) {
-            helper.fail("SymbologyRegistry missing 27 spells or Avada Kedavra pattern");
+        if (com.brianchirinos.witcheryexpansion.symbology.SymbologyRegistry.all().size() < 70
+                || com.brianchirinos.witcheryexpansion.symbology.SymbologyRegistry.matchStrokes("DRRUULLLLDDR") == null
+                || com.brianchirinos.witcheryexpansion.symbology.SymbologyRegistry.matchStrokes("DDRU") == null
+                || com.brianchirinos.witcheryexpansion.symbology.SymbologyRegistry.matchStrokes("URDRU") == null
+                || com.brianchirinos.witcheryexpansion.symbology.SymbologyRegistry.matchStrokes("DUU") == null
+                || com.brianchirinos.witcheryexpansion.integration.WitcheryCompat.resolveBlock("witchery:glowglobe") == null) {
+            helper.fail("SymbologyRegistry missing 1.7.10 spells/strokes or witchery:glowglobe");
             return;
         }
 

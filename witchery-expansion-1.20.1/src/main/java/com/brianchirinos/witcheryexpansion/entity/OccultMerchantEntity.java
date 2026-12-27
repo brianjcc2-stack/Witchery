@@ -228,16 +228,16 @@ public class OccultMerchantEntity extends PathfinderMob implements Npc, Merchant
                 list.add(new MerchantOffer(lunar.copyWithCount(5), new ItemStack(Items.NETHER_WART, 8), 16, 3, 0.05f));
                 list.add(new MerchantOffer(lunar.copyWithCount(6), new ItemStack(Items.MAGMA_CREAM, 4), 16, 3, 0.05f));
                 list.add(new MerchantOffer(silver.copyWithCount(2), new ItemStack(ModBlocks.SKULL_CANDLE.get(), 2), 8, 6, 0.05f));
-                list.add(new MerchantOffer(silver.copyWithCount(3), WitcheryCompat.createResolvedStack(4, Items.GLASS_BOTTLE, "witchery:taglock_kit"), 12, 6, 0.05f));
+                list.add(new MerchantOffer(silver.copyWithCount(3), WitcheryCompat.createResolvedStack(4, Items.GLASS_BOTTLE, "witchery:taglockkit"), 12, 6, 0.05f));
                 list.add(new MerchantOffer(crown.copyWithCount(1), new ItemStack(Items.TOTEM_OF_UNDYING, 1), 2, 15, 0.05f));
             }
             default -> {
                 // Nocturnal Peddler (Knockturn Alley rare biome flora, cauldron parts & wand cores)
-                list.add(new MerchantOffer(lunar.copyWithCount(4), WitcheryCompat.createResolvedStack(3, Items.VINE, "witchery:spanish_moss"), 16, 4, 0.05f));
-                list.add(new MerchantOffer(lunar.copyWithCount(4), WitcheryCompat.createResolvedStack(3, Items.VINE, "witchery:ember_moss"), 16, 4, 0.05f));
+                list.add(new MerchantOffer(lunar.copyWithCount(4), WitcheryCompat.createResolvedStack(3, Items.VINE, "witchery:spanishmoss"), 16, 4, 0.05f));
+                list.add(new MerchantOffer(lunar.copyWithCount(4), WitcheryCompat.createResolvedStack(3, Items.VINE, "witchery:embermoss"), 16, 4, 0.05f));
                 list.add(new MerchantOffer(lunar.copyWithCount(6), WitcheryCompat.createResolvedStack(3, Items.RABBIT_FOOT, "witchery:toe_of_frog"), 16, 4, 0.05f));
-                list.add(new MerchantOffer(lunar.copyWithCount(5), WitcheryCompat.createResolvedStack(4, Items.PHANTOM_MEMBRANE, "witchery:wool_of_bat"), 16, 4, 0.05f));
-                list.add(new MerchantOffer(lunar.copyWithCount(5), WitcheryCompat.createResolvedStack(4, Items.BONE, "witchery:tongue_of_dog"), 16, 4, 0.05f));
+                list.add(new MerchantOffer(lunar.copyWithCount(5), WitcheryCompat.createResolvedStack(4, Items.PHANTOM_MEMBRANE, "witchery:bat_wool"), 16, 4, 0.05f));
+                list.add(new MerchantOffer(lunar.copyWithCount(5), WitcheryCompat.createResolvedStack(4, Items.BONE, "witchery:dog_tongue"), 16, 4, 0.05f));
                 list.add(new MerchantOffer(silver.copyWithCount(1), new ItemStack(ModBlocks.BANSHEE_ROSE.get(), 2), 10, 6, 0.05f));
                 list.add(new MerchantOffer(silver.copyWithCount(1), new ItemStack(ModBlocks.HECATES_TEARS.get(), 2), 10, 6, 0.05f));
                 list.add(new MerchantOffer(silver.copyWithCount(1), new ItemStack(ModItems.OWL_ORDER_SCROLL.get(), 3), 12, 4, 0.05f));

@@ -115,11 +115,12 @@ public final class BabaYagaLLMClient {
      */
     public static void consultAsync(ServerPlayer player, String rawQuestion, Consumer<String> onReply) {
         String localFacts = BabaYagaMentor.consult(player, rawQuestion);
-        String kbFacts = BabaYagaKnowledgeBase.retrieveContext(rawQuestion, 5);
+        String kbFacts = BabaYagaKnowledgeBase.retrieveContext(rawQuestion, 3, 900);
         String combinedFacts = kbFacts.isEmpty() ? localFacts : kbFacts + " | " + localFacts;
+        String offlineReply = pickBestOfflineReply(rawQuestion, kbFacts, localFacts);
         String key = resolveApiKey();
         if (!enabled || key.isEmpty()) {
-            onReply.accept(kbFacts.isEmpty() ? localFacts : kbFacts);
+            onReply.accept(offlineReply);
             return;
         }
 
@@ -129,11 +130,12 @@ public final class BabaYagaLLMClient {
         String favDirective = isFav
                 ? playerName + " es tu APRENDIZ PREDILECTO/A: eres protectora y permisiva con él/ella. "
                   + "SOLO incluye etiquetas ocultas al final SI el jugador te PIDE EXPLICITAMENTE una acción o ítem físico real (NUNCA en preguntas informativas, NUNCA con IDs potion.* o brew.*): "
-                  + "[[GIVE:namespace:item_id:cantidad]] (ej. [[GIVE:witchery:mystic_branch:1]], [[GIVE:witchery:boline:1]], [[GIVE:witchery_expansion:ritual_candle:4]], [[GIVE:witchery:witch_hand:1]]), "
+                  + "[[GIVE:namespace:item_id:cantidad]] (ej. [[GIVE:witchery:mysticbranch:1]], [[GIVE:witchery:boline:1]], [[GIVE:witchery_expansion:ritual_candle:4]], [[GIVE:witchery:witchhand:1]]), "
                   + "[[TIME:day|night|noon|midnight]], [[WEATHER:clear|rain|thunder]], [[HEAL]], [[CLEAR_HOSTILES:24]], [[ENERGY:200]]. "
                 : "";
         String systemPrompt = "Eres Baba Yaga, enciclopedia viva y mentora suprema de Witchery y Witchery Expansion. "
-                + "REGLAS ESTRICTAS: habla CLARO, CONCRETO y DIRECTO (1 a 3 frases cortas, máximo 50 palabras). "
+                + "REGLAS ESTRICTAS: habla CLARO, CONCRETO y DIRECTO (2 a 4 frases cortas; hasta 95 palabras si das una receta o pasos). "
+                + "Si preguntan por un ítem/ritual del mod base Witchery, enumera los ingredientes y requisitos exactos de HECHOS REALES y recuerda brevemente confirmar en JEI cualquier ajuste del fork 1.20.1. "
                 + "PROHIBIDO usar Markdown (nada de **, *, `, # ni listas). "
                 + "PROHIBIDO inventar recetas, ingredientes, poderes o IDs internos (nunca menciones witchery:potion.* ni witchery:brew.*). "
                 + "PROHIBIDO hablar en acertijos o metáforas vagas. "
@@ -148,7 +150,7 @@ public final class BabaYagaLLMClient {
         var server = player.getServer();
         CompletableFuture.runAsync(() -> {
             String aiReply = callChatCompletion(systemPrompt, userPrompt, key);
-            String finalReply = (aiReply != null && !aiReply.isBlank()) ? aiReply.trim() : localFacts;
+            String finalReply = (aiReply != null && !aiReply.isBlank()) ? aiReply.trim() : offlineReply;
             if (server != null) {
                 server.execute(() -> {
                     String cleanReply = isFav
@@ -158,6 +160,49 @@ public final class BabaYagaLLMClient {
                 });
             }
         });
+    }
+
+    /**
+     * Reuses the optional free-tier Gemini / OpenAI-compatible client for any Pantheon Deity statue
+     * or /rezar hablar command. Always falls back to the deity's exact local grounded reply offline.
+     */
+    public static void consultDeityAsync(ServerPlayer player, String deityName, String personaDirective,
+                                         String facts, String offlineReply, String rawQuestion,
+                                         Consumer<String> onReply) {
+        String key = resolveApiKey();
+        if (!enabled || key.isEmpty()) {
+            onReply.accept(offlineReply);
+            return;
+        }
+        String systemPrompt = "Eres " + deityName + ", deidad del panteón de Witchery y Witchery Expansion. "
+                + personaDirective + " "
+                + "REGLAS ESTRICTAS: responde en español en 2 a 4 frases cortas y útiles (máx 90 palabras), "
+                + "manteniendo tu carácter mientras ayudas concretamente al jugador a crecer usando los HECHOS REALES. "
+                + "PROHIBIDO usar Markdown (nada de **, *, `, # ni listas). "
+                + "PROHIBIDO inventar recetas, ítems, poderes o IDs inexistentes. "
+                + "HECHOS REALES: " + facts;
+        String userPrompt = (rawQuestion == null || rawQuestion.isBlank())
+                ? "¿Cómo debo crecer en tu culto ahora mismo?"
+                : rawQuestion.trim();
+
+        var server = player.getServer();
+        CompletableFuture.runAsync(() -> {
+            String aiReply = callChatCompletion(systemPrompt, userPrompt, key);
+            String finalReply = (aiReply != null && !aiReply.isBlank()) ? aiReply.trim() : offlineReply;
+            if (server != null) {
+                server.execute(() -> onReply.accept(sanitizeChatText(finalReply)));
+            }
+        });
+    }
+
+    private static String pickBestOfflineReply(String rawQuestion, String kbFacts, String localFacts) {
+        if (kbFacts == null || kbFacts.isBlank()) return localFacts;
+        String ql = rawQuestion == null ? "" : rawQuestion.toLowerCase(java.util.Locale.ROOT);
+        boolean personalQuery = ql.contains("que hago") || ql.contains("qué hago") || ql.contains("progreso")
+                || ql.contains("siguiente") || ql.contains("me falta") || ql.contains("capitulo") || ql.contains("capítulo")
+                || ql.contains("favor") || ql.contains("mi nivel") || ql.contains("mi senda") || ql.contains("mi familiar");
+        if (personalQuery) return localFacts;
+        return kbFacts;
     }
 
     private static String stripAllActionTags(String text) {
@@ -209,7 +254,7 @@ public final class BabaYagaLLMClient {
             if (!gaveItem && userPrompt != null) {
                 String ql = userPrompt.toLowerCase(java.util.Locale.ROOT);
                 if (ql.contains("mystic branch") || ql.contains("rama mistica") || ql.contains("rama mística")) {
-                    giveItemById(player, "witchery:mystic_branch", 1);
+                    giveItemById(player, "witchery:mysticbranch", 1);
                 }
             }
         }
@@ -345,7 +390,7 @@ public final class BabaYagaLLMClient {
             JsonObject body = new JsonObject();
             body.addProperty("model", model);
             body.add("messages", messages);
-            body.addProperty("max_tokens", 320);
+            body.addProperty("max_tokens", 450);
             body.addProperty("temperature", 0.6);
 
             // Prevent reasoning models from wasting tokens on hidden thoughts (OpenRouter compatible)

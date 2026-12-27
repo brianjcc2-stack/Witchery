@@ -64,6 +64,12 @@ public final class LegacyExpansionCommands {
                 .then(Commands.literal("liberar").executes(ctx -> releaseGoblin(ctx.getSource())))
                 .then(Commands.literal("estado").executes(ctx -> goblinStatus(ctx.getSource()))));
 
+        dispatcher.register(Commands.literal("ritual")
+                .then(Commands.literal("proyectar")
+                        .executes(ctx -> projectCircleCmd(ctx.getSource(), "pequeno"))
+                        .then(Commands.argument("tamano", StringArgumentType.word())
+                                .executes(ctx -> projectCircleCmd(ctx.getSource(), StringArgumentType.getString(ctx, "tamano"))))));
+
         dispatcher.register(Commands.literal("imperio")
                 .requires(src -> src.hasPermission(2))
                 .then(Commands.argument("target", EntityArgument.entity())
@@ -205,9 +211,37 @@ public final class LegacyExpansionCommands {
             LegacyWorldSavedData data = LegacyWorldSavedData.get(sp.serverLevel());
             long owned = data.allGoblinStates().stream()
                     .filter(gs -> gs.ownerUuid().equals(sp.getUUID())).count();
-            src.sendSuccess(() -> Component.literal("✦ Tienes " + owned + " Hobgoblin(s) vinculados (/hobgoblin seguir|quedarse|liberar).")
+            src.sendSuccess(() -> Component.literal("✦ Tienes " + owned + " Hobgoblin(s) vinculados (/hobgoblin seguir|quedarse|liberar). "
+                    + "Cosechan y replantan cultivos maduros automáticamente (Shift+Clic con palo/boline en cofre o tarro marca su almacén).")
                     .withStyle(ChatFormatting.AQUA), false);
             return (int) owned;
+        } catch (Exception ex) {
+            return 0;
+        }
+    }
+
+    private static int projectCircleCmd(CommandSourceStack src, String size) {
+        try {
+            ServerPlayer sp = src.getPlayerOrException();
+            ServerLevel sl = sp.serverLevel();
+            String s = size.toLowerCase(Locale.ROOT);
+            art.arcane.witchery.ritual.RitualCircle circle;
+            String label;
+            if (s.startsWith("med")) {
+                circle = art.arcane.witchery.ritual.RitualCircle.MEDIUM_RITE;
+                label = "11×11 (Mediano)";
+            } else if (s.startsWith("gran") || s.startsWith("lar")) {
+                circle = art.arcane.witchery.ritual.RitualCircle.LARGE_RITE;
+                label = "15×15 (Grande)";
+            } else {
+                circle = art.arcane.witchery.ritual.RitualCircle.SMALL_RITE;
+                label = "7×7 (Pequeño)";
+            }
+            int missing = com.brianchirinos.witcheryexpansion.ritual.RiteRegistry.projectCircleGuide(
+                    sl, sp.blockPosition(), circle, "witchery:circleglyphritual");
+            src.sendSuccess(() -> Component.translatable("message.witchery_expansion.circle_guide", label, missing)
+                    .withStyle(ChatFormatting.AQUA), false);
+            return 1;
         } catch (Exception ex) {
             return 0;
         }

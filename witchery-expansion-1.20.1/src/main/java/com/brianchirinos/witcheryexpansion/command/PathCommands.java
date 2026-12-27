@@ -143,6 +143,22 @@ public final class PathCommands {
                                 .executes(ctx -> toggleSmoke(ctx.getSource().getPlayerOrException(), true)))
                         .then(Commands.literal("dementor")
                                 .executes(ctx -> toggleSmoke(ctx.getSource().getPlayerOrException(), false))))
+                .then(Commands.literal("style")
+                        .then(Commands.argument("id", IntegerArgumentType.integer(0, 3))
+                                .executes(ctx -> {
+                                    ServerPlayer sp = ctx.getSource().getPlayerOrException();
+                                    int id = IntegerArgumentType.getInteger(ctx, "id");
+                                    sp.getPersistentData().putInt("WITCSpiritStyle", id);
+                                    String label = switch (id) {
+                                        case 1 -> "Ánima Cian";
+                                        case 2 -> "Fuego Fatuo Dorado";
+                                        case 3 -> "Espectro Carmesí";
+                                        default -> "Clásico";
+                                    };
+                                    sp.sendSystemMessage(Component.literal("✦ Estilo de Espíritu / Nube: " + label)
+                                            .withStyle(ChatFormatting.AQUA));
+                                    return 1;
+                                })))
                 .then(Commands.literal("human")
                         .executes(ctx -> {
                             MorphManager.setMorph(ctx.getSource().getPlayerOrException(), ActiveMorph.HUMAN);

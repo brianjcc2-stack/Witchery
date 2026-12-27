@@ -41,6 +41,15 @@ public class MysticRoseBlock extends BushBlock {
     }
 
     @Override
+    protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
+        if (roseType == RoseType.HECATE && state.is(net.minecraft.world.level.block.Blocks.WATER)
+                && state.getFluidState().isSource()) {
+            return true;
+        }
+        return super.mayPlaceOn(state, level, pos);
+    }
+
+    @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
         return SHAPE;
     }

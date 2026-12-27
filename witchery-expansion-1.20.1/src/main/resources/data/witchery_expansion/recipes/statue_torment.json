@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CMC",
+    " O ",
+    "SSS"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:chain"
+    },
+    "M": {
+      "item": "minecraft:magma_cream"
+    },
+    "O": {
+      "item": "minecraft:crying_obsidian"
+    },
+    "S": {
+      "item": "minecraft:blackstone_slab"
+    }
+  },
+  "result": {
+    "item": "witchery_expansion:statue_torment"
+  }
+}

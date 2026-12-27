@@ -19,11 +19,11 @@ public class BabaYagaReplyPacket {
     }
 
     public static void encode(BabaYagaReplyPacket msg, FriendlyByteBuf buf) {
-        buf.writeUtf(msg.reply, 600);
+        buf.writeUtf(msg.reply, 1000);
     }
 
     public static BabaYagaReplyPacket decode(FriendlyByteBuf buf) {
-        return new BabaYagaReplyPacket(buf.readUtf(600));
+        return new BabaYagaReplyPacket(buf.readUtf(1000));
     }
 
     public static void handle(BabaYagaReplyPacket msg, Supplier<NetworkEvent.Context> ctx) {
